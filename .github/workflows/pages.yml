@@ -35,6 +35,10 @@ jobs:
           # Bei eigener Domain hier fest eintragen, z.B. GRENZGAENGER_SITE_URL: https://ki-grenzgaenger.ch/
           GRENZGAENGER_SITE_URL: ${{ steps.pages.outputs.base_url }}
           GRENZGAENGER_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+          # Suchmaschinen-Bestätigung: Code aus Google Search Console bzw. Bing Webmaster Tools (Methode «HTML-Tag»,
+          # nur der Wert von content="…") unter Settings → Secrets and variables → Actions → Variables eintragen.
+          GRENZGAENGER_GOOGLE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          GRENZGAENGER_BING_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

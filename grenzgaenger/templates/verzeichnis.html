@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_makros.html" import amp, kat, ort, lst with context %}
-{% block title %}Verzeichnis{% endblock %}
+{% block title %}KI-Tools im Datenschutz-Vergleich: {{ total }} Tools nach Datenort und Ampel{% endblock %}
+{% block description %}{{ total }} KI-Tools für Schweizer KMU verglichen: Wo liegen die Daten (Schweiz, EU, USA)? Ampel für Personendaten und Berufsgeheimnis, Filter nach Funktion und Datenort.{% endblock %}
 {% block body_class %}seite-breit{% endblock %}
 {% block topbar_class %}voll{% endblock %}
 
@@ -9,6 +10,7 @@
   <section class="vz-kopf">
     <div class="vz-titel">
       <ol class="brot"><li><a href="{{ url() }}">Start</a></li><li><a href="{{ url('berater/') }}">Tools</a></li><li><span aria-current="page">Verzeichnis</span></li></ol>
+      {{ jsonld_brot([("Tools", "berater/"), ("Verzeichnis", "")]) }}
       <h1>Das KI-Verzeichnis</h1>
       <p>{{ total }} KI-Tools für Schweizer KMU, eingeordnet nach Datenort und Datenschutz. Klicken Sie auf ein Tool für den ausführlichen Steckbrief.</p>
     </div>

@@ -1,4 +1,6 @@
 {% from "_makros.html" import amp, kat, lst with context %}
+{# Ausschnitt für die Seitenleiste – die vollständige Seite (index.html daneben) soll in Google erscheinen, nicht dieser #}
+<meta name="robots" content="noindex">
 <article class="det">
   {{ kat(tool) }}
   <h1>{{ tool.name }}</h1>

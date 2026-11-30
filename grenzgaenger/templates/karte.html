@@ -2,6 +2,7 @@
 {% from "_makros.html" import kampel, qliste, stand, brot, druck with context %}
 {% block title %}{{ k.titel }}{% endblock %}
 {% block description %}{{ AMPEL_KARTE[k.ampel].label }}: {{ k.kurz_einfach }} {{ k.warum_einfach }}{% endblock %}
+{% block jsonld %}{{ jsonld_faq([(k.titel, k.kurz_einfach ~ " " ~ k.warum_einfach ~ " Beispiel: " ~ k.beispiel)]) }}{% endblock %}
 {% block content %}
 <article>
   <div class="seitenkopf karte-kopf">

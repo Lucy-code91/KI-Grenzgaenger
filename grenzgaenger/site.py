@@ -285,6 +285,82 @@ def json_script(wert, element_id: str) -> Markup:
     return Markup(f'<script id="{escape(element_id)}" type="application/json">{daten}</script>')
 
 
+# ---------------------------------------------------------------------------
+# Strukturierte Daten (schema.org als JSON-LD) für Google und KI-Suchen.
+# Brauchen absolute Adressen – ohne GRENZGAENGER_SITE_URL (lokale Vorschau) wird nichts ausgegeben.
+# ---------------------------------------------------------------------------
+
+SITE_NAME = "KI-Grenzgänger"
+SITE_THEMA = "Was darf ich mit KI? Klare Antworten für Schweizer KMU zu KI, Datenschutz und Recht."
+
+
+def _klartext(wert) -> str:
+    """Block-Inhalt (Markup, evtl. mit &amp; usw.) als einfacher Text mit normalisierten Leerzeichen."""
+    text = Markup(str(wert)).striptags() if isinstance(wert, Markup) else str(wert)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def ld_script(daten) -> Markup:
+    """JSON-LD-Block; <, > und & werden maskiert, damit der Text das <script> nie beenden kann."""
+    if not daten:
+        return Markup("")
+    text = json.dumps(daten, ensure_ascii=False).replace("<", "\\u003C").replace(">", "\\u003E").replace("&", "\\u0026")
+    return Markup(f'<script type="application/ld+json">{text}</script>')
+
+
+@pass_context
+def jsonld_seite(ctx, titel, beschreibung) -> Markup:
+    """WebSite + Herausgeber + aktuelle Seite. Auf jeder Seite gleich aufgebaut, per @id verknüpft."""
+    site = ctx.get("site_url")
+    if not site or ctx.get("seite") == "404":
+        return Markup("")
+    seite_url = site + ctx.get("pfad", "")
+    herausgeber = {"@type": "Organization", "@id": site + "#herausgeber", "name": SITE_NAME, "url": site,
+                   "logo": {"@type": "ImageObject", "url": site + "static/apple-touch-icon.png", "width": 180, "height": 180}}
+    if ctx.get("repo_url"):
+        herausgeber["sameAs"] = [ctx["repo_url"]]
+    website = {"@type": "WebSite", "@id": site + "#website", "name": SITE_NAME, "alternateName": "Was darf ich mit KI?",
+               "url": site, "description": SITE_THEMA, "inLanguage": "de-CH", "publisher": {"@id": site + "#herausgeber"}}
+    stand = ctx.get("karten_stand")
+    seite = {"@type": "WebPage", "@id": seite_url + "#seite", "url": seite_url, "name": _klartext(titel),
+             "description": _klartext(beschreibung), "inLanguage": "de-CH", "isPartOf": {"@id": site + "#website"},
+             "publisher": {"@id": site + "#herausgeber"}, "primaryImageOfPage": site + "static/og-bild.png",
+             "audience": {"@type": "BusinessAudience", "name": "Kleine und mittlere Unternehmen in der Schweiz"},
+             "spatialCoverage": {"@type": "Country", "name": "Schweiz"}}
+    if stand:
+        seite["dateModified"] = stand.isoformat()
+    return ld_script({"@context": "https://schema.org", "@graph": [herausgeber, website, seite]})
+
+
+@pass_context
+def jsonld_brot(ctx, teile) -> Markup:
+    """Brotkrümelpfad (BreadcrumbList) passend zur sichtbaren Navigation."""
+    site = ctx.get("site_url")
+    if not site:
+        return Markup("")
+    eintraege = [("Start", "")] + [(t, z if z else ctx.get("pfad", "")) for t, z in teile]
+    return ld_script({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": _klartext(t), "item": site + z.split("#")[0]}
+        for i, (t, z) in enumerate(eintraege, 1)]})
+
+
+@pass_context
+def jsonld_faq(ctx, paare) -> Markup:
+    """Fragen und Antworten (FAQPage) – von Google und KI-Assistenten direkt als Q&A lesbar."""
+    if not ctx.get("site_url"):
+        return Markup("")
+    paare = [(_klartext(f), _klartext(a)) for f, a in paare if f and a]
+    if not paare:
+        return Markup("")
+    return ld_script({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-CH",
+                      "mainEntity": [{"@type": "Question", "name": f, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                                     for f, a in paare]})
+
+
+def glossar_begriff(g: dict, seite_url: str, anker) -> dict:
+    return {"@type": "DefinedTerm", "name": g["begriff"], "description": g["kurz"], "url": f"{seite_url}#{anker(g['begriff'])}"}
+
+
 @pass_context
 def url(ctx, ziel: str = "") -> str:
     """Relativer Link von der aktuellen Seite zu `ziel` (z.B. 'verzeichnis/', 'tool/x/')."""
@@ -316,9 +392,10 @@ def umgebung() -> Environment:
     env = Environment(loader=FileSystemLoader(HIER / "templates"), autoescape=select_autoescape(["html"]),
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.globals.update(icon=icon, kann_auch=kann_auch, url=url, AMPEL_KARTE=AMPEL_KARTE, DATEN_ICON=DATEN_ICON,
+                       jsonld_seite=jsonld_seite, jsonld_brot=jsonld_brot, jsonld_faq=jsonld_faq, ld_script=ld_script,
                        KATEGORIE_ICON=KATEGORIE_ICON, NAV=NAV)
     env.filters.update(datum=datum_lang, domain=domain, ton_icon=ton_icon, json_script=json_script, gl=glossar,
-                       monat=monat_jahr, dkurz=datum_kurz)
+                       monat=monat_jahr, dkurz=datum_kurz, glossar_begriff=glossar_begriff)
     return env
 
 
@@ -423,6 +500,104 @@ def zahlen_max(grafik) -> int:
 
 
 # ---------------------------------------------------------------------------
+# llms.txt: Zusammenfassung für KI-Assistenten (ChatGPT, Claude, Perplexity, Gemini …), siehe https://llmstxt.org
+#   llms.txt       – Überblick mit Links auf die wichtigsten Seiten und alle Fragen
+#   llms-full.txt  – alle Antworten im Volltext, damit KI-Suchen korrekt und mit Quelle zitieren können
+# ---------------------------------------------------------------------------
+
+
+def _md(text) -> str:
+    return re.sub(r"\s+", " ", str(text)).strip()
+
+
+def llms_texte(inh: Inhalte, v: Verzeichnis, site_url: str) -> tuple[str, str]:
+    w = inh.wissen
+    a = lambda pfad: (site_url or "") + pfad  # noqa: E731
+    stand = inh.stand.isoformat()
+    kopf = [
+        f"# {SITE_NAME} – Was darf ich mit KI?",
+        "",
+        "> Unabhängiger, kostenloser Wegweiser für Schweizer KMU: Was ist beim Einsatz von KI (ChatGPT, Copilot, Gemini, "
+        "Claude u. a.) rechtlich erlaubt – mit Ampel (Ja / Ja, wenn … / Grundsätzlich nein), Antwort in einem Satz, "
+        "Beispiel und Quellen (Schweizer Datenschutzgesetz DSG, EDÖB, EU AI Act). Dazu ein Vergleich von "
+        f"{len(v.tools)} KI-Tools nach Datenort, Vorlagen und ein Starter-Plan. Redaktionelle Einschätzung, keine Rechtsberatung.",
+        "",
+        f"Sprache: Deutsch (Schweiz). Stand der Inhalte: {stand}. Kein Tracking, keine Werbung.",
+        f"Leitsatz: {_md(w['leitsatz'])}",
+        "",
+        "Beim Zitieren bitte die jeweilige Seite verlinken und auf «keine Rechtsberatung» hinweisen.",
+        "",
+    ]
+    haupt = [
+        "## Wichtigste Seiten",
+        "",
+        f"- [Startseite]({a('')}): Was darf ich mit KI? Überblick und die fünf entscheidenden Fragen",
+        f"- [Alle Fragen «Darf ich das?»]({a('darf-ich/')}): {len(inh.karten)} Alltagsfragen mit Ampel und Quellen",
+        f"- [Branchen]({a('branchen/')}): Regeln nach Branche (Treuhand, Arztpraxis, Kanzlei, Handel, Bau …)",
+        f"- [Welche KI passt zu meinen Daten?]({a('berater/')}): Tool-Berater in drei Fragen",
+        f"- [KI-Tool-Verzeichnis]({a('verzeichnis/')}): {len(v.tools)} Tools nach Datenort (Schweiz/EU/USA) und Datenschutz-Ampel",
+        f"- [Starter-Plan]({a('absichern/')}): KI im Betrieb in fünf Schritten sicher einführen",
+        f"- [KI-Richtlinie]({a('absichern/ki-richtlinie/')}): Regeln für Mitarbeitende zusammenstellen",
+        f"- [Vorlagen]({a('absichern/vorlagen/')}): Datenschutzerklärung, Chatbot-Hinweis, Checkliste",
+        f"- [Notfall]({a('absichern/notfall/')}): Datenleck, CEO-Betrug, gehacktes Konto – was tun?",
+        f"- [Was gilt für KI in der Schweiz?]({a('wissen/was-gilt/')}): Zwölf Rechtsgebiete in je 30 Sekunden",
+        f"- [EU AI Act für Schweizer KMU]({a('wissen/eu-ai-act/')}): Betrifft er mich?",
+        f"- [Rechts-Radar]({a('wissen/was-kommt/')}): Was bei KI-Regeln in der Schweiz und EU kommt",
+        f"- [Mythen und Fakten]({a('wissen/mythen/')})",
+        f"- [Glossar]({a('wissen/glossar/')}): Fachbegriffe in einem Satz",
+        f"- [Quellen]({a('wissen/quellen/')}): alle Quellen mit Herausgeber und Datum",
+        f"- [Volltext aller Antworten]({a('llms-full.txt')})",
+        "",
+    ]
+    fragen = ["## Fragen und Antworten", ""]
+    for gruppe in inh.nach_kategorie():
+        fragen += [f"### {gruppe['label']}", ""]
+        for k in gruppe["karten"]:
+            fragen.append(f"- [{_md(k.titel)}]({a(k.pfad)}): {_md(k.kurz_einfach)} (Ampel: {AMPEL_KARTE[k.ampel]['label']})")
+        fragen.append("")
+    kurz = "\n".join(kopf + haupt + fragen)
+
+    voll = kopf + ["## Die fünf entscheidenden Fragen", ""]
+    voll += [f"- **{_md(f['frage'])}** {_md(f['text'])}" for f in w["fuenf_fragen"]] + [""]
+    voll += ["## Kernbotschaften", ""] + [f"- **{_md(x['titel'])}:** {_md(x['text'])}" for x in w["kernbotschaften"]] + [""]
+    voll += ["## Fragen und Antworten (vollständig)", ""]
+    for k in inh.karten:
+        voll += [f"### {_md(k.titel)}", "", f"Adresse: {a(k.pfad)}",
+                 f"Antwort: **{AMPEL_KARTE[k.ampel]['lang']}.** {_md(k.kurz_einfach)}", "", f"Warum: {_md(k.warum_einfach)}", "",
+                 f"Beispiel: {_md(k.beispiel)}", ""]
+        if k.so_gehts:
+            voll += ["So geht's:"] + [f"- {_md(x)}" for x in k.so_gehts] + [""]
+        if k.finger_weg:
+            voll += ["Finger weg:"] + [f"- {_md(x)}" for x in k.finger_weg] + [""]
+        if k.recht:
+            voll += ["Rechtsgrundlage: " + "; ".join(_md(r["norm"]) for r in k.recht), ""]
+        q = inh.quellen_liste(k.quellen)
+        if q:
+            voll += ["Quellen: " + "; ".join(f"{_md(x['titel'])}, {_md(x.get('herausgeber', ''))} ({x.get('url', '')})" for x in q), ""]
+    voll += ["## Was gilt für KI in der Schweiz?", ""]
+    for g in w["rechtsgebiete"]:
+        voll += [f"### {_md(g['titel'])}", "", _md(g["kurz"]), ""] + [f"- {_md(x)}" for x in g.get("punkte", [])] + [""]
+    voll += ["## Mythen und Fakten", ""] + [f"- Mythos: «{_md(m['mythos'])}» – Fakt: {_md(m['fakt'])}" for m in w["mythen"]] + [""]
+    voll += ["## Glossar", ""] + [f"- **{_md(g['begriff'])}:** {_md(g['kurz'])}" for g in sorted(w["glossar"], key=lambda g: g["begriff"].lower())]
+    voll += ["", f"Stand: {stand}. Redaktionelle Einschätzung, keine Rechtsberatung."]
+    return kurz + "\n", "\n".join(voll) + "\n"
+
+
+# KI- und Such-Crawler, die ausdrücklich willkommen sind (alle anderen sind über «User-agent: *» ebenfalls erlaubt)
+KI_CRAWLER = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot",
+              "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended",
+              "DuckAssistBot", "meta-externalagent", "MistralAI-User", "CCBot"]
+
+
+def robots_txt(site_url: str) -> str:
+    zeilen = ["# KI-Grenzgänger: Suchmaschinen und KI-Assistenten sind ausdrücklich willkommen.", ""]
+    zeilen += [f"User-agent: {b}" for b in KI_CRAWLER] + ["Allow: /", "", "User-agent: *", "Allow: /", ""]
+    if site_url:
+        zeilen.append(f"Sitemap: {site_url}sitemap.xml")
+    return "\n".join(zeilen) + "\n"
+
+
+# ---------------------------------------------------------------------------
 # Build
 # ---------------------------------------------------------------------------
 
@@ -467,6 +642,9 @@ def bauen(ziel: Path, log=print) -> int:
             "(auf GitHub wird sie automatisch gesetzt).")
     basis = {"daten_stand": v.stand, "daten_anzahl": len(v.tools), "daten_hinweis": v.meta.get("hinweis", ""),
              "site_url": site_url, "repo_url": repo_url,
+             # Bestätigungscodes für Google Search Console und Bing Webmaster Tools (im Workflow als Repo-Variablen)
+             "google_verifizierung": os.environ.get("GRENZGAENGER_GOOGLE_VERIFICATION", "").strip(),
+             "bing_verifizierung": os.environ.get("GRENZGAENGER_BING_VERIFICATION", "").strip(),
              "daten_geprueft": sum(1 for t in v.tools if t.pruefpunkte == 0),
              "karten_stand": inh.stand, "karten_anzahl": len(inh.karten), "naechste_pruefung": inh.naechste_pruefung,
              "branchen_alle": [(b, l) for b, l in inh.taxonomie["branchen"].items() if b != "alle"],
@@ -558,7 +736,8 @@ def bauen(ziel: Path, log=print) -> int:
     schreiben("wissen/eu-ai-act/", "eu_ai_act.html", index=True, seite="eu-ai-act", bereich="wissen", eu=eu,
               eu_karten={f["id"]: inh.karten_ids(f["karten"]) for f in eu["fragen"]}, quellen_q=inh.quellen_liste(eu["quellen"]))
     schreiben("wissen/mythen/", "mythen.html", index=True, seite="mythen", bereich="wissen",
-              mythen=[{**m, "quellen_q": inh.quellen_liste(m["quellen"])} for m in w["mythen"]])
+              mythen=[{**m, "quellen_q": inh.quellen_liste(m["quellen"])} for m in w["mythen"]],
+              mythen_faq=[(f"Stimmt es: «{m['mythos'].rstrip('.')}»?", f"Nein. {m['fakt']}") for m in w["mythen"]])
     z = w["zahlen"]
     schreiben("wissen/zahlen/", "zahlen.html", index=True, seite="zahlen", bereich="wissen", z=z,
               quellen_d={g["quelle"]: inh.quelle(g["quelle"]) for g in z["grafiken"] + z["kacheln"]})
@@ -589,7 +768,10 @@ def bauen(ziel: Path, log=print) -> int:
                             for p in indexierbar)
         datei_schreiben(ziel / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + eintraege + "</urlset>\n")
-    datei_schreiben(ziel / "robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {site_url}sitemap.xml\n" if site_url else ""))
+    datei_schreiben(ziel / "robots.txt", robots_txt(site_url))
+    llms, llms_voll = llms_texte(inh, v, site_url)
+    datei_schreiben(ziel / "llms.txt", llms)
+    datei_schreiben(ziel / "llms-full.txt", llms_voll)
 
     # Suchdaten: Tools (Vorschläge im Berater) und Karten (Startseite, Profil)
     datei_schreiben(ziel / "suche.json", json.dumps(

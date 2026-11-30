@@ -17,13 +17,23 @@
   <meta property="og:image:alt" content="KI-Grenzgänger – Was darf ich mit KI? Klare Antworten für Schweizer KMU">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0f1c2e">
+  <meta name="robots" content="max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="KI-Grenzgänger">
+  {% if google_verifizierung %}<meta name="google-site-verification" content="{{ google_verifizierung }}">{% endif %}
+  {% if bing_verifizierung %}<meta name="msvalidate.01" content="{{ bing_verifizierung }}">{% endif %}
+  <link rel="alternate" type="text/plain" title="Zusammenfassung für KI-Assistenten" href="{{ root }}llms.txt">
   {% if site_url %}
   <meta property="og:url" content="{{ site_url }}{{ pfad }}">
   <link rel="canonical" href="{{ site_url }}{{ pfad }}">
   {% endif %}
   {% block head %}{% endblock %}
   <link rel="stylesheet" href="{{ root }}static/style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1c2e'/%3E%3Cpath d='M16 5v4M16 13v6M16 23v4M6 16h14' fill='none' stroke-linecap='round' stroke='white' stroke-width='2.4'/%3E%3Cpath d='M21 11l5 5-5 5' fill='none' stroke-linecap='round' stroke='%232ee6e6' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{ root }}static/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="{{ root }}static/apple-touch-icon.png">
+  {# Strukturierte Daten (schema.org) – helfen Google und KI-Suchen, Seite, Herausgeber und Inhalt einzuordnen #}
+  {{ jsonld_seite(self.title(), self.description()) }}
+  {% block jsonld %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>

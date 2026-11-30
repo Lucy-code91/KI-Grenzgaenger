@@ -48,6 +48,26 @@ Der Workflow setzt zwei Adressen automatisch:
 `GRENZGAENGER_SITE_URL` (öffentliche Adresse – nötig für die LinkedIn-Vorschau) und `GRENZGAENGER_REPO_URL` (für «Fehler melden»).
 Bei eigener Domain `GRENZGAENGER_SITE_URL` im Workflow fest eintragen. Lokal sind beide leer; die Seite funktioniert trotzdem.
 
+### Google, Bing und KI-Suchen
+
+Der Build erzeugt automatisch:
+
+- `sitemap.xml` (alle indexierbaren Seiten) und `robots.txt` (Suchmaschinen und KI-Crawler ausdrücklich erlaubt)
+- `llms.txt` (Überblick für KI-Assistenten) und `llms-full.txt` (alle Antworten im Volltext)
+- strukturierte Daten (schema.org): Website/Herausgeber, Brotkrümel, Fragen-Antworten (Karten, Mythen), Glossar
+- Canonical-Links, Vorschau-Tags und Favicons (`design/build_favicons.py`)
+
+Einmalig von Hand:
+
+1. [Google Search Console](https://search.google.com/search-console): Eigenschaft «URL-Präfix» mit der öffentlichen Adresse anlegen,
+   Methode «HTML-Tag» wählen und nur den Code aus `content="…"` in GitHub unter
+   **Settings → Secrets and variables → Actions → Variables** als `GOOGLE_SITE_VERIFICATION` speichern.
+   Workflow neu laufen lassen, dann bestätigen und unter «Sitemaps» `sitemap.xml` einreichen.
+2. [Bing Webmaster Tools](https://www.bing.com/webmasters): Seite aus der Search Console importieren
+   (oder Code als `BING_SITE_VERIFICATION`). Bing speist auch ChatGPT-Suche, Copilot und DuckDuckGo.
+3. Empfohlen: eigene Domain (z.B. `ki-grenzgaenger.ch`). Unter `github.io/<repo>/` lesen Suchmaschinen
+   `robots.txt` und `llms.txt` nicht, weil sie nur im Hauptverzeichnis einer Domain gelten.
+
 ### Seiten
 
 Navigation mit fünf Punkten: **Fragen · Tools · Absichern · Wissen · Über uns**. Die Startseite folgt der Storyline

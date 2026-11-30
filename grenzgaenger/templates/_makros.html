@@ -63,6 +63,7 @@
   <li><a href="{{ url() }}">Start</a></li>
   {% for text, ziel in teile %}<li>{% if ziel %}<a href="{{ url(ziel) }}">{{ text }}</a>{% else %}<span aria-current="page">{{ text }}</span>{% endif %}</li>{% endfor %}
 </ol>
+{{ jsonld_brot(teile) }}
 {%- endmacro %}
 
 {% macro druck(text="Drucken oder als PDF speichern") -%}

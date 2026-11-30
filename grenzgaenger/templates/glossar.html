@@ -2,6 +2,8 @@
 {% from "_makros.html" import brot, stand with context %}
 {% block title %}Glossar: KI und Datenschutz verständlich erklärt{% endblock %}
 {% block description %}Fachbegriffe zu KI und Datenschutz in einem Satz erklärt: AVV, DSFA, Abuse Monitoring, Berufsgeheimnis, CLOUD Act, Hochrisiko-KI und mehr.{% endblock %}
+{% block jsonld %}{% if site_url %}{{ ld_script({"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Glossar KI und Datenschutz", "inLanguage": "de-CH", "url": site_url ~ pfad,
+  "hasDefinedTerm": glossar|map("glossar_begriff", site_url ~ pfad, anker)|list}) }}{% endif %}{% endblock %}
 {% block content %}
 <div class="seitenkopf">
   <div class="wrap schmal">
