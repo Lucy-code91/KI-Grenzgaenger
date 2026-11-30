@@ -393,7 +393,7 @@ def umgebung() -> Environment:
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.globals.update(icon=icon, kann_auch=kann_auch, url=url, AMPEL_KARTE=AMPEL_KARTE, DATEN_ICON=DATEN_ICON,
                        jsonld_seite=jsonld_seite, jsonld_brot=jsonld_brot, jsonld_faq=jsonld_faq, ld_script=ld_script,
-                       KATEGORIE_ICON=KATEGORIE_ICON, NAV=NAV)
+                       KATEGORIE_ICON=KATEGORIE_ICON, NAV=NAV, nav_aktuell=nav_aktuell)
     env.filters.update(datum=datum_lang, domain=domain, ton_icon=ton_icon, json_script=json_script, gl=glossar,
                        monat=monat_jahr, dkurz=datum_kurz, glossar_begriff=glossar_begriff)
     return env
@@ -403,13 +403,54 @@ def umgebung() -> Environment:
 # Navigation: höchstens fünf Hauptpunkte (Fragen · Tools · Absichern · Wissen · Über uns)
 # ---------------------------------------------------------------------------
 
+def _np(label, ziel, icon, text, auch=()):
+    """Eine Unterseite im Menü. «auch»: weitere Pfad-Anfänge, auf denen der Punkt als aktuell gilt."""
+    return {"label": label, "ziel": ziel, "icon": icon, "text": text, "auch": (ziel, *auch)}
+
+
 NAV = [
-    ("fragen", "Fragen", "darf-ich/"),
-    ("tools", "Tools", "berater/"),
-    ("absichern", "Absichern", "absichern/"),
-    ("wissen", "Wissen", "wissen/"),
-    ("ueber", "Über uns", "ueber/"),
+    {"key": "fragen", "label": "Fragen", "ziel": "darf-ich/", "intro": "Was ist erlaubt – mit Ampel und Quellen.",
+     "unter": [
+         _np("Darf ich das?", "darf-ich/", "question", "Alle Fragen mit Ampel und Antwort"),
+         _np("Daten einordnen", "daten-einordnen/", "db", "In drei Fragen: Wie heikel sind meine Daten?"),
+         _np("Nach Branche", "branchen/", "brief", "Was in Ihrer Branche besonders gilt"),
+     ]},
+    {"key": "tools", "label": "Tools", "ziel": "berater/", "intro": "Welche KI passt – und wo landen die Daten?",
+     "unter": [
+         _np("Tool-Berater", "berater/", "route", "Drei Fragen, passende Tools"),
+         _np("Alle Tools im Vergleich", "verzeichnis/", "tool", "Die ganze Tabelle mit Filtern", auch=("tool/",)),
+         _np("So bewerten wir", "grundlagen/", "info", "Ampeln, Datenort und Leistung erklärt"),
+     ]},
+    {"key": "absichern", "label": "Absichern", "ziel": "absichern/", "intro": "KI im Betrieb sicher einführen.",
+     "unter": [
+         _np("Starter-Plan", "absichern/", "flag", "Schritt für Schritt zum sicheren Einsatz"),
+         _np("KI-Richtlinie", "absichern/ki-richtlinie/", "doc", "In fünf Minuten zusammenstellen"),
+         _np("Vorlagen", "absichern/vorlagen/", "copy", "Datenschutzerklärung, Chatbot-Hinweis, Checkliste"),
+         _np("Merkblatt fürs Team", "absichern/merkblatt/", "users", "Eine Seite zum Aufhängen"),
+         _np("Notfall", "absichern/notfall/", "alert", "Datenleck, CEO-Betrug, Angriff – was tun?"),
+         _np("Fachperson & Anlaufstellen", "absichern/fachperson/", "phone", "Wann Sie Hilfe holen sollten"),
+     ]},
+    {"key": "wissen", "label": "Wissen", "ziel": "wissen/", "intro": "KI und Recht in der Schweiz – verständlich erklärt.",
+     "unter": [
+         _np("Das Wichtigste", "wissen/", "bulb", "KI und Recht in Kürze"),
+         _np("Was gilt", "wissen/was-gilt/", "ch", "Die Rechtsgebiete erklärt"),
+         _np("Was kommt", "wissen/was-kommt/", "radar", "Rechts-Radar Schweiz und EU"),
+         _np("EU AI Act", "wissen/eu-ai-act/", "eu", "Betrifft er mich?"),
+         _np("Mythen und Fakten", "wissen/mythen/", "quote", "Was stimmt – und was nicht"),
+         _np("Zahlen", "wissen/zahlen/", "chart", "Wie Schweizer KMU KI nutzen"),
+         _np("Marktanalyse", "marktanalyse/", "globe", "KI-Tools in der Schweiz und Europa"),
+         _np("Glossar", "wissen/glossar/", "book", "Fachbegriffe kurz erklärt"),
+         _np("Quellen", "wissen/quellen/", "layers", "Worauf sich unsere Antworten stützen"),
+     ]},
+    {"key": "ueber", "label": "Über uns", "ziel": "ueber/", "intro": "", "unter": []},
 ]
+
+
+def nav_aktuell(pfad: str) -> str:
+    """Ziel der Unterseite, zu der die offene Seite gehört (längster passender Pfad gewinnt), sonst ""."""
+    treffer = [(len(p), u["ziel"]) for n in NAV for u in n["unter"] for p in u["auch"] if pfad.startswith(p)]
+    return max(treffer)[1] if treffer else ""
+
 
 GRUENE_BEISPIELE = ["A12", "A2", "A14", "A13", "B6"]
 

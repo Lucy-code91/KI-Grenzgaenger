@@ -499,9 +499,50 @@ function initMenu() {
     btn.setAttribute("aria-expanded", String(auf));
   };
   btn.addEventListener("click", (e) => { e.stopPropagation(); setzen(!nav.classList.contains("offen")); });
-  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setzen(false); });
+
+  // Unterseiten pro Kapitel: Pfeil-Knopf klappt das Panel auf (Desktop) bzw. das Akkordeon (Handy)
+  const punkte = [...nav.querySelectorAll("[data-nav-punkt]")].filter((p) => p.querySelector("[data-nav-auf]"));
+  const handy = window.matchMedia("(max-width: 860px)");
+  const unter = (p, auf) => {
+    p.classList.toggle("offen", auf);
+    p.querySelector("[data-nav-auf]").setAttribute("aria-expanded", String(auf));
+  };
+  const alleZu = (ausser) => punkte.forEach((p) => { if (p !== ausser) unter(p, false); });
+  punkte.forEach((p) => {
+    const auf = p.querySelector("[data-nav-auf]");
+    auf.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const neu = !p.classList.contains("offen");
+      if (!handy.matches) alleZu(p);
+      unter(p, neu);
+    });
+    // Desktop: Panel schliesst, sobald der Fokus das Kapitel verlässt
+    p.addEventListener("focusout", (e) => { if (!handy.matches && !p.contains(e.relatedTarget)) unter(p, false); });
+    // … und sobald die Maus es verlässt (sonst bliebe ein angeklicktes Panel offen hängen)
+    p.addEventListener("mouseleave", () => {
+      if (handy.matches || !p.classList.contains("offen")) return;
+      unter(p, false);
+      if (p.contains(document.activeElement)) document.activeElement.blur();
+    });
+  });
+  // Handy: das Kapitel der offenen Seite ist im Menü schon aufgeklappt
+  const vorbereiten = () => {
+    alleZu();
+    if (handy.matches) { const hier = punkte.find((p) => p.classList.contains("ist-bereich")); if (hier) unter(hier, true); }
+  };
+  vorbereiten();
+  handy.addEventListener("change", vorbereiten);
+
+  document.addEventListener("click", (e) => {
+    if (nav.contains(e.target)) return;
+    setzen(false);
+    if (!handy.matches) alleZu();
+  });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("offen")) { setzen(false); btn.focus(); }
+    if (e.key !== "Escape") return;
+    const offen = punkte.find((p) => p.classList.contains("offen"));
+    if (offen && !handy.matches) { unter(offen, false); offen.querySelector("[data-nav-auf]").focus(); return; }
+    if (nav.classList.contains("offen")) { setzen(false); btn.focus(); }
   });
 }
 
