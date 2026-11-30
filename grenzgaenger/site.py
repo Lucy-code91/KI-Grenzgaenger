@@ -20,6 +20,7 @@ from markupsafe import Markup, escape
 
 from .data import (AMPEL, ANALYSE_GLOB, DATENHALTUNG, DOCS_DIR, FUNKTION_INFO, FUNKTIONEN, GRUPPE_RANG,
                    GRUPPEN, LEISTUNG, ORT_GRUPPEN, Verzeichnis, empfehlen, filtern, get_verzeichnis)
+from .karten import AMPEL_KARTE, BERATER_LABEL, DATEN_ICON, KATEGORIE_ICON, Inhalte, get_inhalte, verstaendlichkeit
 from .ui import icon, kann_auch
 
 HIER = Path(__file__).resolve().parent
@@ -44,7 +45,7 @@ FRAGEN = [
      "optionen": [
          ("", "doc", "Allgemeine Infos", "Texte, Ideen, Recherche – keine Kunden- oder Personendaten"),
          ("pd", "users", "Kunden- & Personendaten", "Namen, Adressen, Kundenakten, Mitarbeiterdaten"),
-         ("bg", "lock", "Berufsgeheimnis", "Anwalt, Ärztin, Treuhand, Behörde"),
+         ("bg", "lock", "Berufsgeheimnis", "Anwältin, Arzt, Therapie, Revision, Behörde"),
      ]},
     {"key": "ort", "titel": "Wo sollen Ihre Daten bleiben?", "hilfe": "Für die meisten KMU reicht Europa inkl. Schweiz.", "breit": False,
      "optionen": [
@@ -83,7 +84,7 @@ TITEL_TEILE = {
 
 def berater_pfad(antworten: dict) -> str:
     teile = [PFAD_NAMEN[f["key"]][antworten[f["key"]]] for f in FRAGEN if f["key"] in antworten]
-    return "berater/" + "".join(f"{t}/" for t in teile) if teile else ""
+    return "berater/" + "".join(f"{t}/" for t in teile)
 
 
 def berater_kontext(v: Verzeichnis, antworten: dict) -> dict:
@@ -239,7 +240,8 @@ def analyse_html(v: Verzeichnis, root: str):
             if ziel not in v.by_id:
                 raise BuildFehler(f"Marktanalyse verlinkt unbekanntes Tool: tool:{ziel}")
             return f'href="{root}tool/{ziel}/" data-drawer'
-        seiten = {"verzeichnis": "verzeichnis/", "grundlagen": "grundlagen/", "berater": ""}
+        seiten = {"verzeichnis": "verzeichnis/", "grundlagen": "grundlagen/", "berater": "berater/",
+                  "darf-ich": "darf-ich/", "absichern": "absichern/", "wissen": "wissen/"}
         if ziel.split("?")[0] not in seiten:
             raise BuildFehler(f"Marktanalyse verlinkt unbekannte Seite: seite:{ziel}")
         basis, _, query = ziel.partition("?")
@@ -289,12 +291,135 @@ def url(ctx, ziel: str = "") -> str:
     return (ctx["root"] + ziel) or "./"
 
 
+def monat_jahr(d) -> str:
+    if isinstance(d, str):
+        d = date.fromisoformat(d)
+    return f"{MONATE[d.month - 1]} {d.year}"
+
+
+def datum_kurz(d) -> str:
+    if isinstance(d, str):
+        d = date.fromisoformat(d)
+    return f"{d.day}.{d.month}.{d.year}"
+
+
+@pass_context
+def glossar(ctx, text: str) -> Markup:
+    """Fachbegriffe beim ersten Vorkommen auf der Seite als Tooltip auszeichnen."""
+    gesehen = ctx.get("_gl")
+    if gesehen is None:
+        return escape(text)
+    return get_inhalte().glossar_markup(text, gesehen)
+
+
 def umgebung() -> Environment:
     env = Environment(loader=FileSystemLoader(HIER / "templates"), autoescape=select_autoescape(["html"]),
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(icon=icon, kann_auch=kann_auch, url=url)
-    env.filters.update(datum=datum_lang, domain=domain, ton_icon=ton_icon, json_script=json_script)
+    env.globals.update(icon=icon, kann_auch=kann_auch, url=url, AMPEL_KARTE=AMPEL_KARTE, DATEN_ICON=DATEN_ICON,
+                       KATEGORIE_ICON=KATEGORIE_ICON, NAV=NAV)
+    env.filters.update(datum=datum_lang, domain=domain, ton_icon=ton_icon, json_script=json_script, gl=glossar,
+                       monat=monat_jahr, dkurz=datum_kurz)
     return env
+
+
+# ---------------------------------------------------------------------------
+# Navigation: höchstens fünf Hauptpunkte (Fragen · Tools · Absichern · Wissen · Über uns)
+# ---------------------------------------------------------------------------
+
+NAV = [
+    ("fragen", "Fragen", "darf-ich/"),
+    ("tools", "Tools", "berater/"),
+    ("absichern", "Absichern", "absichern/"),
+    ("wissen", "Wissen", "wissen/"),
+    ("ueber", "Über uns", "ueber/"),
+]
+
+GRUENE_BEISPIELE = ["A12", "A2", "A14", "A13", "B6"]
+
+
+# ---------------------------------------------------------------------------
+# Inhalte der neuen Seiten
+# ---------------------------------------------------------------------------
+
+
+def karte_kontext(inh: Inhalte, k) -> dict:
+    tax = inh.taxonomie
+    aehnlich = [x for x in inh.karten if x.kategorie == k.kategorie and x.id != k.id]
+    aehnlich.sort(key=lambda x: (x.ampel_info["rang"], x.id))
+    return {
+        "k": k, "weiter": inh.weiter(k), "quellen": inh.quellen_liste(k.quellen),
+        "recht": [{"norm": r["norm"], "url": inh.quellen[r["quelle"]]["url"] if r.get("quelle") in inh.quellen else ""}
+                  for r in k.recht],
+        "kategorie": tax["kategorien"][k.kategorie],
+        "branchen": [(b, tax["branchen"][b]) for b in k.branchen if b != "alle"],
+        "fuer_alle": "alle" in k.branchen,
+        "datenklassen": [(d, tax["datenklassen"][d]["label"]) for d in k.datenklassen],
+        "aehnlich": aehnlich[:5],
+    }
+
+
+def fragen_kontext(inh: Inhalte) -> dict:
+    tax = inh.taxonomie
+    return {
+        "gruppen": inh.nach_kategorie(), "top": inh.karten_ids(inh.meta["top"]), "anzahl": len(inh.karten),
+        "branchen": [(b, l) for b, l in tax["branchen"].items() if b != "alle"],
+        "datenklassen": [(d, x["label"]) for d, x in tax["datenklassen"].items()],
+        "kategorien": [(g["id"], g["label"]) for g in inh.nach_kategorie()],
+        "zaehler": inh.zaehler(),
+    }
+
+
+def branche_kontext(inh: Inhalte, bid: str) -> dict:
+    b = inh.wissen["branchen"][bid]
+    auswahl = inh.karten_ids(b["karten"])
+    spezifisch, allgemein = inh.fuer_branche(bid)
+    weitere = [k for k in spezifisch if k not in auswahl]
+    allgemein.sort(key=lambda k: (k.ampel_info["rang"], k.id))
+    hinweise = [{"text": h["text"], "quellen": inh.quellen_liste(h["quellen"])} for h in b["hinweise"]]
+    return {"bid": bid, "b": b, "label": inh.taxonomie["branchen"][bid], "auswahl": auswahl, "weitere": weitere,
+            "allgemein": allgemein, "hinweise": hinweise, "berater_label": BERATER_LABEL[b["berater"]]}
+
+
+def helfer_seiten(inh: Inhalte):
+    """Daten-Helfer: Fragen und Ergebnisse als einzelne Seiten (funktioniert ohne JavaScript)."""
+    h = inh.wissen["daten_helfer"]
+    tax = inh.taxonomie["datenklassen"]
+
+    def pfad(ziel):
+        if ziel.startswith("="):
+            return f"daten-einordnen/ergebnis/{ziel[1:].replace('_', '-')}/"
+        return "daten-einordnen/" if ziel == h["start"] else f"daten-einordnen/{ziel.replace('_', '-')}/"
+
+    # Tiefe und Vorgänger jeder Frage
+    tiefe, eltern = {h["start"]: 1}, {}
+    offen = [h["start"]]
+    while offen:
+        nid = offen.pop(0)
+        for a in h["fragen"][nid]["antworten"]:
+            z = a["ziel"]
+            if not z.startswith("=") and z not in tiefe:
+                tiefe[z] = tiefe[nid] + 1
+                eltern[z] = nid
+                offen.append(z)
+    total = max(tiefe.values())
+    for nid, f in h["fragen"].items():
+        yield pfad(nid), "frage", {
+            "frage": f, "nr": tiefe[nid], "total": total,
+            "antworten": [{"text": a["text"], "pfad": pfad(a["ziel"])} for a in f["antworten"]],
+            "zurueck": pfad(eltern[nid]) if nid in eltern else "",
+        }
+    for kid, e in h["ergebnisse"].items():
+        stufe = tax[kid]["berater_klasse"]
+        karten = [k for k in inh.karten if kid in k.datenklassen]
+        karten.sort(key=lambda k: (k.ampel_info["rang"], k.id))
+        yield pfad("=" + kid), "ergebnis", {
+            "klasse": kid, "label": tax[kid]["label"], "beschreibung": tax[kid]["beschreibung"], "e": e,
+            "stufe": stufe, "stufe_label": BERATER_LABEL[stufe], "karten": karten[:6], "anzahl": len(karten),
+        }
+
+
+def zahlen_max(grafik) -> int:
+    return max(w["wert"] for w in grafik["werte"])
 
 
 # ---------------------------------------------------------------------------
@@ -325,10 +450,15 @@ def _repo_aus_git() -> str:
     return f"https://github.com/{m.group(1)}" if m else ""
 
 
+
+
 def bauen(ziel: Path, log=print) -> int:
     # Nicht den ganzen Ordner löschen (unter Windows sperrt z.B. die laufende Vorschau einzelne Dateien),
     # sondern alles überschreiben und am Schluss nur veraltete Dateien entfernen.
     v = get_verzeichnis()
+    get_inhalte.cache_clear()
+    inh = get_inhalte()
+    w = inh.wissen
     ziel.mkdir(parents=True, exist_ok=True)
     env = umgebung()
     site_url, repo_url = adressen()
@@ -337,63 +467,138 @@ def bauen(ziel: Path, log=print) -> int:
             "(auf GitHub wird sie automatisch gesetzt).")
     basis = {"daten_stand": v.stand, "daten_anzahl": len(v.tools), "daten_hinweis": v.meta.get("hinweis", ""),
              "site_url": site_url, "repo_url": repo_url,
-             "daten_geprueft": sum(1 for t in v.tools if t.pruefpunkte == 0)}
+             "daten_geprueft": sum(1 for t in v.tools if t.pruefpunkte == 0),
+             "karten_stand": inh.stand, "karten_anzahl": len(inh.karten), "naechste_pruefung": inh.naechste_pruefung,
+             "branchen_alle": [(b, l) for b, l in inh.taxonomie["branchen"].items() if b != "alle"],
+             "datenklassen_alle": [(d, x["label"]) for d, x in inh.taxonomie["datenklassen"].items()]}
     seiten = 0
     geschrieben: set[Path] = set()
+    indexierbar: list[str] = []
 
     def datei_schreiben(out: Path, text: str):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(text, encoding="utf-8")
         geschrieben.add(out.resolve())
 
-    def schreiben(pfad: str, template: str, datei: str = "index.html", **ctx):
+    def schreiben(pfad: str, template: str, datei: str = "index.html", index: bool = False, **ctx):
         nonlocal seiten
         tiefe = pfad.count("/")
-        html = env.get_template(template).render(**basis, root="../" * tiefe, pfad=pfad, **ctx)
+        ctx.setdefault("bereich", "")
+        html = env.get_template(template).render(**basis, root="../" * tiefe, pfad=pfad, _gl=set(), **ctx)
         datei_schreiben(ziel / pfad / datei, html)
         seiten += 1
+        if index:
+            indexierbar.append(pfad)
 
-    # Berater (Startseite + alle Antwort-Kombinationen)
+    # Startseite
+    jetzt = [e for e in inh.zeitleiste() if not e["vergangen"]]
+    schreiben("", "start.html", index=True, seite="start", bereich="",
+              top=inh.karten_ids(inh.meta["top"]), gruen=inh.karten_ids(GRUENE_BEISPIELE),
+              fuenf=w["fuenf_fragen"], stufen=w["daten_stufen"], plan=w["starter_plan"], leitsatz=w["leitsatz"],
+              radar=jetzt[:3], neu=w["neuigkeiten"][0], kachel=w["zahlen"]["kacheln"][0],
+              kachel_quelle=inh.quelle(w["zahlen"]["kacheln"][0]["quelle"]), zaehler=inh.zaehler())
+
+    # Fragen «Darf ich das?»
+    schreiben("darf-ich/", "fragen.html", index=True, seite="fragen", bereich="fragen", **fragen_kontext(inh))
+    for k in inh.karten:
+        schreiben(k.pfad, "karte.html", index=True, seite="karte", bereich="fragen", **karte_kontext(inh, k))
+
+    # Daten-Helfer
+    for pfad, art, ctx in helfer_seiten(inh):
+        schreiben(pfad, "helfer.html", index=pfad == "daten-einordnen/", seite="helfer", bereich="fragen", art=art, **ctx)
+
+    # Branchen
+    branchen = [(bid, b, inh.taxonomie["branchen"][bid]) for bid, b in w["branchen"].items()]
+    schreiben("branchen/", "branchen.html", index=True, seite="branchen", bereich="fragen", branchen=branchen)
+    for bid, _, _ in branchen:
+        schreiben(f"branchen/{bid}/", "branche.html", index=True, seite="branche", bereich="fragen",
+                  **branche_kontext(inh, bid))
+
+    # Tools: Berater (alle Antwort-Kombinationen), Verzeichnis, Steckbriefe, Bewertung
     for antworten in alle_berater_zustaende():
-        schreiben(berater_pfad(antworten), "berater.html", seite="berater", **berater_kontext(v, antworten))
-
-    # Verzeichnis
-    schreiben("verzeichnis/", "verzeichnis.html", seite="verzeichnis", **verzeichnis_kontext(v))
-
-    # Steckbriefe: ganze Seite + Fragment für die Schublade
+        pfad = berater_pfad(antworten)
+        schreiben(pfad, "berater.html", index=pfad == "berater/", seite="berater", bereich="tools",
+                  **berater_kontext(v, antworten))
+    schreiben("verzeichnis/", "verzeichnis.html", index=True, seite="verzeichnis", bereich="tools",
+              **verzeichnis_kontext(v))
     for tool in v.tools:
         ctx = {"tool": tool, "gruppen": tool.detail_gruppen(v.labels)}
         aehnlich = [t for t in v.tools if t.id != tool.id and t.gruppe == tool.gruppe and t.dh["rang"] <= tool.dh["rang"]]
         aehnlich.sort(key=lambda t: (t.ampel_pd["rang"], t.dh["rang"], t.pruefpunkte))
-        schreiben(f"tool/{tool.id}/", "detail.html", seite="detail", aehnlich=aehnlich[:4], **ctx)
+        schreiben(f"tool/{tool.id}/", "detail.html", index=True, seite="detail", bereich="tools", aehnlich=aehnlich[:4], **ctx)
         schreiben(f"tool/{tool.id}/", "_steckbrief.html", datei="steckbrief.html", **ctx)
+    schreiben("grundlagen/", "grundlagen.html", index=True, seite="grundlagen", bereich="tools", ampel=AMPEL,
+              datenhaltung=DATENHALTUNG)
 
-    # Grundlagen, Marktanalyse
-    schreiben("grundlagen/", "grundlagen.html", seite="grundlagen", ampel=AMPEL, datenhaltung=DATENHALTUNG)
-    schreiben("ueber/", "ueber.html", seite="ueber")
+    # Absichern
+    vorlagen = [{**x, "basis_q": inh.quellen_liste(x["basis"])} for x in w["vorlagen"]]
+    schreiben("absichern/", "absichern.html", index=True, seite="absichern", bereich="absichern", plan=w["starter_plan"])
+    schreiben("absichern/ki-richtlinie/", "richtlinie.html", index=True, seite="richtlinie", bereich="absichern",
+              r=w["richtlinie"], basis_q=inh.quellen_liste(w["richtlinie"]["basis"]))
+    schreiben("absichern/vorlagen/", "vorlagen.html", index=True, seite="vorlagen", bereich="absichern", vorlagen=vorlagen)
+    schreiben("absichern/merkblatt/", "merkblatt.html", index=True, seite="merkblatt", bereich="absichern", m=w["merkblatt"])
+    stellen = {s["name"]: s for s in w["anlaufstellen"]["stellen"]}
+    notfaelle = [{**n, "kontakte_d": [stellen[c] for c in n["kontakte"]], "quellen_q": inh.quellen_liste(n["quellen"]),
+                  "karte_k": inh.by_id.get(n["karte"])} for n in w["notfall"]]
+    schreiben("absichern/notfall/", "notfall.html", index=True, seite="notfall", bereich="absichern", notfaelle=notfaelle)
+    schreiben("absichern/fachperson/", "fachperson.html", index=True, seite="fachperson", bereich="absichern",
+              a=w["anlaufstellen"], quellen_q=inh.quellen_liste([s["quelle"] for s in w["anlaufstellen"]["stellen"]]))
+
+    # Wissen
+    schreiben("wissen/", "wissen.html", index=True, seite="wissen", bereich="wissen", kern=w["kernbotschaften"],
+              kern_q=lambda ids: inh.quellen_liste(ids))
+    rg = [{**x, "quellen_q": inh.quellen_liste(x["quellen"]), "karten_k": inh.karten_ids(x["karten"]),
+           "recht_l": [{"norm": r["norm"], "url": inh.quellen[r["quelle"]]["url"]} for r in x["recht"]]}
+          for x in w["rechtsgebiete"]]
+    schreiben("wissen/was-gilt/", "was_gilt.html", index=True, seite="was-gilt", bereich="wissen", gebiete=rg)
+    zl = inh.zeitleiste()
+    schreiben("wissen/was-kommt/", "was_kommt.html", index=True, seite="was-kommt", bereich="wissen", zeitleiste=zl,
+              quellen_d={e["quelle"]: inh.quelle(e["quelle"]) for e in zl})
+    eu = w["eu_ai_act"]
+    schreiben("wissen/eu-ai-act/", "eu_ai_act.html", index=True, seite="eu-ai-act", bereich="wissen", eu=eu,
+              eu_karten={f["id"]: inh.karten_ids(f["karten"]) for f in eu["fragen"]}, quellen_q=inh.quellen_liste(eu["quellen"]))
+    schreiben("wissen/mythen/", "mythen.html", index=True, seite="mythen", bereich="wissen",
+              mythen=[{**m, "quellen_q": inh.quellen_liste(m["quellen"])} for m in w["mythen"]])
+    z = w["zahlen"]
+    schreiben("wissen/zahlen/", "zahlen.html", index=True, seite="zahlen", bereich="wissen", z=z,
+              quellen_d={g["quelle"]: inh.quelle(g["quelle"]) for g in z["grafiken"] + z["kacheln"]})
+    glossar = sorted(w["glossar"], key=lambda g: g["begriff"].lower())
+    schreiben("wissen/glossar/", "glossar.html", index=True, seite="glossar", bereich="wissen", glossar=glossar,
+              anker=lambda b: _slug(b), quellen_d={g["quelle"]: inh.quelle(g["quelle"]) for g in glossar if g["quelle"]})
+    alle_q = sorted((inh.quelle(q) for q in inh.quellen), key=lambda q: (not q["primaer"], q["typ"], q["id"]))
+    schreiben("wissen/quellen/", "quellen.html", index=True, seite="quellen", bereich="wissen", quellen=alle_q,
+              typen=inh.quellen_meta["typen"])
     titel, inhalt, toc = analyse_html(v, "../")
     if titel is not None:
-        schreiben("marktanalyse/", "marktanalyse.html", seite="marktanalyse", titel=titel, inhalt=Markup(inhalt), toc=toc)
+        schreiben("marktanalyse/", "marktanalyse.html", index=True, seite="marktanalyse", bereich="wissen", titel=titel,
+                  inhalt=Markup(inhalt), toc=toc)
+
+    # Über uns
+    schreiben("ueber/", "ueber.html", index=True, seite="ueber", bereich="ueber", neuigkeiten=w["neuigkeiten"],
+              wstf=verstaendlichkeit(), quellen_anzahl=len(inh.quellen),
+              primaer_anzahl=sum(1 for q in inh.quellen if inh.quelle(q)["primaer"]))
 
     # 404 (GitHub Pages liefert sie für jede unbekannte Adresse aus – Basis wird per Skript gesetzt)
     schreiben("", "404.html", datei="404.html", seite="404")
 
     # Für Suchmaschinen: robots.txt immer, sitemap.xml nur mit bekannter öffentlicher Adresse (Google verlangt
-    # absolute Links). Die Berater-Zwischenschritte sind «noindex» und fehlen darum bewusst.
+    # absolute Links). Zwischenschritte von Berater und Daten-Helfer sind «noindex» und fehlen darum bewusst.
     if site_url:
-        stand = v.stand.isoformat() if v.stand else ""
-        seiten_liste = ["", "verzeichnis/", "grundlagen/", "marktanalyse/", "ueber/"] + [f"tool/{t.id}/" for t in v.tools]
-        eintraege = "".join(f"  <url><loc>{escape(site_url + p)}</loc>{f'<lastmod>{stand}</lastmod>' if stand else ''}</url>\n"
-                            for p in seiten_liste)
+        stand = max(v.stand, inh.stand).isoformat() if v.stand else inh.stand.isoformat()
+        eintraege = "".join(f"  <url><loc>{escape(site_url + p)}</loc><lastmod>{stand}</lastmod></url>\n"
+                            for p in indexierbar)
         datei_schreiben(ziel / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + eintraege + "</urlset>\n")
     datei_schreiben(ziel / "robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {site_url}sitemap.xml\n" if site_url else ""))
 
-    # Suchdaten für die Vorschläge im Berater (einmal statt in jeder Seite)
+    # Suchdaten: Tools (Vorschläge im Berater) und Karten (Startseite, Profil)
     datei_schreiben(ziel / "suche.json", json.dumps(
         [{"id": t.id, "name": t.name, "kat": t.kat["label"], "ort": t.dh["label"], "dh": t.datenhaltung, "such": t.suchtext,
           "n": t.name.lower(), "a": t.anbieter.lower(), "k": t.such_kategorie, "r": t.ampel_pd["rang"]}
          for t in v.tools], ensure_ascii=False))
+    datei_schreiben(ziel / "karten.json", json.dumps(
+        [{"id": k.id, "p": k.pfad, "t": k.titel, "a": k.ampel, "k": k.kurz_einfach, "b": k.branchen, "d": k.datenklassen}
+         for k in inh.karten], ensure_ascii=False))
 
     # Statische Dateien
     for quelle in (HIER / "static").rglob("*"):

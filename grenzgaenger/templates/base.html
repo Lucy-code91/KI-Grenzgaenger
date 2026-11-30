@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}KI-Tools & Datenschutz{% endblock %} · KI-Grenzgänger</title>
-  <meta name="description" content="{% block description %}Welche KI geht mit Ihren Firmendaten über die Grenze? Unabhängiges Verzeichnis für Schweizer KMU – mit Fokus auf Datenhaltung und Datenschutz.{% endblock %}">
+  <title>{% block title %}Was darf ich mit KI?{% endblock %} · KI-Grenzgänger</title>
+  <meta name="description" content="{% block description %}Was dürfen Schweizer KMU mit KI – und was nicht? Klare Antworten mit Ampel und Quellen, passende Tools, Vorlagen und ein Starter-Plan. Unabhängig, ohne Tracking.{% endblock %}">
   {# Vorschau beim Teilen (LinkedIn, Teams, Slack …). LinkedIn braucht absolute Adressen: site_url setzt GitHub Actions. #}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_CH">
@@ -14,56 +14,75 @@
   <meta property="og:image" content="{{ site_url or root }}static/og-bild.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="KI-Grenzgänger – Welche KI geht mit Ihren Firmendaten über die Grenze?">
+  <meta property="og:image:alt" content="KI-Grenzgänger – Was darf ich mit KI? Klare Antworten für Schweizer KMU">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f1c2e">
   {% if site_url %}
   <meta property="og:url" content="{{ site_url }}{{ pfad }}">
   <link rel="canonical" href="{{ site_url }}{{ pfad }}">
   {% endif %}
   {% block head %}{% endblock %}
   <link rel="stylesheet" href="{{ root }}static/style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C96442'/%3E%3Cpath d='M16 5v4M16 13v6M16 23v4M6 16h20M21 11l5 5-5 5' fill='none' stroke-linecap='round' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1c2e'/%3E%3Cpath d='M16 5v4M16 13v6M16 23v4M6 16h14' fill='none' stroke-linecap='round' stroke='white' stroke-width='2.4'/%3E%3Cpath d='M21 11l5 5-5 5' fill='none' stroke-linecap='round' stroke='%232ee6e6' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
   <header class="topbar">
     <div class="topbar-inner {% block topbar_class %}wrap{% endblock %}">
-      <a class="brand" href="{{ url() }}">
-        <span class="brand-m"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v3M12 9.5v5M12 18v3M4 12h15M15.5 8.5 19 12l-3.5 3.5" fill="none" stroke-linecap="round" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+      <a class="brand" href="{{ url() }}" aria-label="KI-Grenzgänger – Startseite">
+        <span class="brand-m"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v3M12 9.5v5M12 18v3M4 12h11" fill="none" stroke-linecap="round" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 8.5 19 12l-3.5 3.5" fill="none" stroke-linecap="round" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
         <span class="brand-t"><b>KI</b>-Grenzgänger</span>
       </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptnav" aria-label="Menü" data-menu>{{ icon("menu", 20) }}</button>
       <nav class="nav" id="hauptnav" aria-label="Hauptnavigation">
-        <a href="{{ url() }}" {% if seite == 'berater' %}aria-current="page"{% endif %}>Berater</a>
-        <a href="{{ url('verzeichnis/') }}" {% if seite in ('verzeichnis', 'detail') %}aria-current="page"{% endif %}>Verzeichnis</a>
-        <a href="{{ url('grundlagen/') }}" {% if seite == 'grundlagen' %}aria-current="page"{% endif %}>Grundlagen</a>
-        <a href="{{ url('marktanalyse/') }}" {% if seite == 'marktanalyse' %}aria-current="page"{% endif %}>Marktanalyse</a>
+        {% for key, label, ziel in NAV %}<a href="{{ url(ziel) }}" {% if bereich == key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
       </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptnav" aria-label="Menü" data-menu>{{ icon("menu", 22) }}</button>
     </div>
   </header>
+  <div class="profil-band" data-profil-band hidden>
+    <div class="wrap"><span>Ihre Sicht: <b data-profil-text></b></span><button type="button" data-profil-aendern>ändern</button><button type="button" data-profil-loeschen>entfernen</button></div>
+  </div>
 
-  <main>{% block content %}{% endblock %}</main>
+  <main id="inhalt">{% block content %}{% endblock %}</main>
 
   {% block footer %}
-  {# Zentriert und schmal: passt zu jeder Inhaltsbreite (schmale Leseseiten, Marktanalyse, Verzeichnis) #}
   <footer class="footer">
     <div class="wrap footer-in">
-      <a class="footer-marke" href="{{ url() }}"><span class="brand-m"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3v3M12 9.5v5M12 18v3M4 12h15M15.5 8.5 19 12l-3.5 3.5" fill="none" stroke-linecap="round" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span><b>KI</b>-Grenzgänger</a>
-      <nav class="footer-links" aria-label="Weitere Seiten">
-        <a href="{{ url('ueber/') }}">Über das Projekt</a>
+      <nav aria-label="Fusszeile">
+        <a href="{{ url('darf-ich/') }}">Fragen</a>
+        <a href="{{ url('berater/') }}">Tools</a>
+        <a href="{{ url('absichern/') }}">Absichern</a>
+        <a href="{{ url('wissen/') }}">Wissen</a>
+        <a href="{{ url('wissen/glossar/') }}">Glossar</a>
+        <a href="{{ url('ueber/') }}">Über uns</a>
         <a href="{{ url('ueber/') }}#fehler">Fehler melden</a>
-        <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">Lizenz CC BY 4.0</a>
       </nav>
-      <p>{{ daten_hinweis }}</p>
-      <p class="muted">{{ daten_anzahl }} Tools · Datenstand {{ daten_stand|datum }} · Massgeblich ist immer der Vertrag am Tag der Unterzeichnung.</p>
+      <p>KI-Grenzgänger · Redaktionelle Einschätzung, keine Rechtsberatung · Stand {{ karten_stand|datum }} · Kein Tracking</p>
     </div>
   </footer>
   {% endblock %}
+
+  {# Profil: zwei freiwillige Fragen, gespeichert nur in diesem Browser #}
+  <dialog class="profil-dialog flaeche" id="profil-dialog" aria-labelledby="profil-titel">
+    <form method="dialog" class="profil-inhalt">
+      <h2 id="profil-titel">Ihre Sicht einstellen</h2>
+      <p class="muted">Beide Fragen sind freiwillig. Wir zeigen dann zuerst, was für Sie zählt. Gespeichert wird nur in diesem Browser – kein Konto, kein Server.</p>
+      <label class="feld">Ihre Branche
+        <select name="branche"><option value="">Keine Angabe</option>{% for b, l in branchen_alle %}<option value="{{ b }}">{{ l }}</option>{% endfor %}</select>
+      </label>
+      <label class="feld">Mit welchen Daten arbeiten Sie vor allem?
+        <select name="daten"><option value="">Keine Angabe</option>{% for d, l in datenklassen_alle %}<option value="{{ d }}">{{ l }}</option>{% endfor %}</select>
+      </label>
+      <p class="klein"><a href="{{ url('daten-einordnen/') }}">Unsicher? In drei Fragen einordnen</a></p>
+      <div class="btns"><button class="btn btn-p" value="speichern">Speichern</button><button class="btn btn-s" value="abbrechen" formnovalidate>Abbrechen</button></div>
+    </form>
+  </dialog>
 
   <div class="scrim" id="scrim" hidden></div>
   <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Tool-Steckbrief">
     <div class="dr-hd">
       <a class="btn btn-t" id="drawer-link" href="#">{{ icon("external", 16) }} Als Seite öffnen</a>
-      <button class="btn btn-t" type="button" data-close>{{ icon("x", 16) }} Schliessen</button>
+      <button class="btn btn-s" type="button" data-close>{{ icon("x", 16) }} Schliessen</button>
     </div>
     <div class="dr-bd" id="drawer-body"></div>
   </aside>

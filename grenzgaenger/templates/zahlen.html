@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, stand with context %}
+{% block title %}Zahlen: Wie Schweizer KMU KI nutzen{% endblock %}
+{% block description %}74 % der Schweizer KMU nutzen oder testen KI. Zahlen zu Einsatz, Regeln und Hürden – mit Quelle und Stichprobe unter jeder Grafik.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap">
+    {{ brot([("Wissen", "wissen/"), ("Zahlen", "")]) }}
+    <h1>Wie Schweizer KMU KI nutzen</h1>
+    <p class="lead">Die wichtigsten Zahlen aus aktuellen Studien. Unter jeder Grafik stehen Quelle, Stichprobe und Zeitraum.</p>
+    {{ stand() }}
+  </div>
+</div>
+<div class="wrap inhalt">
+  <div class="kacheln">
+    {% for k in z.kacheln %}{% set q = quellen_d[k.quelle] %}
+    <div class="kachel"><span class="wert">{{ k.wert }}</span><p>{{ k.text }}</p><small>{{ k.basis }} · <a href="{{ q.url }}" target="_blank" rel="noopener">Quelle</a></small></div>
+    {% endfor %}
+  </div>
+
+  <div class="schmal" style="max-width:920px">
+  {% for g in z.grafiken %}{% set q = quellen_d[g.quelle] %}
+  <figure class="grafik" id="{{ g.id }}" style="margin-left:0;margin-right:0">
+    <h3>{{ g.titel }}</h3>
+    {% if g.art == "gestapelt" %}
+    <div class="stapel" role="img" aria-label="{% for w in g.werte %}{{ w.label }}: {{ w.wert }} Prozent{% if not loop.last %}, {% endif %}{% endfor %}">
+      {% for w in g.werte %}<span class="seq-{{ loop.index }}" style="flex:{{ w.wert }}" title="{{ w.label }}: {{ w.wert }} %">{{ w.wert }} %</span>{% endfor %}
+    </div>
+    <div class="stapel-legende">{% for w in g.werte %}<span><i class="seq-{{ loop.index }}"></i>{{ w.label }}</span>{% endfor %}</div>
+    {% else %}
+    {% set maxi = 100 %}
+    <ul class="balken" data-balken>
+      {% for w in g.werte %}
+      <li title="{{ w.label }}: {{ 'ca. ' if w.ca is defined }}{{ w.wert }} %{% if w.vorher is defined %} (2024: {{ w.vorher }} %){% endif %}">
+        <span>{{ w.label }}{% if w.vorher is defined %} <span class="muted">({{ w.vorher }} %)</span>{% endif %}</span>
+        <span class="spur-b" aria-hidden="true"><span class="fuell" style="width:{{ (w.wert / maxi * 100)|round(1) }}%"></span>{% if w.vorher is defined %}<span class="vorher" style="left:{{ w.vorher }}%"></span>{% endif %}</span>
+        <span class="zahl">{{ '≈' if w.ca is defined }}{{ w.wert }} %</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <figcaption class="grafik-fuss">{% if g.hinweis is defined %}{{ g.hinweis }}<br>{% endif %}Quelle: <a href="{{ q.url }}" target="_blank" rel="noopener">{{ q.herausgeber }}</a> · {{ g.basis }}</figcaption>
+  </figure>
+  {% endfor %}
+  <p class="muted klein" style="margin-top:2rem">Skala: 0 bis 100 %. Die Zahlen stammen aus verschiedenen Studien mit unterschiedlichen Stichproben und sind nicht direkt vergleichbar.</p>
+  </div>
+</div>
+{% endblock %}

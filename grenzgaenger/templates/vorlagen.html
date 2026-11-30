@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, qrefs, stand with context %}
+{% block title %}Vorlagen zu KI: Datenschutzerklärung, Chatbot-Hinweis, Checkliste{% endblock %}
+{% block description %}Muster zum Kopieren: Checkliste für KI-Tools, Baustein für die Datenschutzerklärung, Chatbot-Hinweis, Einladung für KI-Protokolle, Hinweis für Bewerbende, Kennzeichnung und Aushang gegen CEO-Betrug.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap">
+    {{ brot([("Absichern", "absichern/"), ("Vorlagen", "")]) }}
+    <h1>Vorlagen zum Kopieren</h1>
+    <p class="lead">Muster für die häufigsten Fälle – ohne Gewähr. Passen Sie die Texte in [eckigen Klammern] an Ihren Betrieb an.</p>
+    <div class="chips" style="margin-top:1.4rem">{% for v in vorlagen %}<a class="chip chip-f" href="#{{ v.id }}">{{ v.titel }}</a>{% endfor %}</div>
+    {{ stand() }}
+  </div>
+</div>
+<div class="wrap schmal inhalt">
+  {% for v in vorlagen %}
+  <section class="vorlage" id="{{ v.id }}">
+    <div class="vorlage-kopf">
+      <div><h2>{{ v.titel }}</h2><p>{{ v.wozu }}</p></div>
+      {% if v.art == "text" %}<button type="button" class="btn btn-s btn-klein nur-js no-print kopieren" data-kopieren="#t-{{ v.id }}">{{ icon("copy", 17) }} Kopieren</button>{% endif %}
+    </div>
+    {% if v.art == "text" %}
+    <pre class="vorlagetext" id="t-{{ v.id }}">{{ v.text }}</pre>
+    {% elif v.art == "checkliste" %}
+    <ul class="checkliste">{% for p in v.punkte %}<li><label><input type="checkbox"><span>{{ p|gl }}</span></label></li>{% endfor %}</ul>
+    {% else %}
+    <ul class="haken">{% for p in v.punkte %}<li>«{{ p }}»</li>{% endfor %}</ul>
+    {% if v.zusatz is defined %}<p>{{ v.zusatz }}</p>{% endif %}
+    {% endif %}
+    <p class="muster-hinweis">Grundlage: {{ qrefs(v.basis_q) }}</p>
+  </section>
+  {% endfor %}
+  <div class="kasten" style="margin-top:3.5rem">
+    <p><b>Die wichtigste Vorlage fehlt hier:</b> Ihre KI-Richtlinie fürs Team. Die stellen Sie im Generator zusammen.</p>
+    <a class="pfeil-link" href="{{ url('absichern/ki-richtlinie/') }}">KI-Richtlinie zusammenstellen {{ icon("arrow", 15) }}</a>
+  </div>
+</div>
+{% endblock %}

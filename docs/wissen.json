@@ -1,0 +1,2476 @@
+{
+ "meta": {
+  "stand": "2026-11-30",
+  "naechste_pruefung": "2027-01-15",
+  "hinweis": "Inhalte der Wissens-, Absichern- und Branchenseiten. Einfache Sprache: Sätze mit höchstens 15 Wörtern, Alltagswort zuerst. Quellen-IDs verweisen auf docs/quellen.json, Karten-IDs auf docs/szenario-karten.json."
+ },
+ "leitsatz": "Sie dürfen mit KI mehr, als Sie denken – wenn Sie fünf Dinge beachten.",
+ "kernbotschaften": [
+  {
+   "titel": "Kein KI-Gesetz, aber geltendes Recht",
+   "text": "Die Schweiz hat noch kein eigenes KI-Gesetz. Das Datenschutzgesetz gilt aber direkt für KI – dazu Arbeits-, Straf-, Urheber- und Werberecht.",
+   "quellen": [
+    "Q02",
+    "Q08"
+   ]
+  },
+  {
+   "titel": "Ein KI-Gesetz ist unterwegs",
+   "text": "Der Bundesrat will verbindliche Regeln zu Transparenz, Datenschutz, Nichtdiskriminierung, Aufsicht und Risikobewertung. Die Vernehmlassung ist für Frühling 2027 geplant.",
+   "quellen": [
+    "Q01"
+   ]
+  },
+  {
+   "titel": "Gratis-Konten sind für Firmendaten tabu",
+   "text": "Bei Gratis- und Privatkonten dürfen Anbieter Ihre Eingaben oft für sich nutzen.",
+   "quellen": [
+    "Q39",
+    "Q12"
+   ]
+  },
+  {
+   "titel": "Personendaten brauchen einen Vertrag",
+   "text": "Wer Kunden- oder Mitarbeiterdaten in ein KI-Tool gibt, braucht einen Vertrag mit dem Anbieter und muss wissen, wohin die Daten gehen.",
+   "quellen": [
+    "Q39",
+    "Q14"
+   ]
+  },
+  {
+   "titel": "Berufsgeheimnis ist eine Stufe strenger",
+   "text": "Ärztinnen, Anwälte und Revisoren brauchen Zusatzvereinbarungen oder eigene Server.",
+   "quellen": [
+    "Q39",
+    "Q40"
+   ]
+  },
+  {
+   "titel": "Recht auf einen Menschen",
+   "text": "Lehnt eine Maschine allein ab, darf die betroffene Person eine Prüfung durch einen Menschen verlangen.",
+   "quellen": [
+    "Q37",
+    "Q08"
+   ]
+  },
+  {
+   "titel": "Keine Überwachung am Arbeitsplatz",
+   "text": "Systeme, die das Verhalten von Mitarbeitenden überwachen sollen, sind verboten.",
+   "quellen": [
+    "Q19",
+    "Q38"
+   ]
+  },
+  {
+   "titel": "Gespräche nur mit Einwilligung aufnehmen",
+   "text": "Das gilt auch für KI-Protokolle in Teams oder Zoom. Sonst droht eine Strafe.",
+   "quellen": [
+    "Q18",
+    "Q36"
+   ]
+  },
+  {
+   "titel": "Der EU AI Act kann auch Sie treffen",
+   "text": "Er gilt, sobald Ihre KI oder ihre Ergebnisse in der EU genutzt werden. Erste Verbote gelten seit Februar 2025, Hinweispflichten seit August 2026.",
+   "quellen": [
+    "Q07",
+    "Q32"
+   ]
+  },
+  {
+   "titel": "KI-Ergebnisse vor der Publikation prüfen",
+   "text": "Was die KI erzeugt, gehört niemandem automatisch – und kann fremde Rechte verletzen.",
+   "quellen": [
+    "Q22"
+   ]
+  }
+ ],
+ "fuenf_fragen": [
+  {
+   "id": "daten",
+   "frage": "Welche Daten?",
+   "text": "Allgemeine Infos, Personendaten oder ein Berufsgeheimnis? Davon hängt fast alles ab.",
+   "link": {
+    "text": "Daten einordnen",
+    "ziel": "daten-einordnen/"
+   },
+   "karten": [
+    "A2",
+    "A1",
+    "A4"
+   ]
+  },
+  {
+   "id": "vertrag",
+   "frage": "Welcher Vertrag?",
+   "text": "Firmenkonto statt Gratis-Konto. Für Personendaten ein Vertrag mit dem Anbieter (AVV), ohne Training mit Ihren Daten.",
+   "link": {
+    "text": "Passendes Tool finden",
+    "ziel": "berater/"
+   },
+   "karten": [
+    "A3",
+    "B5",
+    "A8"
+   ]
+  },
+  {
+   "id": "wohin",
+   "frage": "Wohin fliessen sie?",
+   "text": "Wo werden die Daten gespeichert und verarbeitet? Achtung bei Websuche und Servern im Ausland.",
+   "link": {
+    "text": "Zum Verzeichnis",
+    "ziel": "verzeichnis/"
+   },
+   "karten": [
+    "A7",
+    "A3"
+   ]
+  },
+  {
+   "id": "entscheid",
+   "frage": "Wer entscheidet am Ende?",
+   "text": "Bei wichtigen Folgen für Menschen – Absage, Kredit, Note – sollte eine Person entscheiden. Betroffene dürfen das verlangen.",
+   "link": {
+    "text": "Fragen zu Entscheiden",
+    "ziel": "darf-ich/?kat=entscheide"
+   },
+   "karten": [
+    "B2",
+    "E1",
+    "E4"
+   ]
+  },
+  {
+   "id": "info",
+   "frage": "Wer wird informiert?",
+   "text": "Kunden, Team und Gesprächspartner sollen wissen, wann eine KI im Spiel ist.",
+   "link": {
+    "text": "Vorlagen für Hinweise",
+    "ziel": "absichern/vorlagen/"
+   },
+   "karten": [
+    "C1",
+    "D1",
+    "B1"
+   ]
+  }
+ ],
+ "daten_stufen": [
+  {
+   "id": "allgemein",
+   "titel": "Allgemeine Infos",
+   "text": "Keine Namen, keine Geheimnisse: öffentliche Texte, Ideen, Entwürfe.",
+   "folge": "Hier dürfen Sie viel – auch mit einfachen Tools.",
+   "ton": "gruen"
+  },
+  {
+   "id": "personendaten",
+   "titel": "Kunden- & Personendaten",
+   "text": "Alles, was auf eine Person schliessen lässt: Name, Mail, Foto, Stimme, Kundennummer.",
+   "folge": "Nur mit Firmenkonto und Vertrag mit dem Anbieter.",
+   "ton": "gelb"
+  },
+  {
+   "id": "berufsgeheimnis",
+   "titel": "Berufsgeheimnis",
+   "text": "Was Ärztinnen, Anwälten, Revisoren oder Therapeutinnen anvertraut wurde.",
+   "folge": "Nur mit Zusatz zur Verschwiegenheit oder eigenen Servern.",
+   "ton": "rot"
+  }
+ ],
+ "zeitleiste": [
+  {
+   "datum": "2023-09-01",
+   "titel": "Neues Datenschutzgesetz in Kraft",
+   "text": "Das revidierte DSG gilt – technologieneutral, also auch für KI.",
+   "spur": "ch",
+   "status": "gilt",
+   "quelle": "Q09"
+  },
+  {
+   "datum": "2023-11-09",
+   "titel": "EDÖB: Das DSG gilt direkt für KI",
+   "text": "Der Datenschutzbeauftragte stellt klar: Es braucht kein neues Gesetz, damit Datenschutz bei KI gilt.",
+   "spur": "ch",
+   "status": "gilt",
+   "quelle": "Q10"
+  },
+  {
+   "datum": "2024-08-01",
+   "titel": "EU AI Act in Kraft",
+   "text": "Das KI-Gesetz der EU tritt in Kraft. Die Pflichten gelten gestaffelt.",
+   "spur": "eu",
+   "status": "gilt",
+   "quelle": "Q34"
+  },
+  {
+   "datum": "2024-09-15",
+   "titel": "Zertifizierte US-Firmen gelten als sicher",
+   "text": "Personendaten dürfen an US-Firmen gehen, die nach dem Swiss-U.S. Data Privacy Framework zertifiziert sind.",
+   "spur": "ch",
+   "status": "gilt",
+   "quelle": "Q14"
+  },
+  {
+   "datum": "2024-12-18",
+   "titel": "FINMA-Aufsichtsmitteilung zu KI",
+   "text": "Banken und Versicherungen sollen KI-Risiken erkennen, bewerten, steuern und überwachen.",
+   "spur": "ch",
+   "status": "gilt",
+   "quelle": "Q21"
+  },
+  {
+   "datum": "2025-02-02",
+   "titel": "EU: Erste Verbote und KI-Kompetenz",
+   "text": "Verbotene KI-Praktiken wie Social Scoring oder Gefühlserkennung am Arbeitsplatz gelten. Firmen müssen das KI-Wissen ihrer Leute fördern.",
+   "spur": "eu",
+   "status": "gilt",
+   "quelle": "Q34"
+  },
+  {
+   "datum": "2025-02-12",
+   "titel": "Bundesrat legt den Kurs fest",
+   "text": "Die Schweiz will die KI-Konvention des Europarats ratifizieren. Gesetze sollen möglichst nur in einzelnen Bereichen angepasst werden.",
+   "spur": "ch",
+   "status": "beschlossen",
+   "quelle": "Q02"
+  },
+  {
+   "datum": "2025-03-27",
+   "titel": "Schweiz unterzeichnet KI-Konvention",
+   "text": "Erster verbindlicher internationaler Vertrag zu KI, Menschenrechten und Rechtsstaat.",
+   "spur": "int",
+   "status": "beschlossen",
+   "quelle": "Q07"
+  },
+  {
+   "datum": "2025-04-01",
+   "titel": "Meldepflicht für Cyberangriffe",
+   "text": "Betreiber kritischer Infrastrukturen müssen Angriffe dem BACS melden. Für andere KMU ist die Meldung freiwillig.",
+   "spur": "ch",
+   "status": "gilt",
+   "quelle": "Q74"
+  },
+  {
+   "datum": "2026-05-07",
+   "titel": "KI-Kodex der Medienbranche",
+   "text": "Schweizer Medienhäuser verpflichten sich zu Transparenz, etwa bei Deepfakes und Chatbots.",
+   "spur": "ch",
+   "status": "gilt",
+   "quelle": "Q41"
+  },
+  {
+   "datum": "2026-05-15",
+   "titel": "EU schliesst die KI-Konvention ab",
+   "text": "Die EU genehmigt die Konvention des Europarats formell (Beschluss im Amtsblatt vom 13.5.2026).",
+   "spur": "int",
+   "status": "beschlossen",
+   "quelle": "Q28",
+   "datum_text": "Mai 2026"
+  },
+  {
+   "datum": "2026-07-27",
+   "titel": "EU passt den AI Act an («Digital Omnibus»)",
+   "text": "Fristen für Hochrisiko-KI werden verschoben. Erleichterungen für KMU werden ausgeweitet.",
+   "spur": "eu",
+   "status": "gilt",
+   "quelle": "Q29"
+  },
+  {
+   "datum": "2026-08-02",
+   "titel": "EU: Hinweispflichten gelten",
+   "text": "Chatbots müssen sich als KI zu erkennen geben, Deepfakes müssen gekennzeichnet sein.",
+   "spur": "eu",
+   "status": "gilt",
+   "quelle": "Q32"
+  },
+  {
+   "datum": "2026-09-22",
+   "titel": "Urheberrecht und KI in Arbeit",
+   "text": "Das IGE erarbeitet eine KI-Regelung im Urheberrecht. Der Entwurf geht zuerst an den Bundesrat; ein Termin ist offen.",
+   "spur": "ch",
+   "status": "in_arbeit",
+   "quelle": "Q23"
+  },
+  {
+   "datum": "2026-10-28",
+   "titel": "Bundesrat: Zwischenstand KI-Regulierung",
+   "text": "Verbindliche Regeln sollen Transparenz, Datenschutz, Nichtdiskriminierung, Aufsicht und Risikobewertung abdecken. Dazu: Leitfaden für einen KI-Kodex.",
+   "spur": "ch",
+   "status": "beschlossen",
+   "quelle": "Q01"
+  },
+  {
+   "datum": "2026-12-02",
+   "titel": "EU: Wasserzeichen und neue Verbote",
+   "text": "KI-Inhalte älterer Systeme müssen maschinenlesbar markiert sein. Neu verboten: KI für intime Bilder realer Personen ohne Einwilligung und für Missbrauchsdarstellungen von Kindern.",
+   "spur": "eu",
+   "status": "kommt",
+   "quelle": "Q33"
+  },
+  {
+   "datum": "2027-04-01",
+   "datum_text": "Frühling 2027",
+   "titel": "Vernehmlassung zum Schweizer KI-Gesetz",
+   "text": "Geplant laut Bundesrat. Den Vorentwurf erarbeitet das Justizdepartement.",
+   "spur": "ch",
+   "status": "in_arbeit",
+   "quelle": "Q01"
+  },
+  {
+   "datum": "2027-12-02",
+   "titel": "EU: Pflichten für Hochrisiko-KI",
+   "text": "Gilt etwa für KI in der Personalauswahl, beim Kreditscoring und in der Bildung.",
+   "spur": "eu",
+   "status": "kommt",
+   "quelle": "Q29"
+  },
+  {
+   "datum": "2028-08-02",
+   "titel": "EU: Hochrisiko-KI in Produkten",
+   "text": "Pflichten für KI, die in regulierte Produkte wie Maschinen eingebaut ist.",
+   "spur": "eu",
+   "status": "kommt",
+   "quelle": "Q29"
+  }
+ ],
+ "rechtsgebiete": [
+  {
+   "id": "datenschutz",
+   "titel": "Datenschutz",
+   "icon": "lock",
+   "kurz": "Das Datenschutzgesetz gilt direkt für KI. Wer Personendaten mit KI bearbeitet, muss sagen, wofür. Er braucht einen Vertrag mit dem Anbieter. Bei hohem Risiko ist eine Risikoanalyse (DSFA) nötig.",
+   "punkte": [
+    "Sagen Sie Menschen, wenn sie mit einer Maschine kommunizieren.",
+    "Personendaten nur in Tools mit Vertrag (AVV).",
+    "Betroffene dürfen verlangen, dass ein Mensch einen automatischen Entscheid prüft.",
+    "Ein Datenleck mit hohem Risiko melden Sie dem EDÖB.",
+    "Bussen bis CHF 250'000 gibt es bei Vorsatz. Sie treffen in der Regel die verantwortlichen Personen, die Firma nur ausnahmsweise (bis CHF 50'000)."
+   ],
+   "recht": [
+    {
+     "norm": "Art. 6 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 9 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 19 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 21 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 22 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 24 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 60–63 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 64 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q08",
+    "Q09",
+    "Q12",
+    "Q62"
+   ],
+   "karten": [
+    "A1",
+    "A3",
+    "A11",
+    "C1"
+   ]
+  },
+  {
+   "id": "ausland",
+   "titel": "Daten im Ausland",
+   "icon": "globe",
+   "kurz": "Personendaten dürfen ins Ausland, wenn das Land sie angemessen schützt. Welche Länder das sind, legt der Bundesrat in einer Liste fest. US-Firmen gelten nur als sicher, wenn sie zertifiziert sind.",
+   "punkte": [
+    "Prüfen Sie das Zielland auf der Staatenliste.",
+    "Fehlt es auf der Liste, braucht es Garantien wie Standardvertragsklauseln.",
+    "US-Anbieter: nur Firmen mit Zertifikat nach dem Swiss-U.S. Data Privacy Framework.",
+    "Informieren Sie Betroffene, wenn Daten ins Ausland gehen.",
+    "Speicherort und Verarbeitungsort können verschieden sein. Fragen Sie nach beidem."
+   ],
+   "recht": [
+    {
+     "norm": "Art. 16 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 17 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 19 Abs. 4 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q14",
+    "Q15",
+    "Q39"
+   ],
+   "karten": [
+    "A3",
+    "A7"
+   ]
+  },
+  {
+   "id": "berufsgeheimnis",
+   "titel": "Berufsgeheimnis",
+   "icon": "lock",
+   "kurz": "Ärztinnen, Anwälte, Revisoren und weitere Berufe dürfen Anvertrautes nicht verraten – sonst machen sie sich strafbar. Ein KI-Anbieter darf helfen, wenn er zur Verschwiegenheit verpflichtet ist und unter Ihrer Aufsicht arbeitet.",
+   "punkte": [
+    "Schliessen Sie einen Zusatz zum Berufsgeheimnis mit dem Anbieter ab.",
+    "Schalten Sie die Websuche aus.",
+    "Lassen Sie Kontrollen durch Mitarbeitende des Anbieters (Abuse Monitoring) ausschliessen.",
+    "Am sichersten: eigene Server oder eine verschlüsselte Schweizer Cloud.",
+    "Treuhand: Das strafrechtliche Berufsgeheimnis gilt nur für Revisionen. Sonst schützen Vertrag und Datenschutz."
+   ],
+   "recht": [
+    {
+     "norm": "Art. 321 StGB",
+     "quelle": "Q63"
+    },
+    {
+     "norm": "Art. 62 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 162 StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q40",
+    "Q39",
+    "Q63"
+   ],
+   "karten": [
+    "A4",
+    "A5",
+    "T1",
+    "M1"
+   ]
+  },
+  {
+   "id": "personal",
+   "titel": "Arbeit & Personal",
+   "icon": "users",
+   "kurz": "KI darf im Personalwesen helfen, aber nicht überwachen. Systeme, die das Verhalten am Arbeitsplatz überwachen sollen, sind verboten. Über Bewerbungen sollte ein Mensch entscheiden.",
+   "punkte": [
+    "Bewerbungen nur nach sachlichen Kriterien vorsortieren.",
+    "Automatische Absagen offenlegen; auf Wunsch prüft ein Mensch. Besser: Ein Mensch prüft jede Absage.",
+    "Leistung messen nur mit Mass, offen und mit Mitwirkung des Teams.",
+    "KI-Regeln für das Team sind normale Weisungen.",
+    "Wer Firmengeheimnisse ins falsche Tool lädt, verletzt die Treuepflicht."
+   ],
+   "recht": [
+    {
+     "norm": "Art. 26 ArGV 3",
+     "quelle": "Q19"
+    },
+    {
+     "norm": "Art. 328b OR",
+     "quelle": "Q37"
+    },
+    {
+     "norm": "Art. 321a OR",
+     "quelle": "Q38"
+    },
+    {
+     "norm": "Art. 321d OR",
+     "quelle": "Q70"
+    }
+   ],
+   "quellen": [
+    "Q19",
+    "Q37",
+    "Q38"
+   ],
+   "karten": [
+    "B1",
+    "B2",
+    "B3",
+    "B6"
+   ]
+  },
+  {
+   "id": "gespraeche",
+   "titel": "Gespräche aufnehmen",
+   "icon": "mic",
+   "kurz": "Ein Gespräch ohne Einwilligung aller aufzunehmen, ist strafbar. Das gilt auch für KI-Protokolle in Teams oder Zoom. Ausnahme: Telefongespräche über Bestellungen und Reservationen – aber nur als Beweis.",
+   "punkte": [
+    "Fragen Sie vorher: in der Einladung und zu Beginn.",
+    "Löschen Sie Aufnahme und Volltext, sobald das Protokoll steht.",
+    "Gespräche nicht zur Bewertung von Mitarbeitenden nutzen.",
+    "Reklamationen und Qualitätskontrolle fallen nicht unter die Ausnahme."
+   ],
+   "recht": [
+    {
+     "norm": "Art. 179bis StGB",
+     "quelle": "Q63"
+    },
+    {
+     "norm": "Art. 179ter StGB",
+     "quelle": "Q63"
+    },
+    {
+     "norm": "Art. 179quinquies StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q18",
+    "Q36",
+    "Q63"
+   ],
+   "karten": [
+    "D1",
+    "D2",
+    "D3",
+    "M1"
+   ]
+  },
+  {
+   "id": "urheberrecht",
+   "titel": "Urheberrecht",
+   "icon": "image",
+   "kurz": "Geschützt ist nur, was ein Mensch schafft. Ein Prompt reicht dafür nicht. KI-Ergebnisse können aber fremde Werke enthalten – dann haften Sie, auch ohne es zu wissen.",
+   "punkte": [
+    "Prüfen Sie Bilder und Texte auf Ähnlichkeit mit bestehenden Werken.",
+    "Ein Stil ist frei, ein bestimmtes Werk nicht.",
+    "Ein reines KI-Logo ist womöglich nicht geschützt.",
+    "Lesen Sie die Nutzungsbedingungen Ihres Tools.",
+    "Eine Anpassung des Urheberrechts an KI ist in Arbeit."
+   ],
+   "recht": [
+    {
+     "norm": "URG",
+     "quelle": "Q59f"
+    }
+   ],
+   "quellen": [
+    "Q22",
+    "Q23",
+    "Q12"
+   ],
+   "karten": [
+    "C2",
+    "C5",
+    "C7"
+   ]
+  },
+  {
+   "id": "werbung",
+   "titel": "Werbung & Kennzeichnung",
+   "icon": "chat",
+   "kurz": "In der Schweiz müssen Sie KI-Inhalte nicht generell kennzeichnen. Verboten ist aber, zu täuschen. Für Publikum in der EU gelten seit August 2026 eigene Hinweispflichten.",
+   "punkte": [
+    "Keine erfundenen Bewertungen oder Kundenstimmen.",
+    "Werbe-Mails und SMS nur mit Einwilligung.",
+    "Im Zweifel kennzeichnen.",
+    "Die EU bietet freiwillige Symbole für KI-Inhalte an."
+   ],
+   "recht": [
+    {
+     "norm": "Art. 3 UWG",
+     "quelle": "Q35"
+    },
+    {
+     "norm": "Art. 3 Abs. 1 lit. o UWG",
+     "quelle": "Q66"
+    }
+   ],
+   "quellen": [
+    "Q35",
+    "Q41",
+    "Q66",
+    "Q31"
+   ],
+   "karten": [
+    "C3",
+    "C6",
+    "C8",
+    "C10"
+   ]
+  },
+  {
+   "id": "persoenlichkeit",
+   "titel": "Bild, Stimme & Deepfakes",
+   "icon": "users",
+   "kurz": "Gesicht und Stimme gehören der Person. Wer sie mit KI nachbildet, braucht eine Einwilligung und muss es klar kennzeichnen. Wer so jemandem schadet, macht sich strafbar.",
+   "punkte": [
+    "Einwilligung schriftlich einholen.",
+    "Gefälschte Bilder und Stimmen immer sichtbar kennzeichnen.",
+    "Identitätsmissbrauch ist strafbar.",
+    "Ein Bild, das man einer Künstlerin zuschreiben könnte, kann ihre Persönlichkeit verletzen."
+   ],
+   "recht": [
+    {
+     "norm": "Art. 179decies StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q08",
+    "Q63",
+    "Q22"
+   ],
+   "karten": [
+    "C4",
+    "F2"
+   ]
+  },
+  {
+   "id": "haftung",
+   "titel": "Verantwortung",
+   "icon": "check",
+   "kurz": "Ihr Betrieb bleibt verantwortlich für das, was er mit KI tut. Es spielt keine Rolle, ob ein Mensch oder eine KI den Text geschrieben hat.",
+   "punkte": [
+    "Prüfen Sie KI-Ergebnisse, bevor Sie sie verwenden.",
+    "Chatbot: Hinweis auf mögliche Fehler und ein verbindlicher Kontakt.",
+    "Benachteiligt eine Software Bewerbende, haftet der Arbeitgeber – nicht der Softwareanbieter."
+   ],
+   "recht": [],
+   "quellen": [
+    "Q24",
+    "Q37",
+    "Q41",
+    "Q12"
+   ],
+   "karten": [
+    "C1",
+    "A13",
+    "C10"
+   ]
+  },
+  {
+   "id": "diskriminierung",
+   "titel": "Diskriminierung",
+   "icon": "users",
+   "kurz": "Software kann Menschen benachteiligen, etwa bei Bewerbungen oder Krediten. Die Verantwortung trägt, wer die KI einsetzt. Neue Regeln werden diskutiert.",
+   "punkte": [
+    "Legen Sie Kriterien offen.",
+    "Prüfen Sie Ergebnisse regelmässig auf Benachteiligungen.",
+    "Die Eidgenössischen Kommissionen empfehlen strengere Regeln – das ist noch kein geltendes Recht."
+   ],
+   "recht": [
+    {
+     "norm": "Art. 3 GlG",
+     "quelle": "Q37"
+    }
+   ],
+   "quellen": [
+    "Q25",
+    "Q37"
+   ],
+   "karten": [
+    "B1",
+    "E1",
+    "E4"
+   ]
+  },
+  {
+   "id": "branchen",
+   "titel": "Branchenregeln",
+   "icon": "brief",
+   "kurz": "Einige Branchen haben eigene Vorgaben: Banken und Versicherungen die FINMA, das Gesundheitswesen das Heilmittelrecht, die Medien einen eigenen Kodex.",
+   "punkte": [
+    "Finanzinstitute: FINMA-Aufsichtsmitteilung 08/2024.",
+    "Software, die Diagnosen stellt, ist ein Medizinprodukt (Swissmedic).",
+    "Medien: KI-Kodex; eine unabhängige Ombudsstelle wird eingerichtet.",
+    "Kanzleien und Praxen: Berufsgeheimnis."
+   ],
+   "recht": [],
+   "quellen": [
+    "Q21",
+    "Q05",
+    "Q71",
+    "Q41"
+   ],
+   "karten": [
+    "M2",
+    "E1",
+    "A5"
+   ]
+  },
+  {
+   "id": "sicherheit",
+   "titel": "Sicherheit & Betrug",
+   "icon": "lock",
+   "kurz": "Betrüger nutzen KI, um Stimmen und Mails zu fälschen. CEO-Betrug ist eine der häufigsten Meldungen beim BACS. Zwei feste Regeln schützen: Rückruf und zweite Freigabe.",
+   "punkte": [
+    "Zahlungen und neue Kontonummern nur mit zweiter Freigabe.",
+    "Zurückrufen über die Nummer, die Sie kennen.",
+    "Die Regeln gelten auch für die Geschäftsleitung.",
+    "Vorfälle können Sie freiwillig dem BACS melden."
+   ],
+   "recht": [],
+   "quellen": [
+    "Q26",
+    "Q73",
+    "Q74"
+   ],
+   "karten": [
+    "F1",
+    "F2",
+    "A11"
+   ]
+  }
+ ],
+ "eu_ai_act": {
+  "kurz": "Der EU AI Act ist das KI-Gesetz der EU. Er gilt auch für Schweizer Firmen, sobald ihre KI oder deren Ergebnisse in der EU genutzt werden. Die meisten KMU sind «Betreiber»: Sie setzen KI ein, die andere entwickelt haben.",
+  "fragen": [
+   {
+    "id": "produkt",
+    "frage": "Verkaufen Sie ein eigenes KI-Produkt in der EU – oder stellen Sie es dort bereit?",
+    "hilfe": "Zum Beispiel eine Software oder Maschine mit KI-Funktion.",
+    "ja": "Sie sind «Anbieter» nach dem AI Act. Bestimmen Sie die Risikostufe Ihres Produkts. Hinweispflichten gelten seit August 2026, Pflichten für Hochrisiko-KI ab Dezember 2027 bzw. August 2028.",
+    "karten": [
+     "P1"
+    ]
+   },
+   {
+    "id": "eu_nutzer",
+    "frage": "Nutzen Kunden, Bewerbende oder Mitarbeitende in der EU Ihren Chatbot oder Ihre KI-Ergebnisse?",
+    "hilfe": "Zum Beispiel ein Chatbot auf Ihrer Website mit Kundschaft aus Deutschland.",
+    "ja": "Es gelten die Hinweispflichten (Art. 50): Menschen müssen erkennen, dass sie mit KI zu tun haben. Deepfakes und bestimmte KI-Texte sind zu kennzeichnen.",
+    "karten": [
+     "E2",
+     "C1",
+     "C6"
+    ]
+   },
+   {
+    "id": "menschen",
+    "frage": "Setzen Sie KI für Personalentscheide, Kreditwürdigkeit oder Prüfungen ein?",
+    "hilfe": "Zum Beispiel beim Vorsortieren von Bewerbungen.",
+    "ja": "Das ist «Hochrisiko-KI», wenn es Menschen in der EU betrifft. Umfangreiche Pflichten gelten ab 2. Dezember 2027. In der Schweiz gilt schon heute: Betroffene dürfen eine Prüfung durch einen Menschen verlangen.",
+    "karten": [
+     "B1",
+     "E1",
+     "E4"
+    ]
+   },
+   {
+    "id": "vertrag",
+    "frage": "Verlangen EU-Geschäftspartner von Ihnen, dass Sie den AI Act einhalten?",
+    "hilfe": "Zum Beispiel per Vertragsklausel oder Fragebogen.",
+    "ja": "Dann müssen Sie diese Vorgaben aus dem Vertrag erfüllen – auch wenn das Gesetz selbst Sie nicht trifft. Klären Sie, was genau verlangt wird, und ziehen Sie bei Bedarf eine Fachperson bei.",
+    "karten": []
+   }
+  ],
+  "nein_alle": "Nach Ihren Antworten betrifft Sie der EU AI Act heute kaum direkt. Prüfen Sie es erneut, wenn Sie in die EU liefern oder KI über Menschen entscheiden lassen.",
+  "stufen": [
+   {
+    "stufe": "Verboten",
+    "ton": "rot",
+    "beispiele": "Social Scoring; Gefühle erkennen am Arbeitsplatz oder in der Schule; ab 2.12.2026 auch KI für intime Bilder ohne Einwilligung",
+    "folge": "Nicht erlaubt (seit 2.2.2025)"
+   },
+   {
+    "stufe": "Hohes Risiko",
+    "ton": "orange",
+    "beispiele": "Personalauswahl, Kreditwürdigkeit, Risikoprüfung bei Lebens- und Krankenversicherungen, Bildung, kritische Infrastruktur",
+    "folge": "Umfangreiche Pflichten ab 2.12.2027"
+   },
+   {
+    "stufe": "Begrenztes Risiko",
+    "ton": "gelb",
+    "beispiele": "Chatbots, KI-generierte Inhalte, Deepfakes",
+    "folge": "Hinweispflichten seit 2.8.2026"
+   },
+   {
+    "stufe": "Minimales Risiko",
+    "ton": "gruen",
+    "beispiele": "Spamfilter, Übersetzungshilfe, Buchhaltungsassistent",
+    "folge": "Keine besonderen Pflichten"
+   }
+  ],
+  "zusatz": [
+   "KI-Kompetenz (Art. 4): Anbieter und Betreiber fördern das KI-Wissen ihrer Leute. Ein bestimmtes Niveau oder ein Zertifikat verlangt das Gesetz nicht.",
+   "Erleichterungen für KMU wurden auf «kleine Mid-Caps» ausgeweitet, etwa einfachere Pflichten und tiefere Bussen.",
+   "Bussen: bis 35 Mio. Euro oder 7 % des weltweiten Umsatzes bei verbotenen Praktiken, bis 15 Mio. Euro oder 3 % bei anderen Pflichten – es gilt der höhere Betrag, für KMU der tiefere."
+  ],
+  "quellen": [
+   "Q07",
+   "Q34",
+   "Q29",
+   "Q32",
+   "Q33",
+   "Q30"
+  ]
+ },
+ "mythen": [
+  {
+   "mythos": "Die Schweiz hat kein KI-Gesetz, also ist alles erlaubt.",
+   "fakt": "Das Datenschutzgesetz gilt direkt für KI. Dazu kommen Arbeits-, Straf-, Urheber- und Werberecht.",
+   "quellen": [
+    "Q02",
+    "Q08"
+   ]
+  },
+  {
+   "mythos": "Mit der Bezahlversion ist alles sicher.",
+   "fakt": "Entscheidend ist der Geschäftsvertrag: Vertrag zur Auftragsbearbeitung, kein Training, geklärte Websuche, Datenort und Kontrollen durch den Anbieter.",
+   "quellen": [
+    "Q39"
+   ]
+  },
+  {
+   "mythos": "Server in der Schweiz oder EU – dann ist alles gut.",
+   "fakt": "Der Ort der Verarbeitung kann vom Speicherort abweichen. Bei US-Anbietern können zudem US-Behörden Zugriff verlangen.",
+   "quellen": [
+    "Q39"
+   ]
+  },
+  {
+   "mythos": "Was die KI erzeugt, gehört mir.",
+   "fakt": "Ohne eigene kreative Leistung gibt es kein Urheberrecht. Und der Output kann fremde Rechte verletzen.",
+   "quellen": [
+    "Q22"
+   ]
+  },
+  {
+   "mythos": "Der EU AI Act betrifft Schweizer Firmen nicht.",
+   "fakt": "Er gilt, wenn Sie KI in der EU anbieten oder ihre Ergebnisse dort genutzt werden.",
+   "quellen": [
+    "Q07",
+    "Q34"
+   ]
+  },
+  {
+   "mythos": "Die EU hat die Fristen verschoben, also müssen wir nichts tun.",
+   "fakt": "Verschoben wurden die Pflichten für Hochrisiko-KI. Die Hinweispflichten gelten seit dem 2. August 2026.",
+   "quellen": [
+    "Q32"
+   ]
+  },
+  {
+   "mythos": "Wenn im HR jemand auf OK klickt, entscheidet ja ein Mensch.",
+   "fakt": "Blosses Abnicken macht aus einem Maschinen-Entscheid keinen menschlichen. Die Prüfung muss echt und ergebnisoffen sein.",
+   "quellen": [
+    "Q37"
+   ]
+  },
+  {
+   "mythos": "Einen Deepfake-Anruf erkennt man sofort.",
+   "fakt": "Ein Unternehmen im Kanton Schwyz verlor mehrere Millionen Franken durch KI-Stimmen.",
+   "quellen": [
+    "Q26"
+   ]
+  },
+  {
+   "mythos": "In der Schweiz muss jeder KI-Text gekennzeichnet werden.",
+   "fakt": "Eine allgemeine Pflicht gibt es nicht. Kennzeichnen müssen Sie, wenn sonst Täuschung droht – und für EU-Publikum teils schon.",
+   "quellen": [
+    "Q35",
+    "Q07"
+   ]
+  },
+  {
+   "mythos": "Wenn das Training ausgeschaltet ist, darf ich Kundendaten eingeben.",
+   "fakt": "Für Personendaten braucht es zusätzlich einen Vertrag mit dem Anbieter und die Information der Betroffenen.",
+   "quellen": [
+    "Q39",
+    "Q12"
+   ]
+  },
+  {
+   "mythos": "Wir verbieten KI im Betrieb – dann ist das Problem gelöst.",
+   "fakt": "Nur 3 % der Befragten berichten von einem vollständigen Verbot. Die Leute nutzen KI trotzdem. Besser: gute Tools und klare Regeln.",
+   "quellen": [
+    "Q43",
+    "Q12"
+   ]
+  },
+  {
+   "mythos": "Datenschutzbussen treffen die Firma.",
+   "fakt": "In der Schweiz richten sich Bussen bis CHF 250'000 in der Regel gegen die verantwortlichen Personen. Die Firma trifft es nur ausnahmsweise, mit bis zu CHF 50'000.",
+   "quellen": [
+    "Q62"
+   ]
+  }
+ ],
+ "zahlen": {
+  "kacheln": [
+   {
+    "wert": "74 %",
+    "text": "der Schweizer KMU nutzen oder testen KI",
+    "quelle": "Q42",
+    "basis": "AXA/Sotomo, 336 KMU, März 2026"
+   },
+   {
+    "wert": "29 %",
+    "text": "der Befragten sagen: Private KI-Konten sind bei uns erlaubt",
+    "quelle": "Q43",
+    "basis": "EY, 604 Befragte, Mai 2026"
+   },
+   {
+    "wert": "3 %",
+    "text": "der Befragten sagen: KI ist im Betrieb ganz verboten",
+    "quelle": "Q43",
+    "basis": "EY, 604 Befragte, Mai 2026"
+   },
+   {
+    "wert": "971",
+    "text": "Meldungen zu CEO-Betrug beim BACS (Vorjahr: 719)",
+    "quelle": "Q26",
+    "basis": "BACS, publiziert 27.1.2026"
+   }
+  ],
+  "grafiken": [
+   {
+    "id": "kmu-stand",
+    "titel": "Wie weit sind Schweizer KMU mit KI?",
+    "art": "gestapelt",
+    "einheit": "%",
+    "quelle": "Q42",
+    "basis": "AXA/Sotomo, 336 KMU, März 2026",
+    "werte": [
+     {
+      "label": "KI bewusst in Abläufe integriert",
+      "wert": 35
+     },
+     {
+      "label": "KI wird erprobt",
+      "wert": 39
+     },
+     {
+      "label": "Keine KI-Nutzung",
+      "wert": 26
+     }
+    ]
+   },
+   {
+    "id": "kmu-einsatz",
+    "titel": "Wofür KMU KI am häufigsten nutzen",
+    "art": "balken",
+    "einheit": "%",
+    "quelle": "Q42",
+    "basis": "AXA/Sotomo, 336 KMU, März 2026",
+    "werte": [
+     {
+      "label": "Übersetzungen",
+      "wert": 47
+     },
+     {
+      "label": "Korrespondenz",
+      "wert": 42
+     },
+     {
+      "label": "Werbetexte",
+      "wert": 35
+     },
+     {
+      "label": "Arbeitsschritte optimieren",
+      "wert": 35,
+      "vorher": 23
+     },
+     {
+      "label": "Datenanalysen (Wert 2025)",
+      "wert": 34,
+      "vorher": 22
+     }
+    ],
+    "hinweis": "In Klammern der Wert von 2024. Für Datenanalysen nennt die Studie den Wert von 2025."
+   },
+   {
+    "id": "firmen-regeln",
+    "titel": "KI in Schweizer Unternehmen (Antworten von Mitarbeitenden)",
+    "art": "balken",
+    "einheit": "%",
+    "quelle": "Q43",
+    "basis": "EY, 604 Befragte, Mai 2026",
+    "werte": [
+     {
+      "label": "Nutzen KI im Berufsalltag",
+      "wert": 89
+     },
+     {
+      "label": "Nutzen integrierte Tools wie Copilot oder Gemini",
+      "wert": 70,
+      "ca": true
+     },
+     {
+      "label": "Datenschutz und Verarbeitung in CH/EU geschäftskritisch",
+      "wert": 51
+     },
+     {
+      "label": "Private Accounts erlaubt",
+      "wert": 29
+     },
+     {
+      "label": "Private Accounts sind der einzige Zugang",
+      "wert": 8
+     },
+     {
+      "label": "KI im Betrieb vollständig verboten",
+      "wert": 3
+     }
+    ]
+   },
+   {
+    "id": "bevoelkerung",
+    "titel": "Generative KI in der Bevölkerung",
+    "art": "balken",
+    "einheit": "%",
+    "quelle": "Q45",
+    "basis": "BFS, Erhebung April–Juli 2025, publiziert 5.12.2025",
+    "werte": [
+     {
+      "label": "15- bis 24-Jährige",
+      "wert": 79
+     },
+     {
+      "label": "Alle 15- bis 88-Jährigen",
+      "wert": 43
+     },
+     {
+      "label": "Berufliche Nutzung",
+      "wert": 31
+     },
+     {
+      "label": "55- bis 64-Jährige",
+      "wert": 28
+     }
+    ]
+   },
+   {
+    "id": "zh-bremsen",
+    "titel": "Was Zürcher KMU bremst",
+    "art": "balken",
+    "einheit": "%",
+    "quelle": "Q46",
+    "basis": "ZKB/ZHAW, KMU ZH Monitor 2026, 1287 Firmen",
+    "werte": [
+     {
+      "label": "Bedenken Datenschutz/Sicherheit (mittlere KMU)",
+      "wert": 46
+     },
+     {
+      "label": "Fehlendes Know-how",
+      "wert": 40
+     },
+     {
+      "label": "Bedenken Datenschutz/Sicherheit (kleinere KMU)",
+      "wert": 38
+     }
+    ],
+    "hinweis": "Gewünscht werden vor allem konkrete Anwendungsbeispiele – genau dafür gibt es die Fragen «Darf ich das?»."
+   }
+  ]
+ },
+ "glossar": [
+  {
+   "begriff": "Auftragsbearbeitungsvertrag (AVV)",
+   "kurz": "Vertrag, in dem der Anbieter zusagt, Ihre Daten nur in Ihrem Auftrag zu bearbeiten. Nötig, sobald ein Anbieter Personendaten für Sie bearbeitet.",
+   "muster": [
+    "Auftragsbearbeitungsvertrag",
+    "Auftragsverarbeitungsvertrag",
+    "AVV/DPA",
+    "AVV",
+    "DPA"
+   ],
+   "quelle": "Q62"
+  },
+  {
+   "begriff": "Datenschutz-Folgenabschätzung (DSFA)",
+   "kurz": "Eine schriftliche Risikoanalyse. Pflicht vor Bearbeitungen, die voraussichtlich ein hohes Risiko für die Betroffenen haben.",
+   "muster": [
+    "Datenschutz-Folgenabschätzung",
+    "DSFA"
+   ],
+   "quelle": "Q08"
+  },
+  {
+   "begriff": "Personendaten",
+   "kurz": "Alle Angaben, die sich auf eine bestimmte oder bestimmbare Person beziehen – etwa Name, Mail, Foto, Stimme oder Kundennummer.",
+   "muster": [],
+   "quelle": "Q62"
+  },
+  {
+   "begriff": "Besonders schützenswerte Personendaten",
+   "kurz": "Besonders heikle Daten: über Gesundheit, Intimsphäre, Religion, Politik, Gewerkschaft, Herkunft, Gene, eindeutig erkennbare biometrische Merkmale, Strafverfahren oder Sozialhilfe.",
+   "muster": [
+    "besonders schützenswerte",
+    "besonders schützenswert"
+   ],
+   "quelle": "Q62"
+  },
+  {
+   "begriff": "Berufsgeheimnis",
+   "kurz": "Schweigepflicht bestimmter Berufe, etwa Ärztinnen, Anwälte oder Revisoren. Wer Anvertrautes verrät, macht sich strafbar (Art. 321 StGB).",
+   "muster": [],
+   "quelle": "Q63"
+  },
+  {
+   "begriff": "Hilfsperson",
+   "kurz": "Wer einer Berufsgeheimnisträgerin unter ihrer Leitung und Aufsicht hilft. Cloud-Anbieter gelten mehrheitlich als Hilfspersonen.",
+   "muster": [
+    "Hilfspersonen",
+    "Hilfsperson"
+   ],
+   "quelle": "Q40"
+  },
+  {
+   "begriff": "Automatisierte Einzelentscheidung",
+   "kurz": "Ein Entscheid, den allein eine Maschine trifft und der für eine Person rechtliche Folgen oder erhebliche Wirkung hat. Betroffene dürfen eine Prüfung durch einen Menschen verlangen.",
+   "muster": [
+    "automatisierter Einzelentscheid",
+    "automatisierte Einzelentscheidung",
+    "automatisierten Einzelentscheiden"
+   ],
+   "quelle": "Q37"
+  },
+  {
+   "begriff": "Profiling",
+   "kurz": "Eine Maschine wertet Daten aus, um Merkmale einer Person einzuschätzen, etwa Interessen oder Zahlungsfähigkeit.",
+   "muster": [
+    "Profiling"
+   ],
+   "quelle": "Q62"
+  },
+  {
+   "begriff": "Abuse Monitoring",
+   "kurz": "Der Anbieter speichert Anfragen eine Zeit lang, um Missbrauch zu erkennen – teils mit Sichtung durch eigene Mitarbeitende. Für Berufsgeheimnisse heikel.",
+   "muster": [
+    "Abuse Monitoring"
+   ],
+   "quelle": "Q39"
+  },
+  {
+   "begriff": "Zero Data Retention (ZDR)",
+   "kurz": "Der Anbieter speichert Ihre Anfragen nach der Bearbeitung gar nicht.",
+   "muster": [
+    "Zero Data Retention"
+   ],
+   "quelle": "Q39"
+  },
+  {
+   "begriff": "Speicherort und Verarbeitungsort",
+   "kurz": "Wo Ihre Daten liegen und wo die KI sie berechnet. Beides kann in verschiedenen Ländern sein.",
+   "muster": [
+    "Verarbeitungsort"
+   ],
+   "quelle": "Q39"
+  },
+  {
+   "begriff": "Staatenliste",
+   "kurz": "Verbindliche Liste des Bundesrats mit Ländern, die Personendaten angemessen schützen (Anhang 1 der Datenschutzverordnung).",
+   "muster": [
+    "Staatenliste"
+   ],
+   "quelle": "Q15"
+  },
+  {
+   "begriff": "Standardvertragsklauseln",
+   "kurz": "Mustervertrag für die Übermittlung von Personendaten in Länder, die nicht auf der Staatenliste stehen.",
+   "muster": [
+    "Standardvertragsklauseln"
+   ],
+   "quelle": "Q14"
+  },
+  {
+   "begriff": "Swiss-U.S. Data Privacy Framework",
+   "kurz": "Zertifizierungssystem für US-Firmen. Zertifizierte Firmen gelten seit 15.9.2024 als angemessen sicher.",
+   "muster": [
+    "Data Privacy Framework"
+   ],
+   "quelle": "Q14"
+  },
+  {
+   "begriff": "US CLOUD Act",
+   "kurz": "US-Gesetz, das US-Behörden erlaubt, von US-Firmen Daten zu verlangen – auch wenn diese in Europa gespeichert sind.",
+   "muster": [
+    "CLOUD Act"
+   ],
+   "quelle": ""
+  },
+  {
+   "begriff": "Sub-Prozessor",
+   "kurz": "Ein weiterer Dienstleister, den Ihr Anbieter einsetzt, etwa ein KI-Modell eines anderen Herstellers im Hintergrund.",
+   "muster": [
+    "Unterauftragsbearbeiter",
+    "Sub-Prozessor"
+   ],
+   "quelle": "Q39"
+  },
+  {
+   "begriff": "Websuche",
+   "kurz": "Die KI sucht im Internet. Dabei gehen Ihre Fragen oft an eine Suchmaschine, für die Ihr Firmenvertrag nicht gilt.",
+   "muster": [],
+   "quelle": "Q39"
+  },
+  {
+   "begriff": "Opt-in / Opt-out",
+   "kurz": "Opt-in: Jemand sagt vorher ausdrücklich Ja. Opt-out: Jemand kann Nein sagen, sonst gilt Ja.",
+   "muster": [
+    "Opt-in",
+    "Opt-out"
+   ],
+   "quelle": "Q66"
+  },
+  {
+   "begriff": "Halluzination",
+   "kurz": "Eine KI-Antwort, die plausibel klingt, aber falsch ist.",
+   "muster": [
+    "Halluzination"
+   ],
+   "quelle": "Q12"
+  },
+  {
+   "begriff": "Oversharing",
+   "kurz": "Man gibt einem KI-Tool unbedacht mehr Daten preis als nötig – etwa eine ganze Mail mit Signatur.",
+   "muster": [
+    "Oversharing"
+   ],
+   "quelle": "Q12"
+  },
+  {
+   "begriff": "Schatten-KI",
+   "kurz": "Mitarbeitende nutzen KI-Tools, die der Betrieb nicht freigegeben hat – etwa private Konten.",
+   "muster": [
+    "Schatten-KI"
+   ],
+   "quelle": "Q43"
+  },
+  {
+   "begriff": "Memory-Effekt",
+   "kurz": "Eine KI gibt Teile ihrer Trainingsdaten wieder – zum Beispiel ein geschütztes Bild.",
+   "muster": [
+    "Memory-Effekt"
+   ],
+   "quelle": "Q22"
+  },
+  {
+   "begriff": "Deepfake",
+   "kurz": "Ein mit KI gefälschtes Bild, Video oder eine Stimme einer realen Person.",
+   "muster": [
+    "Deepfakes",
+    "Deepfake"
+   ],
+   "quelle": "Q08"
+  },
+  {
+   "begriff": "Verhaltens- und Leistungsüberwachung",
+   "kurz": "Das Verhalten von Mitarbeitenden zu überwachen, ist verboten. Leistung zu messen, ist mit Mass erlaubt.",
+   "muster": [
+    "Verhaltensüberwachung",
+    "Leistungsmessung"
+   ],
+   "quelle": "Q19"
+  },
+  {
+   "begriff": "Weisung",
+   "kurz": "Eine Anordnung des Arbeitgebers zur Arbeit. Auch interne KI-Regeln sind Weisungen.",
+   "muster": [
+    "Weisungen",
+    "Weisung"
+   ],
+   "quelle": "Q70"
+  },
+  {
+   "begriff": "Medizinprodukt",
+   "kurz": "Software oder Gerät mit medizinischem Zweck, etwa für Diagnosen. Braucht keine Zulassung, aber eine Prüfung nach den Regeln für Medizinprodukte und ein Kennzeichen.",
+   "muster": [
+    "Medizinprodukte",
+    "Medizinprodukt"
+   ],
+   "quelle": "Q71"
+  },
+  {
+   "begriff": "EU AI Act",
+   "kurz": "Das KI-Gesetz der EU. Es teilt KI nach Risiko ein und gilt auch für Schweizer Firmen, wenn ihre KI in der EU wirkt.",
+   "muster": [
+    "EU AI Act",
+    "AI Act"
+   ],
+   "quelle": "Q30"
+  },
+  {
+   "begriff": "Anbieter und Betreiber (AI Act)",
+   "kurz": "Anbieter bringt eine KI auf den Markt. Betreiber setzt sie in eigener Verantwortung ein – das sind die meisten KMU.",
+   "muster": [],
+   "quelle": "Q34"
+  },
+  {
+   "begriff": "Hochrisiko-KI",
+   "kurz": "Kategorie des EU AI Act, etwa für Personalauswahl, Kreditscoring oder Bildung. Pflichten gelten ab 2.12.2027.",
+   "muster": [
+    "Hochrisiko-KI",
+    "Hochrisiko"
+   ],
+   "quelle": "Q29"
+  },
+  {
+   "begriff": "KI-Kompetenz",
+   "kurz": "Pflicht nach EU AI Act, das KI-Wissen der eigenen Leute zu fördern. Ein Zertifikat ist nicht nötig.",
+   "muster": [
+    "KI-Kompetenz"
+   ],
+   "quelle": "Q33"
+  },
+  {
+   "begriff": "KI-Konvention (CETS 225)",
+   "kurz": "Erster verbindlicher Staatsvertrag zu KI und Menschenrechten, vom Europarat. Die Schweiz hat ihn unterzeichnet.",
+   "muster": [
+    "KI-Konvention"
+   ],
+   "quelle": "Q27"
+  },
+  {
+   "begriff": "KI-Kodex",
+   "kurz": "Freiwillige Regeln, die sich ein Betrieb oder eine Branche gibt. Das BAKOM bietet dafür einen Leitfaden mit zehn Artikeln.",
+   "muster": [
+    "KI-Kodex"
+   ],
+   "quelle": "Q04"
+  },
+  {
+   "begriff": "EDÖB",
+   "kurz": "Der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte – die Datenschutzaufsicht des Bundes.",
+   "muster": [
+    "EDÖB"
+   ],
+   "quelle": "Q72"
+  },
+  {
+   "begriff": "BACS",
+   "kurz": "Das Bundesamt für Cybersicherheit. Dort melden Sie Cybervorfälle wie Phishing oder CEO-Betrug.",
+   "muster": [
+    "BACS"
+   ],
+   "quelle": "Q73"
+  },
+  {
+   "begriff": "Open-Weight-Modell",
+   "kurz": "KI-Modell, dessen Bausteine frei verfügbar sind (z. B. Mistral, Qwen, Apertus). Jeder kann es betreiben – auch in der Schweiz.",
+   "muster": [],
+   "quelle": ""
+  },
+  {
+   "begriff": "Apertus",
+   "kurz": "Vollständig offenes Sprachmodell aus der Schweiz (ETH, EPFL, CSCS).",
+   "muster": [
+    "Apertus"
+   ],
+   "quelle": "Q50"
+  },
+  {
+   "begriff": "RAG",
+   "kurz": "Die KI beantwortet Fragen anhand Ihrer eigenen Dokumente, die sie dafür nachschlägt.",
+   "muster": [],
+   "quelle": ""
+  },
+  {
+   "begriff": "On-Prem",
+   "kurz": "Die KI läuft auf Servern im eigenen Betrieb. Maximale Kontrolle, aber mehr Aufwand.",
+   "muster": [],
+   "quelle": ""
+  }
+ ],
+ "anlaufstellen": {
+  "faustregel": [
+   "Besonders schützenswerte Daten oder ein Berufsgeheimnis sind im Spiel – und das Tool ist nicht klar geeignet.",
+   "Eine KI entscheidet über Menschen: Bewerbungen, Kredite, Leistung.",
+   "Ein Datenleck ist passiert.",
+   "Sie liefern in die EU, und Ihre KI könnte als Hochrisiko-KI gelten."
+  ],
+  "stellen": [
+   {
+    "name": "EDÖB",
+    "wofuer": "Fragen zum Datenschutz; Meldung von Datenpannen",
+    "details": "Hotline 058 462 43 95, Montag bis Freitag 10–11.30 Uhr. Für Unternehmen gibt es ein eigenes Kontaktformular, für Datenpannen das Meldeportal. Auf allgemeine Beratungsanfragen per Formular gibt es meist keine persönliche Antwort.",
+    "url": "https://www.edoeb.admin.ch/de/kontakt",
+    "quelle": "Q72"
+   },
+   {
+    "name": "BACS – Meldeportal",
+    "wofuer": "Cybervorfälle melden: Phishing, CEO-Betrug, Hackerangriff",
+    "details": "Für alle offen und freiwillig, mit automatischer Ersteinschätzung. Pflicht nur für Betreiber kritischer Infrastrukturen. Keine Bearbeitung rund um die Uhr; im Notfall Polizei 117 oder 112. Strafanzeigen nimmt das BACS nicht entgegen.",
+    "url": "https://www.report.ncsc.admin.ch/de/",
+    "quelle": "Q73"
+   },
+   {
+    "name": "Polizei",
+    "wofuer": "Betrug, Erpressung, akute Notfälle",
+    "details": "Notruf 117 (Polizei) oder 112. Bei Betrug auch Anzeige erstatten.",
+    "url": "",
+    "quelle": "Q74"
+   },
+   {
+    "name": "Kantonale Datenschutzbeauftragte (privatim)",
+    "wofuer": "Zuständig für Kantone und Gemeinden, nicht für private KMU",
+    "details": "Für Sie nur wichtig, wenn Sie im Auftrag einer Behörde arbeiten, etwa als Spitex mit Leistungsauftrag.",
+    "url": "https://www.privatim.ch/de/",
+    "quelle": "Q75"
+   },
+   {
+    "name": "Ihr Branchen- oder Berufsverband",
+    "wofuer": "Branchenregeln, Musterverträge, Standesrecht",
+    "details": "Zum Beispiel FMH, SAV, EXPERTsuisse oder TREUHAND|SUISSE. Erste Anlaufstelle bei Berufsgeheimnissen.",
+    "url": "",
+    "quelle": ""
+   },
+   {
+    "name": "Anwältin oder Datenschutzberater",
+    "wofuer": "Verträge, Risikoanalysen (DSFA), EU-Fragen, Streitfälle",
+    "details": "Wenn eine der vier Faustregeln oben zutrifft.",
+    "url": "",
+    "quelle": ""
+   },
+   {
+    "name": "IT-Dienstleister",
+    "wofuer": "Technische Umsetzung: Konten, Rechte, Löschung",
+    "details": "Hilft bei der Technik, nicht bei Rechtsfragen.",
+    "url": "",
+    "quelle": ""
+   }
+  ],
+  "neutral": "Wir nennen nur Stellen und Zuständigkeiten, keine einzelnen Kanzleien oder Berater. So bleibt diese Seite unabhängig."
+ },
+ "notfall": [
+  {
+   "id": "datenleck",
+   "titel": "Daten im falschen KI-Tool",
+   "lage": "Jemand hat Kunden-, Patienten- oder Personaldaten in ein ungeeignetes Tool kopiert.",
+   "karte": "A11",
+   "schritte": [
+    "Ruhe bewahren. Nichts vertuschen – und niemanden bestrafen, der es meldet.",
+    "Aufschreiben: was, wann, welches Tool, welche Daten, wessen Daten.",
+    "Beim Anbieter die Löschung verlangen. Den Chat oder die Datei sofort löschen.",
+    "Risiko einschätzen: Droht den Betroffenen ernsthafter Schaden? Etwa bei Gesundheits- oder Kontodaten oder vielen Personen.",
+    "Wenn ja: so rasch wie möglich dem EDÖB melden und, wo nötig, die Betroffenen informieren.",
+    "Ursache beheben: Firmenkonto bereitstellen, Regeln klären, Team schulen."
+   ],
+   "kontakte": [
+    "EDÖB"
+   ],
+   "quellen": [
+    "Q62",
+    "Q04",
+    "Q12",
+    "Q72"
+   ]
+  },
+  {
+   "id": "ceo-betrug",
+   "titel": "Verdächtige Zahlungsaufforderung",
+   "lage": "Ein Anruf, eine Mail oder eine WhatsApp-Nachricht «vom Chef» verlangt eine dringende Zahlung oder eine neue Kontonummer.",
+   "karte": "F1",
+   "schritte": [
+    "Nicht zahlen und nichts bestätigen.",
+    "Zurückrufen – über die Nummer, die Sie kennen. Nie über die Nummer in der Nachricht.",
+    "Eine zweite Person beiziehen. Druck und Geheimhaltung sind Warnsignale.",
+    "Schon bezahlt? Sofort die Bank anrufen und die Polizei verständigen.",
+    "Den Vorfall dem BACS melden."
+   ],
+   "kontakte": [
+    "Polizei",
+    "BACS – Meldeportal"
+   ],
+   "quellen": [
+    "Q26",
+    "Q73"
+   ]
+  },
+  {
+   "id": "cyber",
+   "titel": "Hackerangriff oder Phishing",
+   "lage": "Ein Konto wurde übernommen, Daten sind verschlüsselt oder jemand hat auf einen gefälschten Link geklickt.",
+   "karte": "",
+   "schritte": [
+    "Ihren IT-Dienstleister sofort informieren.",
+    "Betroffene Passwörter ändern, wenn möglich von einem anderen Gerät aus.",
+    "Bei Erpressung oder Betrug: Polizei verständigen.",
+    "Den Vorfall dem BACS melden – Sie erhalten eine erste Einschätzung.",
+    "Sind Personendaten betroffen: prüfen, ob Sie dem EDÖB melden müssen."
+   ],
+   "kontakte": [
+    "BACS – Meldeportal",
+    "Polizei",
+    "EDÖB"
+   ],
+   "quellen": [
+    "Q73",
+    "Q74",
+    "Q62"
+   ]
+  }
+ ],
+ "starter_plan": [
+  {
+   "id": "tools",
+   "titel": "Tools wählen",
+   "warum": "Ein gutes Tool mit Vertrag ist besser als zehn private Konten.",
+   "aufgaben": [
+    "Klären Sie, mit welchen Daten Ihr Team arbeitet.",
+    "Wählen Sie ein bis zwei Tools mit passender Ampel.",
+    "Prüfen Sie den Vertrag mit unserer Checkliste."
+   ],
+   "links": [
+    {
+     "text": "Daten einordnen",
+     "ziel": "daten-einordnen/"
+    },
+    {
+     "text": "Passendes Tool finden",
+     "ziel": "berater/"
+    },
+    {
+     "text": "Checkliste für den Vertrag",
+     "ziel": "absichern/vorlagen/#checkliste-tool"
+    }
+   ]
+  },
+  {
+   "id": "konten",
+   "titel": "Firmenkonten einrichten",
+   "warum": "Erst ein Firmenkonto gibt Ihnen einen Vertrag mit dem Anbieter.",
+   "aufgaben": [
+    "Business- oder Enterprise-Konten für alle, die KI nutzen.",
+    "Vertrag zur Auftragsbearbeitung (AVV) abschliessen – oft müssen Sie ihn aktiv annehmen.",
+    "Training mit Ihren Daten ausschalten; Websuche für Heikles deaktivieren.",
+    "Datenschutzerklärung um den KI-Dienst ergänzen."
+   ],
+   "links": [
+    {
+     "text": "Baustein Datenschutzerklärung",
+     "ziel": "absichern/vorlagen/#datenschutzerklaerung"
+    }
+   ]
+  },
+  {
+   "id": "regeln",
+   "titel": "KI-Regeln festlegen",
+   "warum": "Eine Seite mit klaren Regeln schützt Kunden, Team und Firma.",
+   "aufgaben": [
+    "Erlaubte Tools nennen.",
+    "Festhalten, was nie in ein KI-Tool gehört.",
+    "Eine Ansprechperson bestimmen."
+   ],
+   "links": [
+    {
+     "text": "KI-Richtlinie zusammenstellen",
+     "ziel": "absichern/ki-richtlinie/"
+    }
+   ]
+  },
+  {
+   "id": "schulen",
+   "titel": "Team schulen",
+   "warum": "Für den Anfang reichen 20 Minuten und ein paar Beispiele aus Ihrem Alltag.",
+   "aufgaben": [
+    "Merkblatt verteilen und gemeinsam besprechen.",
+    "Zwei, drei Fragen aus «Darf ich das?» durchgehen.",
+    "Mit Bezug zur EU: Schulung kurz dokumentieren (KI-Kompetenz)."
+   ],
+   "links": [
+    {
+     "text": "Merkblatt fürs Team",
+     "ziel": "absichern/merkblatt/"
+    },
+    {
+     "text": "Fragen für Ihre Branche",
+     "ziel": "branchen/"
+    }
+   ]
+  },
+  {
+   "id": "vorfall",
+   "titel": "Vorfall-Ablauf klären",
+   "warum": "Fehler passieren. Wichtig ist, dass man sie meldet – und weiss, was zu tun ist.",
+   "aufgaben": [
+    "Ansprechperson für Pannen bestimmen.",
+    "Zahlungsregeln gegen CEO-Betrug aushängen.",
+    "Notfallnummern bereithalten."
+   ],
+   "links": [
+    {
+     "text": "Notfall-Ablauf",
+     "ziel": "absichern/notfall/"
+    },
+    {
+     "text": "Aushang gegen CEO-Betrug",
+     "ziel": "absichern/vorlagen/#ceo-betrug"
+    }
+   ]
+  }
+ ],
+ "merkblatt": {
+  "titel": "KI am Arbeitsplatz: Was darf ich?",
+  "intro": "KI hilft uns bei der Arbeit. Damit Kunden, Team und Firma geschützt sind, gelten diese Regeln.",
+  "gut": [
+   "Ideen sammeln und Entwürfe schreiben",
+   "Öffentliche Texte übersetzen",
+   "Öffentliche Dokumente zusammenfassen",
+   "Formeln und Code erklären lassen"
+  ],
+  "regeln": [
+   {
+    "titel": "Nur Firmenkonten",
+    "text": "Für Firmensachen nutzen wir nur die freigegebenen Tools. Keine privaten oder Gratis-Konten."
+   },
+   {
+    "titel": "Keine Namen in ungeeignete Tools",
+    "text": "Kundendaten nur in Tools mit Vertrag. Im Zweifel: Namen durch «Kunde A» ersetzen."
+   },
+   {
+    "titel": "Nie in Gratis- oder Privatkonten",
+    "text": "Gesundheitsdaten, Personaldossiers, Bewerbungen und Kontonummern. Passwörter gehören in gar kein KI-Tool."
+   },
+   {
+    "titel": "Prüfen statt kopieren",
+    "text": "Die KI kann sich irren. Wer ein Ergebnis verwendet, prüft es."
+   },
+   {
+    "titel": "Menschen entscheiden",
+    "text": "Über Absagen, Kündigungen oder Kredite entscheidet immer eine Person."
+   },
+   {
+    "titel": "Meetings nur mit Zustimmung",
+    "text": "Aufnehmen oder transkribieren nur, wenn alle vorher Ja gesagt haben."
+   },
+   {
+    "titel": "Fehler sofort melden",
+    "text": "Etwas ist schiefgelaufen? Melden ist richtig. Je früher, desto besser."
+   }
+  ],
+  "betrug": "Ein Anruf «vom Chef» verlangt eine dringende Zahlung? Auflegen und über die bekannte Nummer zurückrufen."
+ },
+ "vorlagen": [
+  {
+   "id": "checkliste-tool",
+   "titel": "Checkliste: Darf dieses KI-Tool unsere Daten sehen?",
+   "wozu": "Bevor Sie ein Tool für Kunden- oder Personaldaten freigeben.",
+   "art": "checkliste",
+   "punkte": [
+    "Geschäftsvertrag – nicht die Bedingungen für Privatkunden",
+    "Vertrag zur Auftragsbearbeitung (AVV/DPA); deckt er auch besonders schützenswerte Daten?",
+    "Kein Training mit unseren Daten – vertraglich zugesichert",
+    "Speicherort und Verarbeitungsort bekannt; Ausnahmen geprüft",
+    "Ausland: Land auf der Staatenliste oder Standardvertragsklauseln",
+    "Websuche vom Vertrag gedeckt oder ausgeschaltet",
+    "Abuse Monitoring: nur automatisch? Ausschluss menschlicher Kontrollen möglich?",
+    "Unterauftragsbearbeiter: Liste vorhanden, Information bei Änderungen",
+    "Berufsgeheimnis: Zusatzvereinbarung vorhanden",
+    "Bei Verarbeitung im Ausland: keine Speicherung der Anfragen (Zero Data Retention)",
+    "Datenschutzerklärung aktualisiert"
+   ],
+   "basis": [
+    "Q39",
+    "Q14"
+   ]
+  },
+  {
+   "id": "datenschutzerklaerung",
+   "titel": "Baustein für die Datenschutzerklärung",
+   "wozu": "Wenn Sie Personendaten mit einem KI-Dienst bearbeiten. Lassen Sie den Text juristisch prüfen.",
+   "art": "text",
+   "text": "Einsatz von KI-Diensten\nWir setzen für [Zweck, z. B. Kundenanfragen beantworten, Texte übersetzen]\nKI-Dienste von [Anbieter] ein. Dabei können Personendaten wie [Kategorien]\nbearbeitet werden. Der Anbieter bearbeitet die Daten in unserem Auftrag und\ndarf sie nicht für eigene Zwecke, insbesondere nicht zum Training,\nverwenden. Die Bearbeitung erfolgt in [Land/Länder]. [Falls ausserhalb CH/EU:\nWir stützen uns auf (Angemessenheit gemäss Anhang 1 DSV / Standardvertrags-\nklauseln).] Entscheide mit rechtlichen Folgen für Sie treffen wir nicht\nausschliesslich automatisiert. Fragen: [Kontakt].",
+   "basis": [
+    "Q08",
+    "Q14",
+    "Q62"
+   ]
+  },
+  {
+   "id": "chatbot",
+   "titel": "Hinweis für Chatbot und Telefonassistent",
+   "wozu": "Gut sichtbar zu Beginn jedes Gesprächs mit einer KI.",
+   "art": "text",
+   "text": "Sie schreiben mit einem KI-Assistenten. Antworten können Fehler enthalten\nund sind keine verbindliche Auskunft. Bitte geben Sie keine sensiblen\nPersonendaten ein. Für verbindliche Auskünfte: [Kontakt].",
+   "basis": [
+    "Q08",
+    "Q24",
+    "Q07"
+   ]
+  },
+  {
+   "id": "ki-protokoll",
+   "titel": "Einladung und Ansage für KI-Protokolle",
+   "wozu": "Wenn ein Meeting aufgenommen oder transkribiert werden soll.",
+   "art": "text",
+   "text": "Einladung:\n«Wir möchten dieses Meeting mit [Tool] transkribieren, um ein Protokoll\nzu erstellen. Die Aufnahme und das Volltranskript löschen wir nach\nFreigabe des Protokolls. Wenn Sie nicht einverstanden sind, melden Sie\nsich bitte vorab; dann verzichten wir darauf.»\n\nAnsage zu Beginn:\n«Sind alle einverstanden, dass wir jetzt transkribieren?»",
+   "basis": [
+    "Q36",
+    "Q18"
+   ]
+  },
+  {
+   "id": "bewerbende",
+   "titel": "Hinweis für Bewerbende",
+   "wozu": "Im Stelleninserat oder in der Eingangsbestätigung.",
+   "art": "text",
+   "text": "Wir nutzen eine Software, die Bewerbungen nach den im Inserat genannten\nMindestanforderungen [z. B. Ausbildung, Sprachen] vorsortiert. Über Ihre\nBewerbung entscheidet immer eine Person aus unserem Team. Sie können\njederzeit verlangen, dass Ihre Unterlagen ohne Software geprüft werden.",
+   "basis": [
+    "Q37"
+   ]
+  },
+  {
+   "id": "kennzeichnung",
+   "titel": "Kennzeichnung von KI-Inhalten",
+   "wozu": "Für Bilder, Texte und Videos – Pflicht, wenn sonst Täuschung droht.",
+   "art": "liste",
+   "punkte": [
+    "Bild erstellt mit [Tool]",
+    "Symbolbild (KI-generiert)",
+    "Text mit KI-Unterstützung erstellt und redaktionell geprüft",
+    "Video mit KI-generierter Stimme – mit Einwilligung von [Person]"
+   ],
+   "zusatz": "Die EU bietet freiwillige Symbole für KI-Inhalte an. Sie zu verwenden, beweist allein noch nicht, dass alle Pflichten erfüllt sind.",
+   "basis": [
+    "Q35",
+    "Q31",
+    "Q08"
+   ]
+  },
+  {
+   "id": "ceo-betrug",
+   "titel": "Aushang gegen CEO-Betrug (Buchhaltung)",
+   "wozu": "Zum Ausdrucken für alle, die Zahlungen auslösen.",
+   "art": "text",
+   "text": "1. Keine Zahlung und keine neue IBAN ohne zweite Freigabe.\n2. Bei Zahlungsaufträgen per Mail, WhatsApp oder Telefon: Rückruf über die\n   uns bekannte Nummer – nie über die Nummer in der Nachricht.\n3. Diese Regeln gelten auch, wenn «der Chef» persönlich anruft.\n4. Druck und Geheimhaltung sind Warnsignale.\n5. Verdacht? Melden an [intern] und an das BACS.",
+   "basis": [
+    "Q26"
+   ]
+  }
+ ],
+ "richtlinie": {
+  "intro": "Füllen Sie die Felder aus. Daneben entsteht laufend Ihre KI-Richtlinie – zum Kopieren, Herunterladen oder Drucken. Nichts davon verlässt Ihren Browser.",
+  "basis": [
+   "Q04",
+   "Q12",
+   "Q39",
+   "Q70"
+  ],
+  "module": [
+   {
+    "id": "kunden",
+    "label": "Wir setzen KI im Kontakt mit Kunden ein (Chatbot, Mails, Telefon)"
+   },
+   {
+    "id": "bilder",
+    "label": "Wir erstellen Bilder, Videos oder Stimmen mit KI"
+   },
+   {
+    "id": "meetings",
+    "label": "Wir möchten Meetings transkribieren oder protokollieren"
+   },
+   {
+    "id": "bewerbungen",
+    "label": "Wir nutzen KI bei Bewerbungen"
+   },
+   {
+    "id": "geheimnis",
+    "label": "Wir arbeiten mit einem Berufsgeheimnis (Praxis, Kanzlei, Revision)"
+   },
+   {
+    "id": "zahlungen",
+    "label": "Regeln gegen CEO-Betrug aufnehmen"
+   }
+  ],
+  "abschnitte": [
+   {
+    "titel": "Zweck",
+    "text": "Wir nutzen KI, um effizienter und besser zu arbeiten. Diese Regeln schützen unsere Kundschaft, unsere Mitarbeitenden und unsere Geschäftsgeheimnisse."
+   },
+   {
+    "titel": "Erlaubte Tools",
+    "text": "Für Firmeninhalte nutzen wir nur diese Tools mit Firmenkonto: {tools}. Private Konten und Gratisversionen sind für Firmeninhalte nicht erlaubt."
+   },
+   {
+    "titel": "Welche Daten wohin dürfen",
+    "text": "- Nie: Passwörter, Zugangsdaten, Kontonummern\n- Nur in freigegebenen Tools mit Vertrag: Kundendaten, Personaldossiers, Bewerbungsunterlagen, Verträge, Offerten, Strategien\n- Gesundheitsdaten nur in Tools, die ausdrücklich dafür freigegeben sind\nIm Zweifel: Namen und Details entfernen oder bei {kontakt} nachfragen.",
+    "ohne": "geheimnis"
+   },
+   {
+    "titel": "Welche Daten wohin dürfen",
+    "text": "- Daten unter Berufsgeheimnis nur im freigegebenen Spezialtool {geheimnis_tool}\n- Nie: Passwörter, Zugangsdaten, Kontonummern\n- Nur in freigegebenen Tools mit Vertrag: Kundendaten, Personaldossiers, Bewerbungsunterlagen, Verträge, Offerten, Strategien\n- Gesundheitsdaten nur in Tools, die ausdrücklich dafür freigegeben sind\nIm Zweifel: Namen und Details entfernen oder bei {kontakt} nachfragen.",
+    "modul": "geheimnis"
+   },
+   {
+    "titel": "Prüfen statt übernehmen",
+    "text": "KI-Ergebnisse können falsch sein oder fremde Rechte verletzen. Wer KI-Output verwendet, prüft ihn und trägt die Verantwortung."
+   },
+   {
+    "titel": "Menschen entscheiden",
+    "text": "Entscheide mit wichtigen Folgen für Personen – zum Beispiel Absagen, Kündigungen oder Kreditentscheide – trifft immer eine verantwortliche Person, nicht die KI."
+   },
+   {
+    "titel": "Transparenz gegenüber Kunden",
+    "text": "Kundinnen und Kunden erfahren, wenn sie mit einer KI kommunizieren. Chatbots und Telefonassistenten geben sich als KI zu erkennen und nennen einen verbindlichen Kontakt.",
+    "modul": "kunden"
+   },
+   {
+    "titel": "Bilder, Videos und Stimmen",
+    "text": "Bilder, Stimmen oder Videos realer Personen erzeugen wir nur mit deren Einwilligung und kennzeichnen sie. KI-Bilder prüfen wir vor der Publikation auf Ähnlichkeit mit fremden Werken.",
+    "modul": "bilder"
+   },
+   {
+    "titel": "Meetings",
+    "text": "Aufzeichnung oder KI-Transkription nur, wenn alle Teilnehmenden vorher informiert sind und zustimmen. Aufnahme und Volltranskript löschen wir nach Freigabe des Protokolls.",
+    "modul": "meetings"
+   },
+   {
+    "titel": "Bewerbungen",
+    "text": "KI darf Bewerbungen nur nach den im Inserat genannten Kriterien vorsortieren. Über jede Absage entscheidet eine Person. Bewerbungsunterlagen kommen nur in freigegebene Tools.",
+    "modul": "bewerbungen"
+   },
+   {
+    "titel": "Zahlungen",
+    "text": "Keine Zahlung und keine neue Kontonummer ohne zweite Freigabe und Rückruf über die bekannte Nummer – auch wenn die Anweisung angeblich von der Geschäftsleitung kommt.",
+    "modul": "zahlungen"
+   },
+   {
+    "titel": "Vorfälle melden",
+    "text": "Fehler, Datenlecks oder Unsicherheiten melden wir sofort an {kontakt}. Meldungen in gutem Glauben haben keine negativen Folgen."
+   },
+   {
+    "titel": "Überprüfung",
+    "text": "Diese Richtlinie wird mindestens einmal jährlich überprüft."
+   }
+  ]
+ },
+ "daten_helfer": {
+  "start": "person",
+  "fragen": {
+   "person": {
+    "frage": "Kann man aus den Daten erkennen, um wen es geht?",
+    "hilfe": "Zum Beispiel durch einen Namen, eine Mail-Adresse, eine Kundennummer, ein Foto oder eine Stimme. Auch ohne Namen, wenn man die Person leicht herausfinden kann.",
+    "antworten": [
+     {
+      "text": "Ja, eine Person ist erkennbar",
+      "ziel": "heikel"
+     },
+     {
+      "text": "Nein, keine Person erkennbar",
+      "ziel": "firma"
+     }
+    ]
+   },
+   "firma": {
+    "frage": "Sind es vertrauliche Firmendaten?",
+    "hilfe": "Offerten, Preise, Verträge, Strategien, Rezepturen, Quellcode oder interne Zahlen.",
+    "antworten": [
+     {
+      "text": "Ja, das ist vertraulich",
+      "ziel": "=geschaeftsgeheimnis"
+     },
+     {
+      "text": "Nein, das darf jeder wissen",
+      "ziel": "=allgemein"
+     }
+    ]
+   },
+   "heikel": {
+    "frage": "Geht es um Gesundheit, Religion, Politik, Herkunft, Strafverfahren oder Sozialhilfe?",
+    "hilfe": "Dazu gehören auch Intimsphäre, Gewerkschaft, Gene und biometrische Merkmale, die eine Person eindeutig erkennbar machen, etwa ein Gesichtsabgleich.",
+    "antworten": [
+     {
+      "text": "Ja",
+      "ziel": "geheimnis_bs"
+     },
+     {
+      "text": "Nein",
+      "ziel": "geheimnis"
+     }
+    ]
+   },
+   "geheimnis_bs": {
+    "frage": "Wurden Ihnen die Daten in einem Beruf mit Schweigepflicht anvertraut?",
+    "hilfe": "Zum Beispiel als Ärztin, Physiotherapeut, Psychologin, Apothekerin, Pflegefachperson, Anwalt, Notarin oder Revisor – oder als deren Mitarbeitende.",
+    "antworten": [
+     {
+      "text": "Ja, ich habe eine Schweigepflicht",
+      "ziel": "=berufsgeheimnis"
+     },
+     {
+      "text": "Nein",
+      "ziel": "=besonders_schuetzenswert"
+     }
+    ]
+   },
+   "geheimnis": {
+    "frage": "Wurden Ihnen die Daten in einem Beruf mit Schweigepflicht anvertraut?",
+    "hilfe": "Zum Beispiel als Ärztin, Physiotherapeut, Psychologin, Apothekerin, Pflegefachperson, Anwalt, Notarin oder Revisor – oder als deren Mitarbeitende.",
+    "antworten": [
+     {
+      "text": "Ja, ich habe eine Schweigepflicht",
+      "ziel": "=berufsgeheimnis"
+     },
+     {
+      "text": "Nein",
+      "ziel": "wer"
+     }
+    ]
+   },
+   "wer": {
+    "frage": "Um wen geht es vor allem?",
+    "hilfe": "Wählen Sie, was am besten passt.",
+    "antworten": [
+     {
+      "text": "Um Kunden, Lieferanten oder andere Kontakte",
+      "ziel": "=personendaten"
+     },
+     {
+      "text": "Um Mitarbeitende oder Bewerbende",
+      "ziel": "=mitarbeitende"
+     },
+     {
+      "text": "Um Fotos, Videos oder Stimmen von Menschen",
+      "ziel": "=bild_stimme"
+     }
+    ]
+   }
+  },
+  "ergebnisse": {
+   "allgemein": {
+    "text": "Ihre Daten verraten weder Personen noch Geheimnisse. Hier dürfen Sie viel – auch mit einfachen Tools.",
+    "tipp": "Prüfen Sie trotzdem, was die KI liefert."
+   },
+   "geschaeftsgeheimnis": {
+    "text": "Keine Personendaten, aber Geheimnisse Ihrer Firma. Nutzen Sie ein Firmenkonto mit Vertraulichkeit und ohne Training.",
+    "tipp": "Im Berater «Allgemeine Infos» wählen – aber kein Gratis-Konto verwenden."
+   },
+   "personendaten": {
+    "text": "Sobald man eine Person erkennt, gilt das Datenschutzgesetz. Sie brauchen ein Tool mit Vertrag (AVV).",
+    "tipp": "Namen weglassen, wo es geht. Das senkt das Risiko."
+   },
+   "mitarbeitende": {
+    "text": "Es gilt das Datenschutzgesetz – und zusätzlich das Arbeitsrecht. Wichtige Entscheide über Menschen trifft am besten ein Mensch.",
+    "tipp": "Personaldossiers und Bewerbungen nur in freigegebene Tools."
+   },
+   "bild_stimme": {
+    "text": "Gesichter und Stimmen sind Personendaten. Für Aufnahmen und Nachbildungen braucht es meist eine Einwilligung.",
+    "tipp": "Gefälschte Bilder oder Stimmen immer kennzeichnen."
+   },
+   "besonders_schuetzenswert": {
+    "text": "Diese Daten sind besonders heikel. Es braucht ein geeignetes Tool mit Vertrag, oft eine Einwilligung und bei hohem Risiko eine Risikoanalyse (DSFA).",
+    "tipp": "Wenn möglich so bearbeiten, dass niemand erkennbar ist."
+   },
+   "berufsgeheimnis": {
+    "text": "Hier gilt die strengste Stufe. Wer ein Berufsgeheimnis verrät, macht sich strafbar. Nutzen Sie nur Anbieter mit Zusatz zur Verschwiegenheit – oder eigene Server.",
+    "tipp": "Websuche ausschalten und Kontrollen durch Mitarbeitende des Anbieters ausschliessen."
+   }
+  }
+ },
+ "branchen": {
+  "treuhand": {
+   "titel": "Treuhand & Buchhaltung",
+   "intro": "Ihre Kunden vertrauen Ihnen Löhne, Belege und Steuerzahlen an. KI spart viel Zeit – mit Vertrag und klaren Regeln.",
+   "icon": "brief",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "Das strafrechtliche Berufsgeheimnis gilt für Revisionen. Für die übrige Treuhandarbeit schützen Vertrag, Datenschutz und Geschäftsgeheimnis.",
+     "quellen": [
+      "Q63",
+      "Q70"
+     ]
+    },
+    {
+     "text": "Führen Sie eine Liste aller Programme mit KI-Funktion – auch in Ihrer Buchhaltungssoftware.",
+     "quellen": [
+      "Q70"
+     ]
+    },
+    {
+     "text": "Mit jedem KI-Anbieter braucht es einen Vertrag zur Auftragsbearbeitung, sobald Kundendaten hineingehen.",
+     "quellen": [
+      "Q70",
+      "Q62"
+     ]
+    }
+   ],
+   "karten": [
+    "T1",
+    "A10",
+    "F1"
+   ],
+   "verband": "TREUHAND|SUISSE oder EXPERTsuisse"
+  },
+  "gesundheit": {
+   "titel": "Arztpraxis, Therapie & Apotheke",
+   "intro": "Patientendaten gehören zu den heikelsten Daten überhaupt. Trotzdem kann KI Ihnen viel Schreibarbeit abnehmen.",
+   "icon": "lock",
+   "berater": "berufsgeheimnis",
+   "hinweise": [
+    {
+     "text": "Patientendaten sind besonders schützenswert und unterstehen dem Berufsgeheimnis. Standard-Chatbots sind dafür tabu.",
+     "quellen": [
+      "Q62",
+      "Q63"
+     ]
+    },
+    {
+     "text": "Mitschreiben und Diktate sind möglich – mit Einwilligung, geeignetem Anbieter und Ihrer Kontrolle.",
+     "quellen": [
+      "Q65"
+     ]
+    },
+    {
+     "text": "Software, die Diagnosen vorschlägt, muss als Medizinprodukt geprüft und gekennzeichnet sein.",
+     "quellen": [
+      "Q71",
+      "Q65"
+     ]
+    }
+   ],
+   "karten": [
+    "A4",
+    "M1",
+    "M2",
+    "M3",
+    "D3"
+   ],
+   "verband": "FMH oder Ihr Berufsverband"
+  },
+  "pflege": {
+   "titel": "Pflege, Spitex & Heime",
+   "intro": "Sie betreuen Menschen, die besonders schutzbedürftig sind. Technik soll sie schützen, nicht überwachen.",
+   "icon": "users",
+   "berater": "berufsgeheimnis",
+   "hinweise": [
+    {
+     "text": "Kameras und Sensoren nur, wenn sie die betreute Person schützen und mildere Mittel nicht reichen.",
+     "quellen": [
+      "Q69"
+     ]
+    },
+    {
+     "text": "Die Pflegedokumentation enthält Gesundheitsdaten. Dafür braucht es geeignete Tools mit Vertrag.",
+     "quellen": [
+      "Q62"
+     ]
+    },
+    {
+     "text": "Arbeiten Sie im Auftrag einer Gemeinde oder eines Kantons, kann der kantonale Datenschutz zuständig sein.",
+     "quellen": [
+      "Q75"
+     ]
+    }
+   ],
+   "karten": [
+    "H3",
+    "A4",
+    "M2"
+   ],
+   "verband": "Ihr Branchenverband"
+  },
+  "recht": {
+   "titel": "Anwaltskanzlei & Notariat",
+   "intro": "Für Mandatsdaten gilt das Berufsgeheimnis. KI ist möglich – aber nur mit dem richtigen Anbieter oder eigener Infrastruktur.",
+   "icon": "lock",
+   "berater": "berufsgeheimnis",
+   "hinweise": [
+    {
+     "text": "Mandatsdaten nur mit Anbietern, die zur Verschwiegenheit verpflichtet sind.",
+     "quellen": [
+      "Q40",
+      "Q63"
+     ]
+    },
+    {
+     "text": "Heikel sind Kontrollen durch Mitarbeitende des Anbieters und die Websuche. Laut VISCHER erfüllt heute kein grosser Anbieter die Anforderungen ans Berufsgeheimnis ganz (Stand Juli 2026).",
+     "quellen": [
+      "Q39"
+     ]
+    },
+    {
+     "text": "Am sichersten sind eigene Server oder eine verschlüsselte Schweizer Cloud.",
+     "quellen": [
+      "Q40"
+     ]
+    }
+   ],
+   "karten": [
+    "A5",
+    "A7"
+   ],
+   "verband": "SAV oder Ihr kantonaler Anwaltsverband"
+  },
+  "hr": {
+   "titel": "Personal & Rekrutierung",
+   "intro": "KI kann Bewerbungen ordnen und Inserate schreiben. Über Menschen sollten aber Menschen entscheiden.",
+   "icon": "users",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "KI darf vorsortieren – nach sachlichen Kriterien wie Ausbildung oder Sprachen.",
+     "quellen": [
+      "Q37"
+     ]
+    },
+    {
+     "text": "Automatische Absagen müssen Sie offenlegen; Bewerbende dürfen eine Prüfung durch einen Menschen verlangen. Besser: Eine Person prüft jede Absage.",
+     "quellen": [
+      "Q37",
+      "Q62"
+     ]
+    },
+    {
+     "text": "Betrifft es Bewerbende in der EU, gilt Personalauswahl ab Dezember 2027 als Hochrisiko-KI.",
+     "quellen": [
+      "Q29",
+      "Q34"
+     ]
+    }
+   ],
+   "karten": [
+    "B1",
+    "B2",
+    "B4",
+    "B7"
+   ],
+   "verband": "Ihr Branchenverband"
+  },
+  "marketing": {
+   "titel": "Marketing, Agentur & Medien",
+   "intro": "Texte, Bilder, Videos: Hier spart KI am meisten Zeit. Die Regeln drehen sich um Ehrlichkeit und fremde Rechte.",
+   "icon": "image",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "KI-Bilder und -Texte vor der Publikation prüfen: Sie können fremde Werke enthalten.",
+     "quellen": [
+      "Q22"
+     ]
+    },
+    {
+     "text": "Nichts erfinden: keine Kundenstimmen, keine Eigenschaften, keine Deepfakes ohne Einwilligung.",
+     "quellen": [
+      "Q35",
+      "Q08"
+     ]
+    },
+    {
+     "text": "Werbe-Mails nur mit Einwilligung. Daten Ihrer Auftraggeber nur mit deren Genehmigung in KI-Tools.",
+     "quellen": [
+      "Q66",
+      "Q62"
+     ]
+    }
+   ],
+   "karten": [
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C10",
+    "A10"
+   ],
+   "verband": "Ihr Branchenverband"
+  },
+  "handel": {
+   "titel": "Detailhandel & E-Commerce",
+   "intro": "Produkttexte, Empfehlungen, Kundendienst: KI hilft überall. Aufpassen müssen Sie bei Profilen, Kameras und Werbung.",
+   "icon": "tool",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "Kundenprofile offen und massvoll – ohne Schlüsse auf Gesundheit oder Religion.",
+     "quellen": [
+      "Q62"
+     ]
+    },
+    {
+     "text": "Keine Gesichtserkennung im Laden. Normale Kameras nur mit Schild und kurzer Speicherdauer.",
+     "quellen": [
+      "Q08",
+      "Q67"
+     ]
+    },
+    {
+     "text": "Telefonate nur mit Einwilligung aufzeichnen – ausser als Beweis für Bestellungen.",
+     "quellen": [
+      "Q18",
+      "Q63"
+     ]
+    }
+   ],
+   "karten": [
+    "C9",
+    "C8",
+    "H1",
+    "D2",
+    "C10",
+    "C2",
+    "E1"
+   ],
+   "verband": "Ihr Branchenverband"
+  },
+  "gastro": {
+   "titel": "Gastronomie & Hotellerie",
+   "intro": "Reservationen, Bewertungen, Menükarten in vier Sprachen: KI passt gut zu Ihrem Alltag.",
+   "icon": "chat",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "Ein KI-Telefon für Reservationen ist möglich, wenn es sich als Maschine zu erkennen gibt.",
+     "quellen": [
+      "Q08",
+      "Q63"
+     ]
+    },
+    {
+     "text": "Auf echte Bewertungen mit KI antworten: ja. Bewertungen erfinden: nein.",
+     "quellen": [
+      "Q35"
+     ]
+    },
+    {
+     "text": "Werbung per Mail oder SMS nur an Gäste, die zugestimmt haben – oder an Stammgäste für ähnliche Angebote, mit Abmeldelink.",
+     "quellen": [
+      "Q66"
+     ]
+    }
+   ],
+   "karten": [
+    "D3",
+    "C3",
+    "C8",
+    "H1",
+    "A14"
+   ],
+   "verband": "Ihr Branchenverband"
+  },
+  "immobilien": {
+   "titel": "Immobilien & Verwaltung",
+   "intro": "Mietbewerbungen und Dossiers lassen sich mit KI gut ordnen. Entscheidend ist, welche Angaben Sie überhaupt verlangen.",
+   "icon": "doc",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "Fragen Sie bei Mietbewerbungen nur, was der EDÖB als zulässig ansieht.",
+     "quellen": [
+      "Q64"
+     ]
+    },
+    {
+     "text": "Die KI kann ordnen. Die Auswahl trifft ein Mensch.",
+     "quellen": [
+      "Q64",
+      "Q62"
+     ]
+    },
+    {
+     "text": "Daten abgelehnter Bewerbender löschen Sie nach Vertragsschluss.",
+     "quellen": [
+      "Q64"
+     ]
+    }
+   ],
+   "karten": [
+    "E3",
+    "E1"
+   ],
+   "verband": "Ihr Branchenverband"
+  },
+  "bau": {
+   "titel": "Bau, Handwerk & Gewerbe",
+   "intro": "Offerten, Mails, Rapporte: KI nimmt Ihnen Büroarbeit ab. Drei Punkte sollten Sie kennen.",
+   "icon": "tool",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "Baustellen-Kameras nachts: meist in Ordnung. Tagsüber das Team überwachen: nicht.",
+     "quellen": [
+      "Q68",
+      "Q19"
+     ]
+    },
+    {
+     "text": "Ein KI-Telefonassistent muss sich als Maschine zu erkennen geben.",
+     "quellen": [
+      "Q08"
+     ]
+    },
+    {
+     "text": "Für Offerten und Mails: Firmenkonto statt Gratis-Konto.",
+     "quellen": [
+      "Q12",
+      "Q39"
+     ]
+    }
+   ],
+   "karten": [
+    "H2",
+    "D3",
+    "A1",
+    "A6"
+   ],
+   "verband": "Ihr Branchen- oder Gewerbeverband"
+  },
+  "finanz": {
+   "titel": "Banken, Versicherungen & Vermögensverwaltung",
+   "intro": "Für Sie gilt zusätzlich die Aufsicht der FINMA. Dazu kommen Scoring und Betrugsschutz.",
+   "icon": "db",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "Die FINMA erwartet, dass Sie KI-Risiken erkennen, bewerten, steuern und überwachen.",
+     "quellen": [
+      "Q21"
+     ]
+    },
+    {
+     "text": "Scoring: Bei Ablehnungen sollte ein Mensch entscheiden. In der EU gilt Kreditscoring ab Dezember 2027 als Hochrisiko-KI.",
+     "quellen": [
+      "Q34",
+      "Q62"
+     ]
+    },
+    {
+     "text": "Zahlungen nie ohne Rückruf und zweite Freigabe – auch wenn «der Chef» anruft.",
+     "quellen": [
+      "Q26"
+     ]
+    }
+   ],
+   "karten": [
+    "E1",
+    "C9",
+    "D2",
+    "F1"
+   ],
+   "verband": "Ihr Branchenverband"
+  },
+  "it": {
+   "titel": "IT, Software & digitale Dienste",
+   "intro": "Sie bauen KI ein, betreiben sie für Kunden oder entwickeln mit ihr. Damit tragen Sie oft eine doppelte Rolle.",
+   "icon": "code",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "Wer KI-Produkte in die EU verkauft, ist «Anbieter» nach EU AI Act.",
+     "quellen": [
+      "Q07",
+      "Q29"
+     ]
+    },
+    {
+     "text": "Daten Ihrer Auftraggeber nur mit deren Genehmigung in KI-Tools.",
+     "quellen": [
+      "Q62"
+     ]
+    },
+    {
+     "text": "Eigene Kundendaten fürs Training: nur mit Information und Widerspruchsmöglichkeit.",
+     "quellen": [
+      "Q08",
+      "Q13"
+     ]
+    }
+   ],
+   "karten": [
+    "P1",
+    "A10",
+    "A9",
+    "A15"
+   ],
+   "verband": "Ihr Branchenverband"
+  },
+  "industrie": {
+   "titel": "Industrie & Produktion",
+   "intro": "KI in Maschinen und Hallen bringt eigene Regeln mit – besonders, wenn Sie in die EU liefern.",
+   "icon": "server",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "KI in Maschinen für den EU-Markt: Hochrisiko-Pflichten ab August 2028.",
+     "quellen": [
+      "Q29",
+      "Q32"
+     ]
+    },
+    {
+     "text": "Kameras in Halle oder Lager nicht zur Überwachung des Teams einsetzen.",
+     "quellen": [
+      "Q68",
+      "Q19"
+     ]
+    },
+    {
+     "text": "Konstruktionspläne und Rezepturen sind Geschäftsgeheimnisse – nur in freigegebene Tools.",
+     "quellen": [
+      "Q38"
+     ]
+    }
+   ],
+   "karten": [
+    "P1",
+    "H2",
+    "A6"
+   ],
+   "verband": "Ihr Branchenverband (z. B. Swissmem)"
+  },
+  "bildung": {
+   "titel": "Schulung & Weiterbildung",
+   "intro": "KI kann Unterlagen erstellen und Tests vorkorrigieren. Bei Noten wird es heikel.",
+   "icon": "doc",
+   "berater": "personendaten",
+   "hinweise": [
+    {
+     "text": "KI darf Tests vorkorrigieren. Über Noten entscheidet ein Mensch.",
+     "quellen": [
+      "Q62"
+     ]
+    },
+    {
+     "text": "Bildung gilt im EU AI Act als Hochrisiko-Bereich.",
+     "quellen": [
+      "Q34"
+     ]
+    },
+    {
+     "text": "Informieren Sie Teilnehmende vorab, wenn KI bei der Bewertung hilft.",
+     "quellen": [
+      "Q34",
+      "Q62"
+     ]
+    }
+   ],
+   "karten": [
+    "E4",
+    "A13"
+   ],
+   "verband": "Ihr Branchenverband"
+  }
+ },
+ "neuigkeiten": [
+  {
+   "datum": "2026-11-30",
+   "text": "Ausbau zum Wegweiser: 49 Fragen «Darf ich das?» mit Ampel, Starter-Plan, KI-Richtlinie zum Ausfüllen, Vorlagen, Notfall-Ablauf, Rechts-Radar, Glossar und Branchenseiten."
+  },
+  {
+   "datum": "2026-11-30",
+   "text": "Sechs neue grüne Fragen – Dinge, die Sie ohne Weiteres dürfen, etwa Ideen sammeln oder öffentliche Texte übersetzen."
+  },
+  {
+   "datum": "2026-11-06",
+   "text": "KI-Verzeichnis aktualisiert; Berater in drei Fragen."
+  }
+ ]
+}

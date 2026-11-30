@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, stand, qrefs with context %}
+{% block title %}KI im Betrieb: 12 Mythen und Fakten{% endblock %}
+{% block description %}«Die Schweiz hat kein KI-Gesetz, also ist alles erlaubt»? Zwölf verbreitete Irrtümer zu KI und Datenschutz – und was wirklich stimmt.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Wissen", "wissen/"), ("Mythen und Fakten", "")]) }}
+    <h1>Mythen und Fakten</h1>
+    <p class="lead">Zwölf Sätze, die man oft hört. Tippen Sie auf einen Mythos – darunter steht, was wirklich stimmt.</p>
+    {{ stand() }}
+  </div>
+</div>
+<div class="wrap schmal inhalt">
+  <ul class="mythen">
+    {% for m in mythen %}
+    <li>
+      <details class="mythos">
+        <summary><span class="lab">Mythos</span><span class="txt">«{{ m.mythos }}»</span><span class="auf" aria-hidden="true">{{ icon("chev", 20) }}</span></summary>
+        <div class="mythos-bd"><span class="lab">Fakt</span><div><p>{{ m.fakt|gl }}</p>{{ qrefs(m.quellen_q) }}</div></div>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="btns" style="margin-top:2rem"><button type="button" class="btn btn-s btn-klein nur-js" data-alle-auf=".mythos">Alle aufklappen</button></p>
+</div>
+{% endblock %}

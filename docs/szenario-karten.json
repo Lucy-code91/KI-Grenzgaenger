@@ -1,0 +1,2462 @@
+{
+ "meta": {
+  "titel": "KI-Grenzgänger – Szenario-Karten «Darf ich das?»",
+  "stand": "2026-11-30",
+  "lizenz": "CC BY 4.0 (Texte); Quellen gehören den jeweiligen Herausgebern",
+  "hinweis": "Redaktionelle Einschätzung, keine Rechtsberatung. Alle Quellen am 30.11.2026 aufgerufen.",
+  "filterlogik": "Eine Karte erscheint bei einem Branchenfilter, wenn ihre Branchenliste die gewählte Branche ODER 'alle' enthält. Bei Datenklassen gilt: Karte erscheint, wenn mindestens eine gewählte Klasse vorkommt (ODER). Verschiedene Filtertypen werden mit UND kombiniert.",
+  "naechste_pruefung": "2027-01-15",
+  "top": [
+   "A1",
+   "A2",
+   "B5",
+   "C1",
+   "B1",
+   "A11"
+  ],
+  "felder": "kurz/warum = Fachfassung (Ebene 3, Chatbot-Wissensbasis); kurz_einfach/warum_einfach/beispiel = einfache Sprache (Ebene 1 und 2, Ziel WSTF ≤ 7 bzw. ≤ 9); weiter = nächster Schritt (tool, richtlinie, notfall, fachperson, eu-ai-act, vorlage:<id>); Quellen-IDs verweisen auf docs/quellen.json."
+ },
+ "taxonomie": {
+  "ampel": {
+   "gruen": "Erlaubt, wenn die Grundregeln eingehalten sind",
+   "gelb": "Erlaubt unter Bedingungen (Vertrag, Information, Einwilligung, Mensch entscheidet)",
+   "rot": "Verboten oder nur in engen Ausnahmen; Straf- oder Bussgeldrisiko"
+  },
+  "datenklassen": {
+   "allgemein": {
+    "label": "Allgemeine Infos",
+    "beschreibung": "Keine Personendaten, keine Geheimnisse, z. B. öffentliche Texte, eigene Ideen",
+    "berater_klasse": "allgemein"
+   },
+   "geschaeftsgeheimnis": {
+    "label": "Vertrauliche Firmendaten",
+    "beschreibung": "Offerten, Verträge, Preise, Strategien, Rezepturen, Quellcode",
+    "berater_klasse": "allgemein"
+   },
+   "personendaten": {
+    "label": "Kunden- & Personendaten",
+    "beschreibung": "Alles, was sich auf eine bestimmte oder bestimmbare Person bezieht: Name, E-Mail, Adresse, Bestellungen",
+    "berater_klasse": "personendaten"
+   },
+   "mitarbeitende": {
+    "label": "Mitarbeitenden- & Bewerbungsdaten",
+    "beschreibung": "Personaldossiers, Lebensläufe, Leistungsdaten",
+    "berater_klasse": "personendaten"
+   },
+   "besonders_schuetzenswert": {
+    "label": "Besonders schützenswerte Daten",
+    "beschreibung": "Gesundheit, Religion, politische Ansichten, Ethnie, eindeutig identifizierende biometrische Daten, Strafverfahren, Sozialhilfe (Art. 5 lit. c DSG)",
+    "berater_klasse": "personendaten"
+   },
+   "bild_stimme": {
+    "label": "Bild, Stimme, Video",
+    "beschreibung": "Fotos, Aufnahmen, Gesichter und Stimmen realer Personen",
+    "berater_klasse": "personendaten"
+   },
+   "berufsgeheimnis": {
+    "label": "Berufsgeheimnis",
+    "beschreibung": "Geheimnisse, die Berufsleuten nach Art. 321 StGB anvertraut wurden (u. a. Anwältinnen, Notare, Ärzte, Apothekerinnen, Psychologen, Pflegefachpersonen, Therapeutinnen, zur Verschwiegenheit verpflichtete Revisoren und deren Hilfspersonen)",
+    "berater_klasse": "berufsgeheimnis"
+   }
+  },
+  "branchen": {
+   "alle": "Branchenübergreifend",
+   "treuhand": "Treuhand, Buchhaltung, Revision",
+   "gesundheit": "Arztpraxis, Zahnarzt, Therapie, Apotheke",
+   "pflege": "Pflege, Spitex, Heime",
+   "recht": "Anwaltskanzlei, Notariat",
+   "hr": "Personal, Rekrutierung, Personalverleih",
+   "marketing": "Marketing, Kommunikation, Agentur, Medien",
+   "handel": "Detailhandel, E-Commerce",
+   "gastro": "Gastronomie, Hotellerie, Tourismus",
+   "immobilien": "Immobilien, Liegenschaftsverwaltung",
+   "bau": "Bau, Handwerk, Gewerbe",
+   "finanz": "Banken, Versicherungen, Vermögensverwaltung",
+   "it": "IT, Software, digitale Dienstleister",
+   "industrie": "Industrie, Produktion, Maschinenbau",
+   "bildung": "Schulung, Weiterbildung, Kurse"
+  },
+  "kategorien": {
+   "daten_tools": "Daten & Tools",
+   "personal": "Personal",
+   "kommunikation": "Kommunikation & Marketing",
+   "meetings_telefon": "Meetings & Telefon",
+   "entscheide": "Entscheide über Personen",
+   "ueberwachung": "Kameras & Überwachung",
+   "gesundheit": "Gesundheit & Medizin",
+   "produkte_eu": "Eigene KI-Produkte & EU-Markt",
+   "organisation": "Organisation & Regeln",
+   "sicherheit": "Sicherheit & Betrug"
+  }
+ },
+ "karten": [
+  {
+   "id": "A1",
+   "slug": "kundenmail-gratis-ki",
+   "titel": "Darf ich eine Kundenmail mit Namen in die Gratis-Version von ChatGPT oder Gemini kopieren?",
+   "kategorie": "daten_tools",
+   "ampel": "rot",
+   "kurz": "Nein. Gratis- und Privatkonten sind für Personendaten ungeeignet.",
+   "warum": "Schon eine kopierte E-Mail enthält Personendaten. Bei Gratisangeboten dürfen Anbieter Eingaben oft für eigene Zwecke nutzen, und es fehlt ein Auftragsbearbeitungsvertrag. Einmal eingegebene Daten lassen sich kaum zurückholen.",
+   "so_gehts": [
+    "Business- oder Enterprise-Version mit Vertrag nutzen",
+    "Namen, Adressen und Details vor der Eingabe entfernen oder ersetzen"
+   ],
+   "finger_weg": [
+    "Private Konten für Firmendaten",
+    "Ganze Mailverläufe mit Signaturen hineinkopieren"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 6 und 9 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q12",
+    "Q39",
+    "Q62"
+   ],
+   "datenklassen": [
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Nein. Namen von Kunden gehören nicht in ein Gratis-Konto.",
+   "warum_einfach": "Eine Mail enthält Namen und Adressen. Gratis-Anbieter dürfen Ihre Eingaben oft für sich nutzen. Was einmal drin ist, holen Sie kaum zurück.",
+   "beispiel": "Malerin Sandra will die Mail von Familie Meier umformulieren lassen. Sie ersetzt den Namen durch «Kunde» – oder nutzt das Firmenkonto mit Vertrag.",
+   "stichworte": [
+    "chatgpt",
+    "gemini",
+    "copilot",
+    "gratis",
+    "free",
+    "mail",
+    "e-mail",
+    "kunde",
+    "privat"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A2",
+   "slug": "allgemeine-texte-gratis-ki",
+   "titel": "Darf ich allgemeine Texte ohne Personen- oder Firmengeheimnisse mit einer Gratis-KI schreiben?",
+   "kategorie": "daten_tools",
+   "ampel": "gruen",
+   "kurz": "Ja, zum Beispiel Ideen für Social Media, Erklärtexte oder einen Inseratentwurf ohne Namen.",
+   "warum": "Ohne Personendaten und Geschäftsgeheimnisse ist das Datenschutzrisiko gering. Der Output kann aber falsch sein oder fremde Rechte verletzen.",
+   "so_gehts": [
+    "Ergebnis inhaltlich prüfen",
+    "Bei Bildern und längeren Texten auf Ähnlichkeit mit bestehenden Werken achten"
+   ],
+   "finger_weg": [
+    "Interne Zahlen, Preise oder Strategien eingeben"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q12",
+    "Q22"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja. Für Texte ohne Namen und ohne Geheimnisse geht das gut.",
+   "warum_einfach": "Ohne Personen und ohne Firmendaten ist das Risiko klein. Prüfen Sie aber, was die KI schreibt. Es kann falsch sein.",
+   "beispiel": "Eine Bäckerei lässt sich fünf Ideen für einen Post zum Muttertag geben.",
+   "stichworte": [
+    "chatgpt",
+    "gratis",
+    "text",
+    "social media",
+    "post",
+    "inserat",
+    "ideen"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A3",
+   "slug": "kundendaten-business-version",
+   "titel": "Darf ich Kundendaten in einer Business-Version (Team/Enterprise) verarbeiten?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Ja, wenn Vertrag, Datenfluss und Information stimmen.",
+   "warum": "Mit einem Auftragsbearbeitungsvertrag darf ein Anbieter Daten in Ihrem Auftrag bearbeiten. Gehen Daten ins Ausland, braucht es ein angemessenes Schutzniveau oder Garantien, und Betroffene müssen informiert werden. Laut VISCHER decken manche Verträge nur nicht-sensible Personendaten ab.",
+   "so_gehts": [
+    "Auftragsbearbeitungsvertrag (AVV/DPA) abschliessen",
+    "Training vertraglich ausschliessen",
+    "Datenstandort und Verarbeitungsort prüfen",
+    "Datenschutzerklärung um KI-Dienst und Zielländer ergänzen"
+   ],
+   "finger_weg": [
+    "Annehmen, dass «Bezahlversion» automatisch genügt"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 9, 16 und 19 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q39",
+    "Q14",
+    "Q62"
+   ],
+   "datenklassen": [
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, mit einem Vertrag. Klären Sie auch, wo die Daten hingehen.",
+   "warum_einfach": "Mit dem Vertrag arbeitet der Anbieter nur für Sie. Gehen Daten ins Ausland, prüfen Sie das. Und Ihre Kunden müssen es erfahren.",
+   "beispiel": "Ein Velogeschäft schreibt Offerten mit KI. Es nutzt ein Firmenkonto, schliesst den Vertrag mit dem Anbieter ab und nennt das Tool in der Datenschutzerklärung.",
+   "stichworte": [
+    "business",
+    "enterprise",
+    "team",
+    "avv",
+    "dpa",
+    "vertrag",
+    "kundendaten",
+    "copilot",
+    "chatgpt"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A4",
+   "slug": "gesundheitsdaten-in-ki",
+   "titel": "Darf ich Patienten- oder Gesundheitsdaten in ein KI-Tool eingeben?",
+   "kategorie": "daten_tools",
+   "ampel": "rot",
+   "kurz": "Nur mit einer Lösung, die besonders schützenswerte Daten und das Berufsgeheimnis abdeckt, sonst nein.",
+   "warum": "Gesundheitsdaten sind besonders schützenswert. Für Gesundheitsberufe gilt zusätzlich das strafrechtliche Berufsgeheimnis. Offenbarung ist nur mit Einwilligung oder Bewilligung straflos.",
+   "so_gehts": [
+    "Anbieter mit Berufsgeheimnis-Zusatz, eigene Infrastruktur oder verschlüsselte Schweizer Cloud wählen",
+    "Ausdrückliche Einwilligung der Patientin einholen, wo nötig",
+    "Wenn möglich anonymisieren"
+   ],
+   "finger_weg": [
+    "Gratis- und Standard-Chatbots für Patientendaten"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 5 lit. c und Art. 6 Abs. 7 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 321 StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q40",
+    "Q39",
+    "Q62",
+    "Q63"
+   ],
+   "datenklassen": [
+    "besonders_schuetzenswert",
+    "berufsgeheimnis"
+   ],
+   "berater_klasse": "berufsgeheimnis",
+   "branchen": [
+    "gesundheit",
+    "pflege"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Grundsätzlich nein. Nur mit einer Lösung, die genau dafür gemacht ist.",
+   "warum_einfach": "Gesundheitsdaten sind besonders heikel. Dazu kommt Ihre Schweigepflicht. Wer sie bricht, macht sich strafbar.",
+   "beispiel": "Eine Physiotherapeutin will einen Bericht kürzen. Sie entfernt alles, was auf die Person hinweist – oder nutzt ein Tool mit Vertrag zur Schweigepflicht.",
+   "stichworte": [
+    "patient",
+    "patientin",
+    "gesundheit",
+    "arzt",
+    "praxis",
+    "spitex",
+    "therapie",
+    "medizin"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A5",
+   "slug": "mandatsdaten-kanzlei",
+   "titel": "Darf meine Kanzlei Mandatsdaten mit KI bearbeiten?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Möglich, aber nur mit Verschwiegenheitszusage, geeignetem Anbieter oder eigener Infrastruktur.",
+   "warum": "Cloud-Anbieter gelten laut BFH-Studie mehrheitlich als Hilfspersonen, wenn sie unter Leitung und Aufsicht der Kanzlei arbeiten; vertraglich sind sie zur Verschwiegenheit zu verpflichten. Laut VISCHER bietet derzeit kein grosser Anbieter eine befriedigende Lösung für Berufsgeheimnis und menschliches Abuse Monitoring zugleich (Stand Juli 2026). Die BFH-Studie empfiehlt eigenen Server oder verschlüsselte Schweizer IaaS.",
+   "so_gehts": [
+    "Vertraglich verpflichtende Geheimhaltung",
+    "Abuse Monitoring durch Menschen ausschliessen lassen",
+    "Websuche deaktivieren",
+    "Einwilligung über die Vollmacht prüfen"
+   ],
+   "finger_weg": [
+    "Standard-Konsumentenangebote",
+    "Tools mit nicht deaktivierbarer Websuche"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 321 StGB",
+     "quelle": "Q63"
+    },
+    {
+     "norm": "Art. 62 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q39",
+    "Q40",
+    "Q63",
+    "Q62"
+   ],
+   "datenklassen": [
+    "berufsgeheimnis",
+    "personendaten"
+   ],
+   "berater_klasse": "berufsgeheimnis",
+   "branchen": [
+    "recht"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, wenn der Anbieter sich zum Schweigen verpflichtet. Sonst nicht.",
+   "warum_einfach": "Ein Anbieter darf mithelfen, wenn er schweigen muss. Kaum ein grosser Anbieter erfüllt heute alles. Viele Kanzleien nutzen darum eigene Server oder eine Schweizer Cloud.",
+   "beispiel": "Eine Anwältin lässt Akten zusammenfassen. Sie nutzt ein Tool mit Zusatz zum Berufsgeheimnis – und schaltet die Websuche aus.",
+   "stichworte": [
+    "anwalt",
+    "anwältin",
+    "kanzlei",
+    "mandat",
+    "notar",
+    "berufsgeheimnis"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A6",
+   "slug": "vertraege-strategien-hochladen",
+   "titel": "Dürfen Mitarbeitende Vertragsentwürfe, Offerten oder Strategiepapiere hochladen?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Nur in freigegebene Business-Tools mit Vertraulichkeitszusage.",
+   "warum": "Wer Geschäftsgeheimnisse in ungeeignete Tools lädt, kann die Treuepflicht verletzen; der Verrat von Geschäftsgeheimnissen ist strafbar.",
+   "so_gehts": [
+    "Liste freigegebener Tools führen",
+    "Vertraulichkeit und Trainingsverzicht vertraglich sichern"
+   ],
+   "finger_weg": [
+    "Private KI-Konten für Firmenunterlagen"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 321a OR",
+     "quelle": "Q38"
+    },
+    {
+     "norm": "Art. 162 StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q38",
+    "Q12",
+    "Q63"
+   ],
+   "datenklassen": [
+    "geschaeftsgeheimnis"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, aber nur in Tools, die Ihre Firma freigegeben hat.",
+   "warum_einfach": "Offerten und Verträge sind Firmengeheimnisse. Wer sie ins falsche Tool lädt, verletzt seine Treuepflicht. Im schlimmsten Fall ist das strafbar.",
+   "beispiel": "Ein Verkäufer will eine Offerte prüfen lassen. Er nutzt das Firmen-Tool, nicht sein privates Konto.",
+   "stichworte": [
+    "offerte",
+    "vertrag",
+    "strategie",
+    "hochladen",
+    "upload",
+    "pdf",
+    "geschäftsgeheimnis"
+   ],
+   "weiter": "richtlinie"
+  },
+  {
+   "id": "A7",
+   "slug": "websuche-im-ki-tool",
+   "titel": "Darf ich die Websuche-Funktion meines KI-Tools bei vertraulichen Themen nutzen?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Vorsicht: Die Websuche ist oft nicht vom Unternehmensvertrag gedeckt.",
+   "warum": "Laut VISCHER ist die Websuche bei mehreren Anbietern nicht oder nur eingeschränkt vom Unternehmensvertrag gedeckt. Bei Microsoft gelten bei Web Grounding über Bing die geschäftlichen Bedingungen nicht mehr; bei Google können Daten bei der Websuche teils für Tests und Fehlersuche genutzt werden.",
+   "so_gehts": [
+    "Websuche für vertrauliche Arbeiten deaktivieren",
+    "Vertrag auf Websuche prüfen"
+   ],
+   "finger_weg": [
+    "Mandats-, Patienten- oder Kundendaten mit aktivierter Websuche"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q39"
+   ],
+   "datenklassen": [
+    "geschaeftsgeheimnis",
+    "personendaten",
+    "berufsgeheimnis"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Bei heiklen Daten: Schalten Sie die Websuche aus.",
+   "warum_einfach": "Mit Websuche gehen Ihre Fragen oft an eine Suchmaschine. Dafür gilt Ihr Firmenvertrag oft nicht. Das ist eine typische Lücke.",
+   "beispiel": "Ein Treuhänder fragt nach dem Steuerfall eines Kunden. Vorher schaltet er die Websuche aus.",
+   "stichworte": [
+    "websuche",
+    "internet",
+    "bing",
+    "google",
+    "suche",
+    "recherche"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A8",
+   "slug": "deepl-uebersetzen",
+   "titel": "Darf ich Dokumente mit DeepL übersetzen?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Gratisversion nein, DeepL Pro ja (für Berufsgeheimnisse Zusatz verhandeln).",
+   "warum": "Bei der Gratisversion kann DeepL die Daten für eigene Zwecke nutzen. DeepL Pro ist laut VISCHER für Personen- und vertrauliche Daten vorgesehen.",
+   "so_gehts": [
+    "DeepL Pro mit Firmenkonto"
+   ],
+   "finger_weg": [
+    "Gratisversion für Verträge, Kundenkorrespondenz oder Personaldokumente"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q39"
+   ],
+   "datenklassen": [
+    "personendaten",
+    "geschaeftsgeheimnis"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Mit DeepL Pro ja. Die Gratis-Version nur für öffentliche Texte.",
+   "warum_einfach": "In der Gratis-Version darf DeepL Ihre Texte für sich nutzen. Die Pro-Version ist für vertrauliche Daten gedacht. Für Berufsgeheimnisse braucht es einen Zusatz.",
+   "beispiel": "Eine Hausverwaltung übersetzt einen Mietvertrag ins Englische. Sie nutzt dafür ihr Pro-Konto.",
+   "stichworte": [
+    "deepl",
+    "übersetzen",
+    "übersetzung",
+    "translate",
+    "sprache"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A9",
+   "slug": "kundendaten-fuer-training",
+   "titel": "Darf ich eigene Kundendaten zum Training oder Fine-Tuning einer KI nutzen?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Nur mit Information, wenn der Zweck vereinbar ist, und mit Widerspruchsmöglichkeit; bei hohem Risiko DSFA.",
+   "warum": "Der EDÖB verlangt Transparenz über Zweck und Datenquellen. Im Fall X/Grok hielt er ein Opt-out, mit dem Nutzende das Training mit ihren Beiträgen ablehnen können, für DSG-konform.",
+   "so_gehts": [
+    "Kunden vorab informieren",
+    "Widerspruch ermöglichen",
+    "Risiko prüfen, ggf. Datenschutz-Folgenabschätzung"
+   ],
+   "finger_weg": [
+    "Stillschweigende Zweckänderung"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 6, 19 und 22 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q08",
+    "Q13",
+    "Q62"
+   ],
+   "datenklassen": [
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle",
+    "it"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, wenn Ihre Kunden es wissen und Nein sagen können.",
+   "warum_einfach": "Sie nutzen Daten für einen neuen Zweck. Darum informieren Sie die Kunden vorher. Sie sollen widersprechen können. Ist das Risiko hoch, prüfen Sie genauer.",
+   "beispiel": "Ein Online-Shop will mit alten Anfragen einen Chatbot trainieren. Er informiert die Kunden und bietet ein einfaches Nein an.",
+   "stichworte": [
+    "training",
+    "trainieren",
+    "fine-tuning",
+    "eigene ki",
+    "modell",
+    "kundendaten"
+   ],
+   "weiter": "fachperson"
+  },
+  {
+   "id": "A10",
+   "slug": "auftraggeberdaten-dienstleister",
+   "titel": "Darf ich als Agentur oder IT-Dienstleister Kundendaten meiner Auftraggeber in KI-Tools geben?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Nur mit vorheriger Genehmigung des Auftraggebers.",
+   "warum": "Als Auftragsbearbeiter dürfen Sie die Bearbeitung nur mit vorheriger Genehmigung des Verantwortlichen an Dritte (z. B. einen KI-Anbieter) weitergeben.",
+   "so_gehts": [
+    "KI-Anbieter als Unterauftragsbearbeiter im Vertrag nennen und genehmigen lassen",
+    "Gleiche Pflichten an den KI-Anbieter weitergeben"
+   ],
+   "finger_weg": [
+    "KI-Tools «unter der Hand» für Kundenprojekte"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 9 Abs. 3 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q62",
+    "Q39"
+   ],
+   "datenklassen": [
+    "personendaten",
+    "geschaeftsgeheimnis"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "marketing",
+    "it",
+    "treuhand"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Nur wenn Ihr Auftraggeber es vorher erlaubt.",
+   "warum_einfach": "Die Daten gehören Ihrem Auftraggeber. Sie dürfen sie nicht einfach weitergeben. Auch nicht an ein KI-Tool.",
+   "beispiel": "Eine Agentur will Kundendaten eines Hotels mit KI auswerten. Sie fragt das Hotel vorher und hält es im Vertrag fest.",
+   "stichworte": [
+    "agentur",
+    "dienstleister",
+    "auftraggeber",
+    "unterauftrag",
+    "it",
+    "kunde des kunden"
+   ],
+   "weiter": "vorlage:checkliste-tool"
+  },
+  {
+   "id": "A11",
+   "slug": "datenleck-ki-tool",
+   "titel": "Ein Mitarbeiter hat Kundendaten in ein falsches KI-Tool kopiert. Was jetzt?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Vorfall dokumentieren und prüfen, ob ein hohes Risiko besteht; dann muss der EDÖB so rasch wie möglich informiert werden.",
+   "warum": "Verletzungen der Datensicherheit mit voraussichtlich hohem Risiko sind meldepflichtig. Der BAKOM-Kodexleitfaden empfiehlt einfache Meldewege ohne Nachteile für meldende Mitarbeitende.",
+   "so_gehts": [
+    "Löschung beim Anbieter beantragen",
+    "Risiko beurteilen und dokumentieren",
+    "Bei hohem Risiko EDÖB melden, ggf. Betroffene informieren",
+    "Ursache beheben (Schulung, freigegebene Tools)"
+   ],
+   "finger_weg": [
+    "Vertuschen oder Mitarbeitende bestrafen, die Vorfälle melden"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 24 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q62",
+    "Q04",
+    "Q12"
+   ],
+   "datenklassen": [
+    "personendaten",
+    "besonders_schuetzenswert"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ruhe bewahren. Schreiben Sie auf, was passiert ist. Droht den Kunden ernsthaft Schaden, melden Sie es rasch dem EDÖB.",
+   "warum_einfach": "Ein Datenleck mit hohem Risiko müssen Sie melden. Wichtig ist, dass Ihr Team Fehler meldet. Strafen schrecken davon ab.",
+   "beispiel": "Ein Lehrling kopiert eine Kundenliste in ein privates Chat-Konto. Er sagt es sofort. Die Firma lässt den Chat löschen und prüft das Risiko.",
+   "stichworte": [
+    "datenleck",
+    "panne",
+    "fehler",
+    "falsches tool",
+    "melden",
+    "edöb",
+    "notfall",
+    "vorfall"
+   ],
+   "weiter": "notfall"
+  },
+  {
+   "id": "B1",
+   "slug": "bewerbungen-vorsortieren",
+   "titel": "Darf ich Bewerbungen von KI vorsortieren lassen?",
+   "kategorie": "personal",
+   "ampel": "gelb",
+   "kurz": "Ja, mit sachlichen, dokumentierten Mindestkriterien und Information der Bewerbenden.",
+   "warum": "Zulässig sind Filter nach klar definierten Anforderungen wie Ausbildung oder Sprachkenntnisse. Kriterien ohne Bezug zur Eignung, Persönlichkeitsscores oder Auswertungen von Social Media, Stimme oder Mimik sind problematisch. Bei EU-Bezug gilt Personalauswahl als Hochrisiko-KI (Pflichten ab 2.12.2027).",
+   "so_gehts": [
+    "Kriterien vorab festlegen und dokumentieren",
+    "Bewerbende informieren",
+    "Ergebnisse regelmässig auf Benachteiligungen prüfen",
+    "DSFA prüfen"
+   ],
+   "finger_weg": [
+    "Alter, Herkunft, Foto, Wohnort, Familiensituation als Kriterien",
+    "Unterlagen in frei verfügbare KI-Tools hochladen"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 6, 19, 21, 22 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 328b OR, Art. 3 GlG",
+     "quelle": "Q37"
+    }
+   ],
+   "quellen": [
+    "Q37",
+    "Q34",
+    "Q25",
+    "Q62"
+   ],
+   "datenklassen": [
+    "mitarbeitende",
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle",
+    "hr"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Ja, mit klaren Kriterien. Und die Bewerbenden müssen es wissen.",
+   "warum_einfach": "Die KI darf nach Ausbildung oder Sprachen sortieren. Alter, Herkunft oder Foto sind tabu. Am Schluss entscheidet ein Mensch.",
+   "beispiel": "Ein Pflegeheim lässt prüfen, wer ein Pflegediplom hat. Die Bewerbungen liest die Heimleiterin dann selbst.",
+   "stichworte": [
+    "bewerbung",
+    "bewerbungen",
+    "cv",
+    "lebenslauf",
+    "recruiting",
+    "hr",
+    "personal",
+    "vorsortieren"
+   ],
+   "weiter": "vorlage:bewerbende"
+  },
+  {
+   "id": "B2",
+   "slug": "automatische-absagen",
+   "titel": "Darf die KI Absagen automatisch verschicken?",
+   "kategorie": "personal",
+   "ampel": "gelb",
+   "kurz": "Zulässig nur mit Information der Bewerbenden und Überprüfung durch eine Person auf Antrag; empfohlen ist eine echte menschliche Prüfung jeder Absage.",
+   "warum": "Eine automatische Absage ist ein typischer automatisierter Einzelentscheid. Das DSG verbietet ihn nicht, verlangt aber: Betroffene werden informiert, können ihren Standpunkt darlegen und eine Überprüfung durch eine natürliche Person verlangen. Wer eine menschliche Prüfung vorsieht, muss sie ernst nehmen – reines Abnicken macht den Entscheid nicht zu einem menschlichen. Bei EU-Bezug gilt Personalauswahl zudem als Hochrisiko-KI.",
+   "so_gehts": [
+    "Bewerbende vorab über den automatischen Entscheid informieren",
+    "Auf Wunsch eine Prüfung durch eine Person anbieten",
+    "Besser: Jede Absage von einer qualifizierten Person prüfen lassen",
+    "KI nur zum Sortieren und Zusammenfassen nutzen"
+   ],
+   "finger_weg": [
+    "Automatische Absagen, ohne es offenzulegen",
+    "Abnicken ohne echte Prüfung als «menschlichen Entscheid» ausgeben"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 21 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q37",
+    "Q08",
+    "Q62"
+   ],
+   "datenklassen": [
+    "mitarbeitende"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle",
+    "hr"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Nur offen: Sagen Sie es den Bewerbenden. Auf Wunsch prüft ein Mensch.",
+   "warum_einfach": "Eine Absage ohne Mensch ist ein Entscheid der Maschine. Das müssen Sie den Bewerbenden sagen. Sie dürfen dann eine Prüfung durch einen Menschen verlangen. Wir raten: Ein Mensch schaut jede Absage an.",
+   "beispiel": "Die KI schlägt 40 Absagen vor. Die HR-Leiterin schaut jede Bewerbung an, bevor sie absagt.",
+   "stichworte": [
+    "absage",
+    "absagen",
+    "bewerbung",
+    "automatisch",
+    "hr"
+   ],
+   "weiter": "vorlage:bewerbende"
+  },
+  {
+   "id": "B3",
+   "slug": "mitarbeitende-ueberwachen",
+   "titel": "Darf ich Produktivität oder Verhalten der Mitarbeitenden mit KI analysieren?",
+   "kategorie": "personal",
+   "ampel": "rot",
+   "kurz": "Verhaltensüberwachung ist verboten. Leistungsmessung nur verhältnismässig, transparent und mit Mitwirkung.",
+   "warum": "Systeme, die das Verhalten von Mitarbeitenden überwachen sollen, sind untersagt. Zulässig ist eine Überwachung nur bei klar überwiegendem Interesse, Verhältnismässigkeit und Mitwirkung der Mitarbeitenden.",
+   "so_gehts": [
+    "Zweck schriftlich begründen",
+    "Vorab informieren und anhören",
+    "Nur aggregierte Leistungszahlen"
+   ],
+   "finger_weg": [
+    "Tastatur-, Bildschirm- oder Stimmungsanalyse einzelner Personen"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 26 ArGV 3",
+     "quelle": "Q19"
+    }
+   ],
+   "quellen": [
+    "Q19",
+    "Q38",
+    "Q68"
+   ],
+   "datenklassen": [
+    "mitarbeitende"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Nein, das Verhalten zu überwachen ist verboten. Leistung messen geht nur mit Mass.",
+   "warum_einfach": "Systeme, die das Verhalten am Arbeitsplatz überwachen, sind verboten. Leistung dürfen Sie messen, wenn es nötig ist. Das Team muss es vorher wissen und mitreden.",
+   "beispiel": "Ein Callcenter zählt die Anrufe pro Team. Es wertet aber nicht aus, wie oft jemand Pause macht.",
+   "stichworte": [
+    "überwachen",
+    "überwachung",
+    "produktivität",
+    "leistung",
+    "mitarbeitende",
+    "kontrolle",
+    "homeoffice"
+   ],
+   "weiter": "fachperson"
+  },
+  {
+   "id": "B4",
+   "slug": "emotionserkennung",
+   "titel": "Darf ich Emotionen in Bewerbungs- oder Verkaufsgesprächen per KI erkennen lassen?",
+   "kategorie": "personal",
+   "ampel": "rot",
+   "kurz": "Nein.",
+   "warum": "Der EU AI Act verbietet Emotionserkennung am Arbeitsplatz und in Bildungseinrichtungen, auch im Bewerbungsverfahren. Gegenüber Kunden ist sie nicht verboten, aber Betroffene müssen informiert werden. In der Schweiz ist die Auswertung von Stimme und Mimik ohne Wissen der Betroffenen mit dem Transparenzgebot kaum vereinbar; Gesprächsaufnahmen brauchen zudem die Einwilligung aller.",
+   "so_gehts": [],
+   "finger_weg": [
+    "Stimmungsanalyse von Gesprächen",
+    "Video-Interviews mit Mimik-Auswertung"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q34",
+    "Q37"
+   ],
+   "datenklassen": [
+    "mitarbeitende",
+    "bild_stimme"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle",
+    "hr",
+    "handel"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Nein. Lassen Sie keine KI Gefühle in Gesprächen lesen.",
+   "warum_einfach": "In der EU ist das am Arbeitsplatz verboten, auch bei Bewerbungen. Im Verkauf müssen Sie die Kunden zumindest informieren. Auch in der Schweiz ist es heikel, Stimme und Mimik auszuwerten.",
+   "beispiel": "Ein Tool für Video-Interviews bietet eine «Stimmungsanalyse». Der Betrieb schaltet sie aus.",
+   "stichworte": [
+    "emotion",
+    "gefühle",
+    "mimik",
+    "stimme",
+    "video-interview",
+    "verkaufsgespräch"
+   ],
+   "weiter": "fachperson"
+  },
+  {
+   "id": "B5",
+   "slug": "private-ki-konten",
+   "titel": "Mitarbeitende nutzen private ChatGPT-Konten für die Arbeit. Ist das ok?",
+   "kategorie": "organisation",
+   "ampel": "gelb",
+   "kurz": "Nicht wegschauen: Regeln aufstellen und Business-Lizenzen bereitstellen.",
+   "warum": "BACS und EDÖB empfehlen Business-Versionen statt privater Konten, klare Richtlinien und Schulung. In der EY-Umfrage sagen 29 %, private Accounts seien erlaubt; für 8 % sind sie der einzige Zugang.",
+   "so_gehts": [
+    "Interne KI-Richtlinie (erlaubte Tools, verbotene Daten)",
+    "Firmenlizenzen bereitstellen",
+    "Schulen"
+   ],
+   "finger_weg": [
+    "Pauschalverbot ohne Alternative"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q12",
+    "Q43"
+   ],
+   "datenklassen": [
+    "personendaten",
+    "geschaeftsgeheimnis"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Nicht wegschauen. Geben Sie dem Team gute Firmenkonten und klare Regeln.",
+   "warum_einfach": "Private Konten haben keinen Vertrag mit Ihrer Firma. Die Behörden raten zu Firmenkonten und Regeln. Ein Verbot allein hilft wenig.",
+   "beispiel": "Ein Metallbauer kauft zehn Business-Lizenzen. In 20 Minuten erklärt er, was hinein darf und was nicht.",
+   "stichworte": [
+    "privat",
+    "private konten",
+    "chatgpt",
+    "schatten-ki",
+    "mitarbeitende",
+    "lizenz",
+    "verbot"
+   ],
+   "weiter": "richtlinie"
+  },
+  {
+   "id": "B6",
+   "slug": "ki-weisung-erlassen",
+   "titel": "Darf ich als Arbeitgeber vorschreiben, wie Mitarbeitende KI nutzen?",
+   "kategorie": "organisation",
+   "ampel": "gruen",
+   "kurz": "Ja. Eine interne KI-Richtlinie ist eine Weisung des Arbeitgebers.",
+   "warum": "Interne KI-Vorgaben gelten als Weisungen (Art. 321d OR), auch wenn der Arbeitsvertrag KI nicht erwähnt. Sie müssen klar sein und tatsächlich kommuniziert werden. Der BAKOM-Leitfaden bietet eine Struktur für einen KI-Kodex.",
+   "so_gehts": [
+    "Richtlinie schriftlich erlassen und bekannt machen",
+    "Ansprechperson bestimmen",
+    "Jährlich überprüfen"
+   ],
+   "finger_weg": [
+    "Regeln, die niemand kennt"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 321d OR",
+     "quelle": "Q70"
+    }
+   ],
+   "quellen": [
+    "Q70",
+    "Q04"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja. Sie dürfen Regeln für KI festlegen.",
+   "warum_einfach": "Eine KI-Regel ist eine normale Weisung. Sie gilt, auch wenn der Arbeitsvertrag KI nicht nennt. Wichtig ist: Alle müssen sie kennen.",
+   "beispiel": "Ein Garagist hängt eine Seite mit KI-Regeln in den Pausenraum und bespricht sie im Team.",
+   "stichworte": [
+    "richtlinie",
+    "weisung",
+    "regeln",
+    "kodex",
+    "policy",
+    "arbeitgeber"
+   ],
+   "weiter": "richtlinie"
+  },
+  {
+   "id": "C1",
+   "slug": "chatbot-website",
+   "titel": "Darf ich einen KI-Chatbot auf meiner Website einsetzen?",
+   "kategorie": "kommunikation",
+   "ampel": "gelb",
+   "kurz": "Ja, wenn klar ist, dass es eine Maschine ist, und die Datenschutzerklärung den Chatbot beschreibt.",
+   "warum": "Nach EDÖB haben Nutzende das Recht zu wissen, ob sie mit einer Maschine kommunizieren und ob Eingaben zum Training verwendet werden. Bei EU-Publikum gilt seit August 2026 die Hinweispflicht des AI Act.",
+   "so_gehts": [
+    "Gut sichtbarer Hinweis «KI-Assistent»",
+    "Hinweis auf mögliche Fehler und verbindlichen Kontaktkanal",
+    "Keine Speicherung zum Training"
+   ],
+   "finger_weg": [
+    "Chatbot, der sich als Mensch ausgibt"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 19 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q08",
+    "Q07",
+    "Q24",
+    "Q62"
+   ],
+   "datenklassen": [
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Ja, wenn alle sehen: Das ist eine Maschine.",
+   "warum_einfach": "Ihre Kunden dürfen wissen, dass sie mit einer KI schreiben. Erklären Sie den Chatbot in der Datenschutzerklärung. Bei Kunden in der EU ist der Hinweis Pflicht.",
+   "beispiel": "Ein Hotel zeigt im Chatfenster: «Sie schreiben mit einem KI-Assistenten. Für Buchungen rufen Sie uns an.»",
+   "stichworte": [
+    "chatbot",
+    "website",
+    "webseite",
+    "assistent",
+    "kundendienst",
+    "bot"
+   ],
+   "weiter": "vorlage:chatbot"
+  },
+  {
+   "id": "C2",
+   "slug": "ki-bilder-werbung",
+   "titel": "Darf ich KI-generierte Bilder in Werbung und Social Media verwenden?",
+   "kategorie": "kommunikation",
+   "ampel": "gelb",
+   "kurz": "Ja, aber prüfen und nicht täuschen.",
+   "warum": "KI-Output kann geschützte Inhalte enthalten (Memory-Effekt); wer ihn verwendet, haftet auch ohne Wissen. Täuschende kommerzielle Kommunikation, etwa Bilder, die ein Produkt anders zeigen als es ist, ist unlauter.",
+   "so_gehts": [
+    "Bildsuche auf ähnliche Werke",
+    "Auf Wasserzeichen, Signaturen, erkennbare Personen achten",
+    "Nutzungsbedingungen des Tools prüfen",
+    "Bei Täuschungsgefahr kennzeichnen"
+   ],
+   "finger_weg": [
+    "Produktbilder, die nicht der Realität entsprechen"
+   ],
+   "recht": [
+    {
+     "norm": "URG, UWG",
+     "quelle": "Q22"
+    }
+   ],
+   "quellen": [
+    "Q22",
+    "Q35",
+    "Q31"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle",
+    "marketing",
+    "handel",
+    "gastro"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Ja. Prüfen Sie das Bild und täuschen Sie niemanden.",
+   "warum_einfach": "Ein KI-Bild kann fremde Werke enthalten. Dann haften Sie, auch ohne es zu wissen. Ein Bild darf ein Produkt nicht besser zeigen, als es ist.",
+   "beispiel": "Ein Café nutzt ein KI-Bild für die Herbst-Werbung. Es zeigt Stimmung, nicht das echte Menü.",
+   "stichworte": [
+    "bild",
+    "bilder",
+    "midjourney",
+    "dall-e",
+    "werbung",
+    "instagram",
+    "social media",
+    "foto"
+   ],
+   "weiter": "vorlage:kennzeichnung"
+  },
+  {
+   "id": "C3",
+   "slug": "fake-bewertungen",
+   "titel": "Darf ich Kundenbewertungen oder Testimonials von der KI schreiben lassen?",
+   "kategorie": "kommunikation",
+   "ampel": "rot",
+   "kurz": "Nein, wenn sie als echt erscheinen.",
+   "warum": "KI-erfundene Testimonials täuschen Konsumentinnen und sind unlauter.",
+   "so_gehts": [
+    "Echte Bewertungen sammeln",
+    "KI nur zum Formulieren eigener Antworten auf Bewertungen"
+   ],
+   "finger_weg": [
+    "Erfundene Kundenstimmen, KI-Personen als «Kundin»"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 3 UWG",
+     "quelle": "Q35"
+    }
+   ],
+   "quellen": [
+    "Q35"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle",
+    "marketing",
+    "handel",
+    "gastro"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Nein. Sie dürfen kein Lob von Kunden erfinden.",
+   "warum_einfach": "Falsche Bewertungen täuschen Ihre Kunden. Das ist im Wettbewerb verboten. Ob ein Mensch oder die KI sie schreibt, spielt keine Rolle.",
+   "beispiel": "Ein Restaurant erfindet keine Bewertungen. Es lässt sich aber von der KI helfen, auf echte Bewertungen freundlich zu antworten.",
+   "stichworte": [
+    "bewertung",
+    "bewertungen",
+    "testimonial",
+    "google reviews",
+    "rezension",
+    "fake"
+   ],
+   "weiter": "vorlage:kennzeichnung"
+  },
+  {
+   "id": "C4",
+   "slug": "stimme-gesicht-nachbilden",
+   "titel": "Darf ich Stimme oder Gesicht einer realen Person per KI nachbilden?",
+   "kategorie": "kommunikation",
+   "ampel": "rot",
+   "kurz": "Nur mit Einwilligung und klarer Kennzeichnung.",
+   "warum": "Der EDÖB verlangt, dass manipulierte Gesichter, Bilder oder Stimmen identifizierbarer Personen immer klar gekennzeichnet werden; teils ist es strafbar. Wer die Identität einer Person ohne Einwilligung verwendet, um zu schaden oder sich einen Vorteil zu verschaffen, macht sich wegen Identitätsmissbrauch strafbar.",
+   "so_gehts": [
+    "Schriftliche Einwilligung",
+    "Sichtbare Kennzeichnung"
+   ],
+   "finger_weg": [
+    "Promi- oder Konkurrenz-Deepfakes",
+    "Stimme des Chefs ohne Zustimmung"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 179decies StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q08",
+    "Q41",
+    "Q63"
+   ],
+   "datenklassen": [
+    "bild_stimme"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle",
+    "marketing"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Nur mit Einwilligung der Person und einem gut sichtbaren Hinweis.",
+   "warum_einfach": "Gesicht und Stimme gehören der Person. Gefälschte Bilder oder Stimmen müssen Sie klar kennzeichnen. Wer damit jemandem schadet, macht sich strafbar.",
+   "beispiel": "Ein Fitnesscenter macht ein KI-Video mit der Stimme der Chefin. Sie hat schriftlich zugestimmt, und im Video steht «KI-generiert».",
+   "stichworte": [
+    "deepfake",
+    "stimme",
+    "gesicht",
+    "klon",
+    "avatar",
+    "video"
+   ],
+   "weiter": "vorlage:kennzeichnung"
+  },
+  {
+   "id": "C5",
+   "slug": "im-stil-von",
+   "titel": "Darf ich Bilder «im Stil von» einer bekannten Künstlerin erzeugen?",
+   "kategorie": "kommunikation",
+   "ampel": "gelb",
+   "kurz": "Stil ist nicht geschützt, zu grosse Nähe zu einem konkreten Werk aber schon.",
+   "warum": "Liegt der Output zu nahe an einem geschützten Werk, kann eine unerlaubte Bearbeitung vorliegen. Wenn er der Künstlerin zugeschrieben werden könnte, droht zusätzlich eine Persönlichkeitsverletzung.",
+   "so_gehts": [
+    "Eigene Bildsprache entwickeln",
+    "Keine Künstlernamen im Prompt für kommerzielle Nutzung"
+   ],
+   "finger_weg": [
+    "Nachbildung bekannter Werke"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q22"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "marketing"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ein Stil ist frei. Ein bestimmtes Werk nachmachen ist es nicht.",
+   "warum_einfach": "Kommt das Bild einem Werk zu nahe, verletzen Sie Rechte. Denkt man, die Künstlerin habe es gemacht, ist das auch heikel.",
+   "beispiel": "Eine Agentur will Plakate «wie von» einer bekannten Illustratorin. Sie entwickelt lieber einen eigenen Stil.",
+   "stichworte": [
+    "stil",
+    "künstler",
+    "künstlerin",
+    "kopie",
+    "urheberrecht",
+    "bild"
+   ],
+   "weiter": "fachperson"
+  },
+  {
+   "id": "C6",
+   "slug": "ki-texte-kennzeichnen",
+   "titel": "Muss ich KI-Texte kennzeichnen?",
+   "kategorie": "kommunikation",
+   "ampel": "gruen",
+   "kurz": "In der Schweiz keine allgemeine Pflicht; bei Täuschungsgefahr und für EU-Publikum teils schon.",
+   "warum": "Eine Kennzeichnung kann sich aus UWG und DSG ergeben, wo Täuschungsgefahr besteht. Die EU verlangt seit August 2026 die Kennzeichnung von KI-Texten, die die Öffentlichkeit über Themen von öffentlichem Interesse informieren – ausser ein Mensch hat sie redaktionell geprüft und trägt die Verantwortung. Freiwillige EU-Icons stehen zur Verfügung.",
+   "so_gehts": [
+    "Im Zweifel kennzeichnen, z. B. «mit KI-Unterstützung erstellt und geprüft»"
+   ],
+   "finger_weg": [
+    "KI-Inhalte als persönliche Erfahrungsberichte ausgeben"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q35",
+    "Q07",
+    "Q31"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle",
+    "marketing"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "In der Schweiz meist nicht. Wenn es täuschen könnte, schon.",
+   "warum_einfach": "Es gibt keine allgemeine Pflicht. Aber Sie dürfen niemanden täuschen. Für Leser in der EU gelten seit August 2026 eigene Regeln.",
+   "beispiel": "Ein Treuhandbüro schreibt unter seinen Newsletter: «Mit KI-Unterstützung erstellt und geprüft.»",
+   "stichworte": [
+    "kennzeichnen",
+    "kennzeichnung",
+    "hinweis",
+    "label",
+    "ki-text",
+    "transparenz"
+   ],
+   "weiter": "vorlage:kennzeichnung"
+  },
+  {
+   "id": "C7",
+   "slug": "ki-werke-schuetzen",
+   "titel": "Kann ich meine KI-Bilder oder -Texte urheberrechtlich schützen lassen?",
+   "kategorie": "kommunikation",
+   "ampel": "gelb",
+   "kurz": "Bei simplen Prompts nein; nur eigene kreative Leistung ist geschützt.",
+   "warum": "Nach Schweizer Recht ist nur geschützt, was von einem Menschen stammt. Prompts gelten derzeit nicht als menschliche Schöpfung. Bei einem Logo heisst das: Konkurrenten könnten es eventuell frei verwenden.",
+   "so_gehts": [
+    "Wichtige Marken- und Logoarbeiten mit eigenem kreativem Anteil gestalten",
+    "Markenschutz separat prüfen"
+   ],
+   "finger_weg": [
+    "Annehmen, ein KI-Logo sei automatisch geschützt"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q22",
+    "Q12"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle",
+    "marketing"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Meist nicht. Geschützt ist nur, was ein Mensch kreativ gestaltet.",
+   "warum_einfach": "Ein Prompt allein macht Sie nicht zum Urheber. Andere dürfen Ihr KI-Bild dann vielleicht frei nutzen.",
+   "beispiel": "Ein Start-up lässt ein Logo von der KI machen. Eine Grafikerin überarbeitet es, und das Start-up prüft den Markenschutz.",
+   "stichworte": [
+    "urheberrecht",
+    "logo",
+    "schützen",
+    "marke",
+    "eigentum",
+    "midjourney"
+   ],
+   "weiter": "fachperson"
+  },
+  {
+   "id": "C8",
+   "slug": "ki-werbemails",
+   "titel": "Darf ich mit KI personalisierte Werbe-Mails oder SMS an viele Empfänger senden?",
+   "kategorie": "kommunikation",
+   "ampel": "gelb",
+   "kurz": "Nur mit vorheriger Einwilligung (Opt-in), korrektem Absender und Hinweis auf eine kostenlose Abmeldung.",
+   "warum": "Massenwerbung per E-Mail oder SMS ist nur mit vorheriger Einwilligung erlaubt. Ausnahme: Wer beim Verkauf die Kontaktdaten erhalten und dabei auf die Ablehnungsmöglichkeit hingewiesen hat, darf diesen Kunden Werbung für eigene ähnliche Angebote senden. Die KI ändert daran nichts.",
+   "so_gehts": [
+    "Einwilligungen dokumentieren",
+    "Jede Nachricht mit Abmeldemöglichkeit",
+    "Absender klar angeben"
+   ],
+   "finger_weg": [
+    "Gekaufte Adresslisten anschreiben",
+    "KI-generierte Absender-Identitäten"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 3 Abs. 1 lit. o UWG",
+     "quelle": "Q66"
+    }
+   ],
+   "quellen": [
+    "Q66"
+   ],
+   "datenklassen": [
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "marketing",
+    "handel",
+    "gastro"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Nur an Leute, die vorher Ja gesagt haben.",
+   "warum_einfach": "Für Werbung per Mail oder SMS an viele braucht es vorher ein Ja. Ausnahme: Ihre Kunden, für ähnliche Angebote. Dafür müssen Sie beim Kauf auf das Abmelden hinweisen. In jede Nachricht gehört ein Link zum Abmelden.",
+   "beispiel": "Ein Weinhändler schreibt nur Kunden an, die den Newsletter bestellt haben. Die KI hilft beim Text.",
+   "stichworte": [
+    "newsletter",
+    "werbung",
+    "mail",
+    "sms",
+    "massenmail",
+    "spam",
+    "marketing"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "C9",
+   "slug": "profiling-personalisierung",
+   "titel": "Darf ich mit KI Kundenprofile erstellen und Angebote personalisieren?",
+   "kategorie": "kommunikation",
+   "ampel": "gelb",
+   "kurz": "Ja, transparent und verhältnismässig; bei Profiling mit hohem Risiko in der Regel nur mit ausdrücklicher Einwilligung.",
+   "warum": "Profiling mit hohem Risiko liegt vor, wenn durch Verknüpfung von Daten wesentliche Persönlichkeitsmerkmale beurteilt werden können. Stützt sich die Bearbeitung auf eine Einwilligung, muss diese ausdrücklich sein; andere Rechtfertigungen sind bei solchen Profilen selten tragfähig. Bei hohem Risiko ist zudem eine DSFA nötig.",
+   "so_gehts": [
+    "In der Datenschutzerklärung erklären",
+    "Datensparsam profilieren",
+    "Bei umfassenden Persönlichkeitsprofilen Einwilligung einholen"
+   ],
+   "finger_weg": [
+    "Rückschlüsse auf Gesundheit, Religion oder politische Haltung"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 5 lit. g, Art. 6 Abs. 7 und Art. 22 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q62",
+    "Q08"
+   ],
+   "datenklassen": [
+    "personendaten",
+    "besonders_schuetzenswert"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "handel",
+    "marketing",
+    "finanz"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, wenn es offen und massvoll ist. Für tiefe Profile holen Sie besser ein klares Ja ein.",
+   "warum_einfach": "Ein Profil, das viel über eine Person verrät, ist heikel. Holen Sie dafür ein ausdrückliches Ja ein. Schlüsse auf Gesundheit oder Religion lassen Sie weg.",
+   "beispiel": "Ein Sportgeschäft schlägt Laufschuhe vor, weil jemand schon Laufkleider gekauft hat.",
+   "stichworte": [
+    "profil",
+    "profiling",
+    "personalisierung",
+    "empfehlung",
+    "crm",
+    "kundenprofil"
+   ],
+   "weiter": "vorlage:datenschutzerklaerung"
+  },
+  {
+   "id": "D1",
+   "slug": "meeting-transkription",
+   "titel": "Darf ich Teams- oder Zoom-Meetings von KI transkribieren und protokollieren lassen?",
+   "kategorie": "meetings_telefon",
+   "ampel": "gelb",
+   "kurz": "Ja, mit Einwilligung aller vor Beginn, Zweckbindung und Löschkonzept.",
+   "warum": "Wer als Teilnehmer ein nichtöffentliches Gespräch ohne Einwilligung der anderen aufnimmt, macht sich strafbar (bis ein Jahr Freiheitsstrafe oder Geldstrafe). KI-Protokolle sind zulässig, wenn Zweck, Transparenz und Verhältnismässigkeit stimmen; Gesprächsdaten dürfen nicht zur Leistungsbewertung dienen.",
+   "so_gehts": [
+    "Hinweis in der Einladung und Ansage zu Beginn",
+    "Rohaufnahme und Volltranskript nach Freigabe des Protokolls löschen",
+    "Anbieter vertraglich binden"
+   ],
+   "finger_weg": [
+    "Heimliche Aufnahme",
+    "Fremde KI-Notetaker ungeprüft zulassen"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 179ter StGB",
+     "quelle": "Q63"
+    },
+    {
+     "norm": "Art. 6 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 26 ArGV 3",
+     "quelle": "Q19"
+    }
+   ],
+   "quellen": [
+    "Q36",
+    "Q63",
+    "Q62",
+    "Q19",
+    "Q18"
+   ],
+   "datenklassen": [
+    "bild_stimme",
+    "personendaten",
+    "mitarbeitende"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, wenn alle vorher zustimmen.",
+   "warum_einfach": "Wer ein Gespräch ohne Zustimmung aufnimmt, macht sich strafbar. Fragen Sie in der Einladung und zu Beginn. Löschen Sie die Aufnahme, sobald das Protokoll steht.",
+   "beispiel": "Ein Planungsbüro schreibt in die Einladung: «Wir transkribieren mit KI.» Zu Beginn fragt die Leiterin nochmals nach.",
+   "stichworte": [
+    "teams",
+    "zoom",
+    "meeting",
+    "protokoll",
+    "transkription",
+    "transkribieren",
+    "aufnahme",
+    "notetaker"
+   ],
+   "weiter": "vorlage:ki-protokoll"
+  },
+  {
+   "id": "D2",
+   "slug": "kundentelefonate-auswerten",
+   "titel": "Darf ich Kundentelefonate aufzeichnen und per KI auswerten?",
+   "kategorie": "meetings_telefon",
+   "ampel": "rot",
+   "kurz": "Ohne Einwilligung nur zum Beweis von Bestellungen, Aufträgen oder Reservationen, nicht für Reklamationen oder Qualitätsoptimierung.",
+   "warum": "Straflos ist ohne Einwilligung nur die Aufzeichnung von Telefongesprächen im Geschäftsverkehr über Bestellungen, Aufträge, Reservationen und ähnliche Geschäftsvorfälle – und solche Aufnahmen dürfen ausschliesslich als Beweis verwendet werden. Aufnahmen zur Qualitätskontrolle, Schulung oder KI-Auswertung brauchen die Einwilligung.",
+   "so_gehts": [
+    "Ansage mit Wahlmöglichkeit vor der Aufnahme",
+    "Zweck eng halten, Aufnahmen rasch löschen"
+   ],
+   "finger_weg": [
+    "Sentiment-Analyse von Reklamationsgesprächen ohne Einwilligung"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 179ter und 179quinquies StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q18",
+    "Q63"
+   ],
+   "datenklassen": [
+    "bild_stimme",
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle",
+    "handel",
+    "finanz"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Nur mit Ja des Kunden – oder als Beweis für eine Bestellung.",
+   "warum_einfach": "Wer ein Gespräch ohne Ja aufnimmt, macht sich meist strafbar. Ohne Ja erlaubt ist es nur als Beweis für Bestellungen. Für Beschwerden, Schulung oder eine KI-Auswertung braucht es das Ja.",
+   "beispiel": "Ein Versandhaus nimmt nur auf, wenn der Kunde nach der Ansage einverstanden ist.",
+   "stichworte": [
+    "telefon",
+    "anruf",
+    "aufzeichnen",
+    "callcenter",
+    "kundendienst",
+    "analyse"
+   ],
+   "weiter": "fachperson"
+  },
+  {
+   "id": "D3",
+   "slug": "ki-telefonassistent-reservationen",
+   "titel": "Darf ein KI-Telefonassistent Reservationen oder Termine entgegennehmen?",
+   "kategorie": "meetings_telefon",
+   "ampel": "gelb",
+   "kurz": "Ja, wenn Anrufende wissen, dass sie mit einer Maschine sprechen.",
+   "warum": "Telefonaufnahmen über Bestellungen und Reservationen sind straflos, dürfen aber nur als Beweis verwendet werden. Der EDÖB verlangt, dass Nutzende wissen, ob sie mit einer Maschine kommunizieren. Bei Gesundheitsterminen kommen besonders schützenswerte Daten und das Berufsgeheimnis dazu.",
+   "so_gehts": [
+    "Ansage «Sie sprechen mit einem digitalen Assistenten»",
+    "Weiterleitung an einen Menschen anbieten",
+    "Nur nötige Daten erfassen"
+   ],
+   "finger_weg": [
+    "Bot, der sich als Mitarbeiterin ausgibt",
+    "Gesundheitsangaben ohne geeigneten Anbieter erfassen"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 179quinquies StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q63",
+    "Q08",
+    "Q18"
+   ],
+   "datenklassen": [
+    "bild_stimme",
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "gastro",
+    "gesundheit",
+    "handel",
+    "bau"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Ja, wenn die Anrufer hören: Das ist eine Maschine.",
+   "warum_einfach": "Anrufer sollen wissen, dass sie mit einer KI reden. Termine und Reservationen aufnehmen ist erlaubt. In der Arztpraxis gelten strengere Regeln.",
+   "beispiel": "Eine Pizzeria beginnt am Telefon mit: «Hier spricht der digitale Assistent. Für einen Menschen drücken Sie die 1.»",
+   "stichworte": [
+    "telefonassistent",
+    "telefon",
+    "reservation",
+    "termin",
+    "voicebot",
+    "anruf"
+   ],
+   "weiter": "vorlage:chatbot"
+  },
+  {
+   "id": "E1",
+   "slug": "kredit-kundenscoring",
+   "titel": "Darf ich Kreditwürdigkeit oder Kundenrisiko per KI bewerten?",
+   "kategorie": "entscheide",
+   "ampel": "gelb",
+   "kurz": "Möglich, wenn bei wichtigen Folgen ein Mensch entscheidet, informiert wird und eine DSFA geprüft ist.",
+   "warum": "Kreditscoring ist im EU AI Act Hochrisiko-KI (Pflichten ab 2.12.2027). In der Schweiz gelten die Regeln zu automatisierten Einzelentscheiden; Finanzinstitute müssen zusätzlich die FINMA-Erwartungen erfüllen.",
+   "so_gehts": [
+    "Menschliche Letztentscheidung",
+    "Betroffene informieren",
+    "Modell auf Diskriminierung prüfen"
+   ],
+   "finger_weg": [
+    "Ablehnung allein durch Score"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 21 und 22 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q34",
+    "Q21",
+    "Q62",
+    "Q25"
+   ],
+   "datenklassen": [
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "finanz",
+    "handel",
+    "immobilien"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Ja, wenn bei wichtigen Folgen ein Mensch entscheidet.",
+   "warum_einfach": "Lehnt nur der Computer ab, darf die Person eine Prüfung durch einen Menschen verlangen. Informieren Sie die Kunden. In der EU gelten ab Dezember 2027 strenge Regeln.",
+   "beispiel": "Ein Leasing-Anbieter nutzt einen Score als Hinweis. Am Schluss entscheidet eine Mitarbeiterin.",
+   "stichworte": [
+    "kredit",
+    "scoring",
+    "bonität",
+    "risiko",
+    "score",
+    "leasing"
+   ],
+   "weiter": "eu-ai-act"
+  },
+  {
+   "id": "E2",
+   "slug": "chatbot-eu-kunden",
+   "titel": "Gilt der EU AI Act für meinen Chatbot, wenn ich Kunden in Deutschland oder Österreich habe?",
+   "kategorie": "produkte_eu",
+   "ampel": "gelb",
+   "kurz": "Ja, sobald die Ergebnisse in der EU genutzt werden.",
+   "warum": "Laut KMU-Portal können auch Anbieter und Betreiber aus Drittländern betroffen sein, wenn Ergebnisse ihrer KI-Systeme in der EU genutzt werden. Personen müssen informiert werden, wenn sie mit einem Chatbot interagieren.",
+   "so_gehts": [
+    "Chatbot-Hinweis von Beginn an",
+    "Prüfen, ob auch die DSGVO gilt"
+   ],
+   "finger_weg": [],
+   "recht": [],
+   "quellen": [
+    "Q07",
+    "Q34"
+   ],
+   "datenklassen": [
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Ja. Sobald Kunden in der EU ihn nutzen, gilt das EU-Gesetz.",
+   "warum_einfach": "Der EU AI Act gilt auch für Schweizer Firmen. Es reicht, wenn ihre KI in der EU wirkt. Dann müssen Nutzer wissen, dass sie mit einem Chatbot reden.",
+   "beispiel": "Ein Basler Velogeschäft hat viele Kunden aus Lörrach. Sein Chatbot zeigt darum gleich zu Beginn einen KI-Hinweis.",
+   "stichworte": [
+    "eu",
+    "ai act",
+    "deutschland",
+    "österreich",
+    "chatbot",
+    "ausland"
+   ],
+   "weiter": "eu-ai-act"
+  },
+  {
+   "id": "E3",
+   "slug": "mietbewerbungen-ki",
+   "titel": "Darf ich Mietbewerbungen mit KI auswerten?",
+   "kategorie": "entscheide",
+   "ampel": "gelb",
+   "kurz": "Nur mit den Daten, die der EDÖB für die Mieterwahl als zulässig ansieht, und mit menschlicher Auswahl.",
+   "warum": "Erlaubt sind Daten, die eine Auswahl nach objektiven Kriterien ermöglichen, etwa Einkommen in Bandbreiten oder Betreibungen der letzten fünf Jahre. Unzulässig sind u. a. Zivilstand, Religion oder Nationalität über Schweizer/Ausländer hinaus. Daten abgelehnter Bewerbender sind nach Vertragsschluss zu löschen.",
+   "so_gehts": [
+    "Formular nach EDÖB-Merkblatt gestalten",
+    "KI nur zum Strukturieren, Entscheid durch Menschen",
+    "Löschfristen automatisieren"
+   ],
+   "finger_weg": [
+    "Ausweiskopien und Lohnausweise von allen Bewerbenden",
+    "Daten in Gratis-KI hochladen"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 6 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q64",
+    "Q62"
+   ],
+   "datenklassen": [
+    "personendaten",
+    "besonders_schuetzenswert"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "immobilien"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, mit den richtigen Fragen. Wer die Wohnung bekommt, wählt ein Mensch.",
+   "warum_einfach": "Fragen Sie nur, was für die Wahl nötig ist, etwa Einkommen oder Betreibungen. Religion oder Zivilstand gehen Sie nichts an. Daten von Absagen löschen Sie danach.",
+   "beispiel": "Eine Verwaltung lässt die KI die Dossiers ordnen. Die Auswahl trifft der Bewirtschafter.",
+   "stichworte": [
+    "miete",
+    "wohnung",
+    "mietbewerbung",
+    "verwaltung",
+    "immobilien",
+    "dossier"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "E4",
+   "slug": "ki-bewertet-pruefungen",
+   "titel": "Darf eine KI Prüfungen oder Kursteilnehmende bewerten?",
+   "kategorie": "entscheide",
+   "ampel": "gelb",
+   "kurz": "Als Unterstützung ja; über Noten oder Zulassungen entscheidet ein Mensch.",
+   "warum": "Bildung gehört im EU AI Act zu den Hochrisiko-Bereichen. In der Schweiz greifen bei automatisierten Entscheiden mit erheblicher Wirkung die Informations- und Überprüfungsrechte.",
+   "so_gehts": [
+    "Teilnehmende informieren",
+    "Menschliche Endkontrolle",
+    "Bewertungskriterien offenlegen"
+   ],
+   "finger_weg": [
+    "Automatische Nicht-Zulassung ohne Prüfung"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 21 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q34",
+    "Q62"
+   ],
+   "datenklassen": [
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "bildung"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Ja, als Hilfe. Über Noten entscheidet ein Mensch.",
+   "warum_einfach": "Wer von einer Maschine bewertet wird, hat Rechte. Er darf eine Prüfung durch einen Menschen verlangen. In der EU gilt Bildung als Bereich mit hohem Risiko.",
+   "beispiel": "Eine Sprachschule lässt Tests von der KI vorkorrigieren. Die Lehrerin prüft und setzt die Note.",
+   "stichworte": [
+    "prüfung",
+    "note",
+    "kurs",
+    "schule",
+    "bewertung",
+    "weiterbildung"
+   ],
+   "weiter": "eu-ai-act"
+  },
+  {
+   "id": "H1",
+   "slug": "gesichtserkennung-laden",
+   "titel": "Darf ich in meinem Laden Kameras mit KI-Gesichtserkennung einsetzen?",
+   "kategorie": "ueberwachung",
+   "ampel": "rot",
+   "kurz": "In aller Regel nein.",
+   "warum": "Eindeutig identifizierende biometrische Daten sind besonders schützenswert; ihre Bearbeitung braucht eine Rechtfertigung, oft eine ausdrückliche Einwilligung, und bei hohem Risiko eine DSFA. Flächendeckende Gesichtserkennung in Echtzeit ist laut EDÖB unzulässig; bei «smarten» Kameras im Einkaufszentrum ist die Verhältnismässigkeit laut EDÖB besonders schwer zu erfüllen. Schon normale Videoüberwachung verlangt Hinweisschilder, kurze Speicherdauer und darf weder öffentlichen Raum noch Mitarbeitende dauerhaft erfassen.",
+   "so_gehts": [
+    "Wenn überhaupt: klassische Kamera nur an Risikostellen, gut beschildert, Speicherung ca. 24 Stunden",
+    "Mildere Mittel prüfen"
+   ],
+   "finger_weg": [
+    "Gesichtsabgleich mit «Hausverbotslisten»",
+    "Kundenzählung mit Wiedererkennung einzelner Personen"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 5 lit. c, Art. 6 Abs. 7 und Art. 22 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q08",
+    "Q67",
+    "Q68",
+    "Q62"
+   ],
+   "datenklassen": [
+    "bild_stimme",
+    "besonders_schuetzenswert"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "handel",
+    "gastro"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Nein, in aller Regel nicht.",
+   "warum_einfach": "Ein Gesicht verrät, wer jemand ist. Solche Daten sind besonders heikel. Der EDÖB sieht dafür sehr hohe Hürden. Schon für normale Kameras braucht es ein Schild.",
+   "beispiel": "Ein Kiosk filmt nur die Kasse, mit Schild. Die Bilder löscht er nach 24 Stunden.",
+   "stichworte": [
+    "kamera",
+    "gesichtserkennung",
+    "laden",
+    "video",
+    "überwachung",
+    "biometrie"
+   ],
+   "weiter": "fachperson"
+  },
+  {
+   "id": "H2",
+   "slug": "ki-kamera-baustelle",
+   "titel": "Darf ich meine Baustelle oder mein Lager mit KI-Kameras überwachen?",
+   "kategorie": "ueberwachung",
+   "ampel": "gelb",
+   "kurz": "Nachts und an Risikostellen ja; Mitarbeitende dürfen nicht gezielt überwacht werden.",
+   "warum": "Der EDÖB hält Nachtüberwachung auf Baustellen grundsätzlich für gerechtfertigt, eine Fernüberwachung am Tag nicht. Gezielte Verhaltensüberwachung von Mitarbeitenden ist verboten; Aufnahmen sind kurz (24–72 Stunden) zu speichern.",
+   "so_gehts": [
+    "Betriebszeiten ausnehmen",
+    "Mitarbeitende vorab informieren",
+    "Bereiche kennzeichnen"
+   ],
+   "finger_weg": [
+    "KI-Auswertung von Arbeitstempo oder Pausen"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 26 ArGV 3",
+     "quelle": "Q19"
+    }
+   ],
+   "quellen": [
+    "Q68",
+    "Q19",
+    "Q67"
+   ],
+   "datenklassen": [
+    "bild_stimme",
+    "mitarbeitende"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "bau",
+    "industrie",
+    "handel"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Nachts und an heiklen Stellen ja. Ihr Team dürfen Sie nicht überwachen.",
+   "warum_einfach": "Nachts eine Baustelle zu filmen, ist meist in Ordnung. Am Tag die Arbeit zu überwachen, nicht. Löschen Sie Aufnahmen nach ein bis drei Tagen.",
+   "beispiel": "Ein Bauunternehmer filmt das Materiallager nur nachts. Tagsüber ist die Kamera aus.",
+   "stichworte": [
+    "kamera",
+    "baustelle",
+    "lager",
+    "video",
+    "überwachung",
+    "diebstahl"
+   ],
+   "weiter": "fachperson"
+  },
+  {
+   "id": "H3",
+   "slug": "sturzerkennung-pflege",
+   "titel": "Darf mein Heim oder meine Spitex Sensoren oder Kameras zur Sturzerkennung einsetzen?",
+   "kategorie": "ueberwachung",
+   "ampel": "gelb",
+   "kurz": "Ja, wenn es dem Schutz der betreuten Person dient, verhältnismässig ist und mildere Mittel geprüft wurden.",
+   "warum": "EDÖB und privatim werten Kameras, Infrarot- und Radarsensoren als intensive Datenbearbeitung. Einwilligung ist wünschenswert, aber weder nötig noch ausreichend; zentral sind Information, klarer Zweck und Verhältnismässigkeit. Situative oder indirekte Überwachung ist der Echtzeit-Überwachung vorzuziehen.",
+   "so_gehts": [
+    "Ziel definieren und dokumentieren",
+    "Ereignisbasierte Alarme statt Dauerbild",
+    "Personal schulen, System regelmässig überprüfen"
+   ],
+   "finger_weg": [
+    "Überwachung aus rein organisatorischen Gründen"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q69"
+   ],
+   "datenklassen": [
+    "besonders_schuetzenswert",
+    "bild_stimme"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "pflege"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, wenn es die Person schützt und nicht mehr misst als nötig.",
+   "warum_einfach": "Kameras und Sensoren sammeln viele heikle Daten. Prüfen Sie, ob es mildere Mittel gibt. Ein Alarm bei Sturz ist besser als ein Dauerbild.",
+   "beispiel": "Ein Heim nutzt einen Sensor, der nur bei einem Sturz Alarm gibt. Es gibt kein Video.",
+   "stichworte": [
+    "sturz",
+    "sensor",
+    "kamera",
+    "pflege",
+    "heim",
+    "spitex",
+    "bewohner"
+   ],
+   "weiter": "fachperson"
+  },
+  {
+   "id": "M1",
+   "slug": "ki-transkription-sprechstunde",
+   "titel": "Darf ich die Sprechstunde von einer KI mitschreiben lassen (Ambient Scribe)?",
+   "kategorie": "gesundheit",
+   "ampel": "gelb",
+   "kurz": "Möglich, mit Einwilligung der Patientin, geeignetem Anbieter und ärztlicher Kontrolle des Berichts.",
+   "warum": "Reine Transkription gilt laut Zürcher Innovation Sandbox in der Regel nicht als Medizinprodukt; Zusammenfassungen mit Bewertungen oder diagnostischen Hinweisen sind heikel. Gesundheitsdaten sind besonders schützenswert, das Berufsgeheimnis gilt, und Gesprächsaufnahmen brauchen die Einwilligung aller.",
+   "so_gehts": [
+    "Patientin vorab fragen",
+    "Anbieter mit Berufsgeheimnis-Zusatz oder Schweizer Infrastruktur",
+    "Bericht vor Freigabe ärztlich prüfen"
+   ],
+   "finger_weg": [
+    "Aufnahme ohne Wissen der Patientin",
+    "Standard-Diktier-Apps ohne Vertrag"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 321 und 179ter StGB",
+     "quelle": "Q63"
+    },
+    {
+     "norm": "Art. 5 lit. c und Art. 6 Abs. 7 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q65",
+    "Q63",
+    "Q62",
+    "Q40"
+   ],
+   "datenklassen": [
+    "besonders_schuetzenswert",
+    "berufsgeheimnis",
+    "bild_stimme"
+   ],
+   "berater_klasse": "berufsgeheimnis",
+   "branchen": [
+    "gesundheit"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, wenn die Patientin Ja sagt und der Anbieter passt.",
+   "warum_einfach": "Das Gespräch ist vertraulich und betrifft die Gesundheit. Die Patientin muss vorher zustimmen. Den Bericht prüft immer die Ärztin.",
+   "beispiel": "Dr. K. fragt zu Beginn: «Darf die KI mitschreiben?» Ihr Anbieter hat einen Vertrag mit Schweigepflicht.",
+   "stichworte": [
+    "sprechstunde",
+    "ambient scribe",
+    "mitschreiben",
+    "transkription",
+    "arzt",
+    "praxis",
+    "konsultation"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "M2",
+   "slug": "ki-diagnosevorschlaege",
+   "titel": "Darf ich eine KI nutzen, die Diagnosen oder Therapien vorschlägt?",
+   "kategorie": "gesundheit",
+   "ampel": "rot",
+   "kurz": "Nur, wenn die Software als Medizinprodukt in Verkehr gebracht ist (Konformitätsbewertung, Kennzeichen); allgemeine Chatbots sind es nicht.",
+   "warum": "Differenzialdiagnosen-Vorschläge sind eindeutig medizinische Entscheidungsunterstützung und voraussichtlich Risikoklasse IIa oder höher. Ob Software ein Medizinprodukt ist, richtet sich nach der Zweckbestimmung des Herstellers. Medizinprodukte brauchen keine Zulassung durch Swissmedic, aber eine Konformitätsbewertung – ab Klasse IIa durch eine benannte Stelle.",
+   "so_gehts": [
+    "Auf Medizinprodukt-Kennzeichnung und Zweckbestimmung achten",
+    "Ergebnis immer ärztlich verantworten"
+   ],
+   "finger_weg": [
+    "Patientendaten in allgemeine Chatbots für Diagnosevorschläge"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q65",
+    "Q71"
+   ],
+   "datenklassen": [
+    "besonders_schuetzenswert",
+    "berufsgeheimnis"
+   ],
+   "berater_klasse": "berufsgeheimnis",
+   "branchen": [
+    "gesundheit",
+    "pflege"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Nur mit Software, die für Diagnosen geprüft ist. Ein Chatbot ist das nicht.",
+   "warum_einfach": "Wer Diagnosen vorschlägt, macht Medizin. Dafür muss die Software als Medizinprodukt geprüft sein. Die Verantwortung bleibt bei Ihnen.",
+   "beispiel": "Eine Hausärztin fragt keinen Chatbot nach der Diagnose für einen Patienten. Sie nutzt geprüfte Fachsoftware.",
+   "stichworte": [
+    "diagnose",
+    "therapie",
+    "medizinprodukt",
+    "arzt",
+    "chatgpt",
+    "swissmedic"
+   ],
+   "weiter": "fachperson"
+  },
+  {
+   "id": "M3",
+   "slug": "arztbericht-aus-diktat",
+   "titel": "Darf ich Arztberichte aus Diktaten von KI erstellen oder sprachlich verbessern lassen?",
+   "kategorie": "gesundheit",
+   "ampel": "gelb",
+   "kurz": "Sprachliche Hilfe ja, mit geeignetem Anbieter; medizinische Inhalte darf die KI nicht verändern.",
+   "warum": "Transkription und rein sprachliche Optimierung gelten in der Regel nicht als Medizinprodukt. Werden medizinische Inhalte erzeugt oder verändert, ist laut Zürcher Innovation Sandbox eine Einstufung als Medizinprodukt erforderlich. Für Patientendaten gelten Berufsgeheimnis und DSG.",
+   "so_gehts": [
+    "Tool mit Vertrag und Berufsgeheimnis-Zusatz",
+    "Änderungen sichtbar machen",
+    "Ärztliche Freigabe"
+   ],
+   "finger_weg": [
+    "Automatisch versandte Berichte ohne Kontrolle"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 321 StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q65",
+    "Q63",
+    "Q39"
+   ],
+   "datenklassen": [
+    "besonders_schuetzenswert",
+    "berufsgeheimnis"
+   ],
+   "berater_klasse": "berufsgeheimnis",
+   "branchen": [
+    "gesundheit"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Für die Sprache ja. Den medizinischen Inhalt darf die KI nicht ändern.",
+   "warum_einfach": "Ein Diktat abtippen und Sätze glätten ist meist kein Problem. Ändert die KI den Befund, wird sie zum Medizinprodukt. Für Patientendaten gilt die Schweigepflicht.",
+   "beispiel": "Ein Zahnarzt diktiert einen Bericht. Die KI schreibt ihn ab, er prüft ihn und gibt ihn frei.",
+   "stichworte": [
+    "arztbericht",
+    "diktat",
+    "bericht",
+    "sprache",
+    "praxis",
+    "zahnarzt"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "T1",
+   "slug": "treuhand-belege-steuerunterlagen",
+   "titel": "Darf mein Treuhandbüro Belege, Lohn- und Steuerunterlagen von Kunden mit KI verarbeiten?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Ja, mit Auftragsbearbeitungsvertrag, Werkzeug-Inventar und internen Regeln.",
+   "warum": "TREUHAND|SUISSE nennt Datenschutz als Hauptrisiko und empfiehlt ein Inventar der Tools, eine KI-Richtlinie, regelmässige Prüfung der Nutzungsbedingungen und einen AVV mit jedem Anbieter. Das strafrechtliche Berufsgeheimnis nach Art. 321 StGB erfasst zur Verschwiegenheit verpflichtete Revisoren; für die übrige Treuhandtätigkeit gelten vertragliche Geheimhaltung, Art. 62 DSG und der Schutz von Geschäftsgeheimnissen.",
+   "so_gehts": [
+    "AVV mit jedem KI-Anbieter",
+    "Tool-Inventar inkl. KI-Funktionen in bestehender Software",
+    "Revisionsmandate wie Berufsgeheimnis behandeln"
+   ],
+   "finger_weg": [
+    "KI-Funktionen in Buchhaltungssoftware ungeprüft aktivieren",
+    "Gratis-Tools für Kundendossiers"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 9 und 62 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 162 und 321 StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q70",
+    "Q62",
+    "Q63",
+    "Q39"
+   ],
+   "datenklassen": [
+    "personendaten",
+    "geschaeftsgeheimnis",
+    "berufsgeheimnis"
+   ],
+   "berater_klasse": "berufsgeheimnis",
+   "branchen": [
+    "treuhand"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, mit Vertrag, einer Liste Ihrer Tools und klaren Regeln.",
+   "warum_einfach": "Ihre Kunden geben Ihnen heikle Zahlen. Mit jedem KI-Anbieter braucht es einen Vertrag. Bei Revisionen gilt zudem das Berufsgeheimnis.",
+   "beispiel": "Ein Treuhandbüro führt eine Liste aller Programme mit KI-Funktion. Neue Funktionen schaltet es erst nach einer Prüfung ein.",
+   "stichworte": [
+    "treuhand",
+    "buchhaltung",
+    "belege",
+    "lohn",
+    "steuern",
+    "revision",
+    "bexio",
+    "abacus"
+   ],
+   "weiter": "vorlage:checkliste-tool"
+  },
+  {
+   "id": "P1",
+   "slug": "ki-produkt-eu-markt",
+   "titel": "Ich baue eine KI-Funktion in mein Produkt ein und verkaufe es in die EU. Was gilt?",
+   "kategorie": "produkte_eu",
+   "ampel": "gelb",
+   "kurz": "Sie sind Anbieter nach EU AI Act: Risikostufe bestimmen; Verbote gelten seit Februar 2025, Transparenzpflichten seit August 2026, Hochrisiko-Fristen 2027/2028.",
+   "warum": "Schweizer Unternehmen, die KI-Systeme in der EU in Verkehr bringen, unterliegen der Verordnung. Hochrisiko-Pflichten gelten für eigenständige Systeme (Anhang III) ab 2.12.2027, für KI in regulierten Produkten wie Maschinen (Anhang I) ab 2.8.2028. KMU-Erleichterungen wurden auf kleine Mid-Caps ausgeweitet.",
+   "so_gehts": [
+    "Rolle und Risikostufe dokumentieren",
+    "Transparenzhinweise umsetzen",
+    "Bei Hochrisiko: Qualitätsmanagement, Dokumentation, Konformitätsbewertung planen",
+    "Ggf. EU-Vertreter bestellen"
+   ],
+   "finger_weg": [
+    "Annehmen, Schweizer Sitz schütze vor EU-Pflichten"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q07",
+    "Q29",
+    "Q32",
+    "Q34"
+   ],
+   "datenklassen": [
+    "allgemein",
+    "personendaten"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "it",
+    "industrie"
+   ],
+   "eu_relevant": true,
+   "kurz_einfach": "Sie gelten als Anbieter nach EU-Recht. Prüfen Sie früh, welche Regeln gelten.",
+   "warum_einfach": "Wer KI in die EU verkauft, muss den EU AI Act einhalten. Verbote gelten seit 2025, Hinweispflichten seit August 2026. Strenge Regeln für riskante KI folgen 2027 und 2028.",
+   "beispiel": "Ein Maschinenbauer baut eine KI-Kamera in eine Anlage für Deutschland ein. Er klärt früh, ob sie als Hochrisiko-KI gilt, und plant die Prüfung ein.",
+   "stichworte": [
+    "produkt",
+    "software",
+    "export",
+    "eu",
+    "ai act",
+    "anbieter",
+    "maschine"
+   ],
+   "weiter": "eu-ai-act"
+  },
+  {
+   "id": "F1",
+   "slug": "chef-anruf-zahlung",
+   "titel": "Der «Chef» ruft an und verlangt eine dringende Zahlung. Was tun?",
+   "kategorie": "sicherheit",
+   "ampel": "rot",
+   "kurz": "Nie ohne Rückruf über eine bekannte Nummer und zweite Freigabe zahlen.",
+   "warum": "Das BACS meldet steigende CEO-Betrugsfälle (719 auf 971); KI imitiert Schreibstil und Stimmen, ein Schwyzer Unternehmen verlor mehrere Millionen Franken.",
+   "so_gehts": [
+    "Vier-Augen-Prinzip bei Zahlungen und IBAN-Änderungen",
+    "Rückruf über bekannte Nummer",
+    "Regeln gelten auch für die Geschäftsleitung"
+   ],
+   "finger_weg": [
+    "Ausnahmen wegen Zeitdruck oder Geheimhaltung"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q26"
+   ],
+   "datenklassen": [
+    "bild_stimme"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle",
+    "treuhand",
+    "finanz"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Nie sofort zahlen. Rufen Sie zurück – über die Nummer, die Sie kennen.",
+   "warum_einfach": "Betrüger fälschen heute Stimmen und Mails mit KI. Die Fälle nehmen zu. Eine Firma im Kanton Schwyz verlor Millionen.",
+   "beispiel": "Die Buchhalterin bekommt einen Anruf «vom Chef». Sie legt auf und ruft ihn auf seiner bekannten Nummer zurück.",
+   "stichworte": [
+    "betrug",
+    "ceo-betrug",
+    "chef",
+    "zahlung",
+    "überweisung",
+    "deepfake",
+    "anruf",
+    "iban"
+   ],
+   "weiter": "notfall"
+  },
+  {
+   "id": "F2",
+   "slug": "fuehrung-oeffentlich-video",
+   "titel": "Dürfen wir Videos und Stimmen unserer Geschäftsleitung online stellen?",
+   "kategorie": "sicherheit",
+   "ampel": "gruen",
+   "kurz": "Ja, aber öffentliches Material dient Betrügern als Vorlage für Klone.",
+   "warum": "Laut BACS nutzen Betrüger Daten von Firmenwebsites und Social Media für CEO-Betrug, Stimmimitation und Deepfakes.",
+   "so_gehts": [
+    "Feste Zahlungsregeln: Rückruf über bekannte Nummer und zweite Freigabe",
+    "Mitarbeitende sensibilisieren"
+   ],
+   "finger_weg": [],
+   "recht": [],
+   "quellen": [
+    "Q12",
+    "Q26"
+   ],
+   "datenklassen": [
+    "bild_stimme"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja. Doch Betrüger können so Ihre Stimme fälschen.",
+   "warum_einfach": "Aus Videos im Netz können Betrüger Stimmen nachmachen. Darum braucht es feste Regeln für Zahlungen.",
+   "beispiel": "Eine Firma stellt ein Video mit dem Chef online. Für Zahlungen gilt trotzdem: immer Rückruf und zweite Freigabe.",
+   "stichworte": [
+    "video",
+    "stimme",
+    "geschäftsleitung",
+    "website",
+    "linkedin",
+    "deepfake"
+   ],
+   "weiter": "vorlage:ceo-betrug"
+  },
+  {
+   "id": "A12",
+   "slug": "ideen-brainstorming",
+   "titel": "Darf ich mit KI Ideen sammeln, etwa für Produkte, Namen oder Aktionen?",
+   "kategorie": "daten_tools",
+   "ampel": "gruen",
+   "kurz": "Ja, solange keine Geschäftsgeheimnisse oder Personendaten in die Eingabe gelangen.",
+   "warum": "Ohne Personendaten und Geschäftsgeheimnisse ist das Datenschutzrisiko gering. BACS und EDÖB raten, vor jeder Eingabe zu prüfen, ob solche Daten enthalten sind, und Ergebnisse kritisch zu prüfen.",
+   "so_gehts": [
+    "Aufgabe allgemein beschreiben, ohne interne Zahlen",
+    "Gute Ideen selbst weiterentwickeln",
+    "Neue Namen vor dem Einsatz auf bestehende Marken prüfen"
+   ],
+   "finger_weg": [
+    "Unveröffentlichte Produktpläne in private Konten",
+    "Echte Kundennamen als Beispiele"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q12",
+    "Q11"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja. Ideen sammeln ist eine der besten Aufgaben für KI.",
+   "warum_einfach": "Ohne Namen und ohne Firmengeheimnisse ist das Risiko klein. Prüfen Sie die Ideen selbst. Nicht jede ist gut oder neu.",
+   "beispiel": "Ein Gartenbauer sucht einen Namen für sein neues Abo. Die KI liefert zwanzig Ideen, drei kommen in die engere Wahl.",
+   "stichworte": [
+    "ideen",
+    "brainstorming",
+    "name",
+    "aktion",
+    "kreativ",
+    "chatgpt"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A13",
+   "slug": "oeffentliche-dokumente-zusammenfassen",
+   "titel": "Darf ich öffentliche Dokumente wie Merkblätter oder Gesetze von der KI zusammenfassen lassen?",
+   "kategorie": "daten_tools",
+   "ampel": "gruen",
+   "kurz": "Ja. Öffentliche Dokumente enthalten keine vertraulichen Daten; die Zusammenfassung muss aber geprüft werden.",
+   "warum": "Bei öffentlichen Dokumenten besteht kein Datenschutzrisiko. KI kann aber plausibel klingende Falschangaben machen (Halluzination), etwa bei Fristen; für verbindliche Aussagen gilt das Original.",
+   "so_gehts": [
+    "Für Wichtiges die Originalstelle nachlesen",
+    "Nach Quellen und Artikeln fragen und diese prüfen"
+   ],
+   "finger_weg": [
+    "Fristen oder Beträge ungeprüft übernehmen"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q12",
+    "Q24"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja. Öffentliche Texte dürfen Sie ohne Sorge zusammenfassen lassen.",
+   "warum_einfach": "Darin stehen keine geheimen Daten. Aber die KI irrt sich manchmal, gerade bei Fristen. Für Wichtiges lesen Sie das Original.",
+   "beispiel": "Ein Schreiner lässt sich ein neues Merkblatt zur Arbeitssicherheit in fünf Punkten erklären.",
+   "stichworte": [
+    "zusammenfassen",
+    "zusammenfassung",
+    "merkblatt",
+    "gesetz",
+    "norm",
+    "pdf",
+    "lesen"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A14",
+   "slug": "allgemeine-texte-uebersetzen",
+   "titel": "Darf ich allgemeine Texte wie Website oder Produktblatt mit KI übersetzen?",
+   "kategorie": "daten_tools",
+   "ampel": "gruen",
+   "kurz": "Ja, wenn die Texte keine Personendaten oder Geschäftsgeheimnisse enthalten.",
+   "warum": "Für Texte, die ohnehin veröffentlicht werden, ist das Risiko gering. Bei Gratis-Übersetzern dürfen Anbieter Eingaben teils für eigene Zwecke nutzen; vertrauliche Texte gehören deshalb in eine Business-Version.",
+   "so_gehts": [
+    "Übersetzung von einer sprachkundigen Person gegenlesen lassen",
+    "Fachbegriffe, Zahlen und Preise prüfen"
+   ],
+   "finger_weg": [
+    "Verträge, Kundenbriefe oder Personaldokumente in Gratis-Übersetzer"
+   ],
+   "recht": [],
+   "quellen": [
+    "Q39",
+    "Q12"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja. Öffentliche Texte dürfen Sie mit KI übersetzen.",
+   "warum_einfach": "Was ohnehin im Netz steht, ist nicht geheim. Lassen Sie die Übersetzung aber gegenlesen. Vertrauliche Texte gehören in ein Firmenkonto.",
+   "beispiel": "Ein Hotel übersetzt seine Zimmerbeschreibungen ins Französische. Eine Mitarbeiterin aus der Romandie liest gegen.",
+   "stichworte": [
+    "übersetzen",
+    "übersetzung",
+    "deepl",
+    "website",
+    "französisch",
+    "englisch",
+    "italienisch"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A15",
+   "slug": "code-mit-ki",
+   "titel": "Darf ich mit KI Code schreiben oder erklären lassen?",
+   "kategorie": "daten_tools",
+   "ampel": "gruen",
+   "kurz": "Ja, ohne Zugangsdaten und ohne vertraulichen Quellcode in ungeeigneten Tools.",
+   "warum": "Allgemeine Programmierfragen sind risikoarm. Zugangsdaten gehören nie in ein KI-Tool. Wer geheimen Firmencode in ungeeignete Tools lädt, kann die Treuepflicht verletzen. Generierter Code kann Fehler enthalten.",
+   "so_gehts": [
+    "Passwörter, Schlüssel und Kundendaten vor dem Einfügen entfernen",
+    "Generierten Code testen und prüfen",
+    "Für Firmencode ein Business-Tool ohne Training nutzen"
+   ],
+   "finger_weg": [
+    "Zugangsdaten oder API-Schlüssel im Prompt",
+    "Geheimen Quellcode in private Konten"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 321a OR",
+     "quelle": "Q38"
+    }
+   ],
+   "quellen": [
+    "Q12",
+    "Q38"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle",
+    "it"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja. Lassen Sie aber Passwörter und geheimen Code weg.",
+   "warum_einfach": "Allgemeine Fragen zum Code sind kein Problem. Passwörter gehören nie in ein KI-Tool. Und testen Sie, was die KI schreibt.",
+   "beispiel": "Eine Buchhalterin lässt sich eine Excel-Formel erklären und testet sie an einer Kopie.",
+   "stichworte": [
+    "code",
+    "programmieren",
+    "excel",
+    "formel",
+    "skript",
+    "software",
+    "entwickler",
+    "github copilot"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "B7",
+   "slug": "stelleninserat-entwerfen",
+   "titel": "Darf ich ein Stelleninserat mit KI entwerfen?",
+   "kategorie": "personal",
+   "ampel": "gruen",
+   "kurz": "Ja, ohne Bewerberdaten und mit einer Prüfung des Textes vor der Publikation.",
+   "warum": "Ohne Personendaten besteht kein Datenschutzproblem. KI-Texte können aber einseitige Formulierungen enthalten. Das Gleichstellungsgesetz verbietet schon bei der Anstellung eine Benachteiligung wegen des Geschlechts; die Verantwortung für das Inserat bleibt beim Arbeitgeber.",
+   "so_gehts": [
+    "Text vor der Publikation auf neutrale Formulierungen prüfen",
+    "Anforderungen sachlich und eignungsbezogen halten"
+   ],
+   "finger_weg": [
+    "Daten bisheriger Bewerbender als Vorlage eingeben",
+    "Alters- oder Herkunftsangaben im Inserat"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 3 GlG",
+     "quelle": "Q37"
+    }
+   ],
+   "quellen": [
+    "Q37",
+    "Q25"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle",
+    "hr"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja. Lesen Sie den Text vor der Publikation selbst durch.",
+   "warum_einfach": "Ohne Namen von Bewerbenden ist das kein Problem. Die KI schreibt aber manchmal einseitig, etwa «junges Team». Das sollten Sie streichen.",
+   "beispiel": "Eine Elektrofirma lässt ein Inserat für eine Lehrstelle entwerfen und streicht danach «junges, dynamisches Team».",
+   "stichworte": [
+    "inserat",
+    "stelle",
+    "stelleninserat",
+    "job",
+    "rekrutierung",
+    "hr",
+    "text"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "C10",
+   "slug": "produkt-webtexte",
+   "titel": "Darf ich Produkt- und Webtexte mit KI entwerfen?",
+   "kategorie": "kommunikation",
+   "ampel": "gruen",
+   "kurz": "Ja, wenn eine Person die Fakten prüft, bevor der Text veröffentlicht wird.",
+   "warum": "Irreführende Angaben in der Werbung sind unlauter, unabhängig davon, ob Mensch oder KI sie geschrieben hat. Das Unternehmen bleibt für veröffentlichte Inhalte verantwortlich. KI-Texte können zudem fremde Formulierungen übernehmen.",
+   "so_gehts": [
+    "Preise, Masse und Eigenschaften gegen das echte Produkt prüfen",
+    "Längere Texte auf Übernahmen aus fremden Quellen prüfen"
+   ],
+   "finger_weg": [
+    "Erfundene Eigenschaften, Auszeichnungen oder Studien"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 3 UWG",
+     "quelle": "Q35"
+    }
+   ],
+   "quellen": [
+    "Q35",
+    "Q22",
+    "Q41"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle",
+    "marketing",
+    "handel"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja. Prüfen Sie die Fakten, bevor der Text online geht.",
+   "warum_einfach": "Falsche Angaben in der Werbung sind verboten, auch wenn die KI sie erfunden hat. Sie bleiben verantwortlich für das, was Sie veröffentlichen.",
+   "beispiel": "Ein Onlineshop lässt Texte für 50 Gartenstühle schreiben. Eine Mitarbeiterin prüft Masse und Material.",
+   "stichworte": [
+    "produkttext",
+    "webtext",
+    "website",
+    "shop",
+    "beschreibung",
+    "seo",
+    "text"
+   ],
+   "weiter": "tool"
+  }
+ ]
+}

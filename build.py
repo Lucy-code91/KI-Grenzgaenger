@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 from datencheck import pruefen
+from grenzgaenger.karten import pruefen_inhalte
 from grenzgaenger.data import DATEN_DATEI, DOCS_DIR
 from grenzgaenger.site import BuildFehler, bauen
 
@@ -29,6 +30,11 @@ def build(still_pruefen: bool = False) -> bool:
         if still_pruefen:
             pruefen(DATEN_DATEI)  # Fehler doch anzeigen
         print("Build abgebrochen: Daten enthalten Fehler (siehe oben).")
+        return False
+    if not pruefen_inhalte(ausgabe=ausgabe):
+        if still_pruefen:
+            pruefen_inhalte()
+        print("Build abgebrochen: Szenario-Karten oder Wissensdaten enthalten Fehler (siehe oben).")
         return False
     try:
         bauen(ZIEL)

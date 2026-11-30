@@ -1,54 +1,63 @@
 {% extends "base.html" %}
-{% block title %}Über das Projekt{% endblock %}
-{% block description %}Was der KI-Grenzgänger ist, wie die Tools bewertet werden, wie vollständig die Daten sind – und wie Sie Fehler melden können.{% endblock %}
+{% from "_makros.html" import brot with context %}
+{% block title %}Über uns: unabhängig, geprüft, nachvollziehbar{% endblock %}
+{% block description %}Wer hinter dem KI-Grenzgänger steht, wie wir Inhalte prüfen, welche Quellen zählen, was neu ist – und wie Sie Fehler melden können.{% endblock %}
 {% block content %}
-<div class="wrap narrow prosa">
-  <p class="eyebrow">Über das Projekt</p>
-  <h1>Ein unabhängiger Wegweiser, kein Verkaufsportal</h1>
-  <p class="lead">Der KI-Grenzgänger hilft Schweizer KMU bei einer einfachen Frage: Welche KI-Tools darf ich mit meinen Firmendaten nutzen – und wo landen diese Daten?</p>
-
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Über uns", "")]) }}
+    <h1>Ein unabhängiger Wegweiser, kein Verkaufsportal</h1>
+    <p class="lead">Der KI-Grenzgänger beantwortet zwei Fragen für Schweizer KMU: Was darf ich mit KI – und welches Tool passt zu meinen Daten?</p>
+  </div>
+</div>
+<div class="wrap schmal inhalt prosa">
   <section>
     <h2>Wer steht dahinter?</h2>
-    <ul>
+    <ul class="haken">
       <li>Ein unabhängiges Projekt. Kein Anbieter bezahlt für die Aufnahme oder für eine Bewertung.</li>
-      <li>Keine Werbung, keine Affiliate-Links, kein Tracking. Die Website lädt keine Schriften oder Skripte von Dritten.</li>
-      <li>Der Quellcode und alle Daten sind öffentlich auf GitHub einsehbar{% if repo_url %}: <a href="{{ repo_url }}" target="_blank" rel="noopener">zum Repository</a>{% endif %}. Jede Änderung ist dort nachvollziehbar.</li>
+      <li>Keine Werbung, keine Affiliate-Links, kein Tracking. Die Website lädt keine Schriften oder Skripte von Dritten. Ihr Profil und Ihr Fortschritt im Starter-Plan bleiben in Ihrem Browser.</li>
+      <li>Quellcode und alle Daten sind öffentlich{% if repo_url %} auf <a href="{{ repo_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}. Jede Änderung ist dort nachvollziehbar.</li>
     </ul>
   </section>
 
-  <section>
-    <h2>Wie bewertet wird</h2>
-    <p>Jedes Tool erhält zwei Ampeln: eine für <strong>Personendaten</strong> und eine für das <strong>Berufsgeheimnis</strong>. Wo die Kanzlei VISCHER ein Tool rechtlich bewertet hat, übernehmen wir diese Bewertung («VISCHER-geprüft»). Alle anderen Ampeln sind eine eigene Einordnung auf Basis öffentlicher Anbieterangaben. Jeder Steckbrief nennt seine Quellen.</p>
-    <p><a href="{{ url('grundlagen/') }}">Ampeln und Leistungsstufen im Detail</a></p>
+  <section id="methode">
+    <h2>Wie wir prüfen</h2>
+    <ol class="regel-liste">
+      <li><h3>Behörde vor Kanzlei vor Medien</h3><p>Jede Antwort stützt sich auf mindestens eine Primärquelle – Behörde oder Gesetz. Kanzleien, Studien und Fachmedien ergänzen. Von {{ quellen_anzahl }} Quellen sind {{ primaer_anzahl }} Behörden, Gesetze oder EU-Stellen.</p></li>
+      <li><h3>Jede Aussage mit Datum</h3><p>Alle Quellen wurden am {{ karten_stand|datum }} aufgerufen und gelesen. Die nächste Prüfung ist für {{ naechste_pruefung|monat }} geplant.</p></li>
+      <li><h3>Widersprüche offen zeigen</h3><p>Nennen zwei Behörden unterschiedliche Termine, schreiben wir beide hin – und welchem wir folgen.</p></li>
+      <li><h3>Verständlich schreiben</h3><p>Höchstens 15 Wörter pro Satz, Alltagswort vor Fachbegriff. Wir messen das mit der Wiener Sachtextformel (4 = sehr leicht, 15 = sehr schwer): Die Kurzantworten liegen im Schnitt bei {{ wstf.kurz_einfach|string|replace('.', ',') }}, die Begründungen bei {{ wstf.warum_einfach|string|replace('.', ',') }}. Die Fachfassung für Juristinnen steht auf jeder Karte unter «Für Fachleute».</p></li>
+      <li><h3>Tools: zwei Ampeln, offen markierte Lücken</h3><p>{{ daten_geprueft }} von {{ daten_anzahl }} Tools sind vollständig belegt. Fehlende Angaben sind mit <span class="chip chip-o">noch offen</span> markiert. <a href="{{ url('grundlagen/') }}">So bewerten wir Tools</a></p></li>
+    </ol>
   </section>
 
   <section>
-    <h2>Wie vollständig sind die Daten?</h2>
-    <p><strong>{{ daten_geprueft }} von {{ daten_anzahl }} Tools</strong> sind vollständig belegt. Bei den übrigen sind einzelne Angaben öffentlich nicht dokumentiert – sie sind im Steckbrief mit <span class="chip chip-o">noch offen</span> markiert und sollten vor einem Einsatz beim Anbieter nachgefragt werden.</p>
-    <p>Datenstand: {{ daten_stand|datum }}. Anbieter ändern Verträge und Rechenzentren laufend; massgeblich ist immer der Vertrag am Tag der Unterzeichnung.</p>
+    <h2>Was ist neu?</h2>
+    <ul class="liste">
+      {% for n in neuigkeiten %}<li style="padding:.9rem 0"><b>{{ n.datum|datum }}</b> – {{ n.text }}</li>{% endfor %}
+    </ul>
   </section>
 
   <section id="fehler">
     <h2>Fehler gefunden?</h2>
-    <p>Eine Angabe ist falsch, veraltet oder ein Tool fehlt? Melden Sie es – auch Anbieter sind ausdrücklich willkommen. Am besten mit einer Quelle (Link auf Vertrag, Datenschutzerklärung oder Dokumentation).</p>
+    <p>Eine Angabe ist falsch, veraltet, oder es fehlt eine Frage oder ein Tool? Melden Sie es – auch Anbieter sind ausdrücklich willkommen. Am besten mit einer Quelle.</p>
     {% if repo_url %}
-    <p><a class="btn btn-p" href="{{ repo_url }}/issues/new?template=fehler-melden.yml" target="_blank" rel="noopener">{{ icon("github", 16) }} Fehler auf GitHub melden</a></p>
+    <p><a class="btn btn-p" href="{{ repo_url }}/issues/new?template=fehler-melden.yml" target="_blank" rel="noopener">{{ icon("github", 18) }} Fehler auf GitHub melden</a></p>
     <p class="muted klein">Dafür braucht es ein kostenloses GitHub-Konto. Meldungen sind öffentlich sichtbar.</p>
     {% else %}
-    {# Nur in der lokalen Vorschau ohne GitHub-Remote: online setzt der Workflow die Repo-Adresse #}
     <p class="muted">Fehler können als Issue im GitHub-Repository gemeldet werden. (Der Link erscheint, sobald das Repository auf GitHub verbunden ist.)</p>
     {% endif %}
   </section>
 
   <section>
     <h2>Weiterverwenden und teilen</h2>
-    <p>Texte und Daten stehen unter der Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>: Sie dürfen sie frei teilen, zitieren und weiterverwenden – auch kommerziell –, solange Sie die Quelle nennen, z.B. «Quelle: KI-Grenzgänger»{% if site_url %} mit Link auf {{ site_url }}{% endif %}.</p>
+    <p>Texte und Daten stehen unter der Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>: Sie dürfen sie frei teilen, zitieren und weiterverwenden – auch kommerziell und in Ihren Schulungen –, solange Sie die Quelle nennen, z. B. «Quelle: KI-Grenzgänger»{% if site_url %} mit Link auf {{ site_url }}{% endif %}. Jede Frage hat eine feste Adresse, die Sie verlinken können.</p>
   </section>
 
-  <section class="cta-box">
-    <h2>Keine Rechtsberatung</h2>
-    <p>{{ daten_hinweis }} Für einen konkreten Einsatz mit Personendaten oder Berufsgeheimnissen lohnt sich eine Prüfung durch eine Fachperson.</p>
-    <a class="btn btn-g" href="{{ url() }}">Zum Berater</a>
+  <section class="flaeche" style="padding:1.75rem 1.9rem">
+    <h2 style="margin-top:0;font-size:1.4rem">Keine Rechtsberatung</h2>
+    <p>{{ daten_hinweis }} Unsere Antworten sind eine redaktionelle Einschätzung. Für einen konkreten Einsatz mit heiklen Daten lohnt sich eine Prüfung durch eine Fachperson.</p>
+    <a class="pfeil-link" href="{{ url('absichern/fachperson/') }}">Wann brauche ich eine Fachperson? {{ icon("arrow", 15) }}</a>
   </section>
 </div>
 {% endblock %}

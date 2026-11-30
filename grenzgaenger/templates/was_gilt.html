@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, stand, qrefs, kampel with context %}
+{% block title %}Was gilt für KI in der Schweiz? Zwölf Rechtsgebiete erklärt{% endblock %}
+{% block description %}Datenschutz, Daten im Ausland, Berufsgeheimnis, Arbeitsrecht, Gespräche aufnehmen, Urheberrecht, Werbung, Deepfakes, Haftung, Diskriminierung, Branchenregeln und Betrug – je in 30 Sekunden.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Wissen", "wissen/"), ("Was gilt", "")]) }}
+    <h1>Was gilt heute für KI?</h1>
+    <p class="lead">Die Schweiz hat noch kein KI-Gesetz. Trotzdem ist KI nicht ungeregelt: Diese zwölf Rechtsgebiete gelten schon heute. Jedes beginnt mit dem Wichtigsten in 30 Sekunden.</p>
+    <nav class="rg-index chips" aria-label="Rechtsgebiete">{% for g in gebiete %}<a class="chip chip-f" href="#{{ g.id }}">{{ icon(g.icon, 13) }}{{ g.titel }}</a>{% endfor %}</nav>
+    {{ stand() }}
+  </div>
+</div>
+<div class="wrap inhalt schmal" style="max-width:980px">
+  {% for g in gebiete %}
+  <section class="rg" id="{{ g.id }}">
+    <div class="rg-kopf">{{ icon(g.icon, 28) }}<h2>{{ g.titel }}</h2></div>
+    <div class="dreissig"><b>Das Wichtigste in 30 Sekunden</b><p>{{ g.kurz|gl }}</p></div>
+    <div class="rg-grid">
+      <div>
+        <h3>Das heisst für Sie</h3>
+        <ul class="haken">{% for p in g.punkte %}<li>{{ p|gl }}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        {% if g.karten_k %}
+        <h3>Passende Fragen</h3>
+        <ul class="mini-liste">{% for k in g.karten_k %}<li><a href="{{ url(k.pfad) }}">{{ kampel(k.ampel) }}<span>{{ k.titel }}</span></a></li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+    </div>
+    <p class="muster-hinweis" style="margin-top:1rem">
+      {% if g.recht_l %}Rechtsgrundlagen: {% for r in g.recht_l %}<a class="norm" href="{{ r.url }}" target="_blank" rel="noopener">{{ r.norm }}</a> {% endfor %}<br>{% endif %}
+      Quellen: {{ qrefs(g.quellen_q) }}
+    </p>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

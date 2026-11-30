@@ -10,10 +10,61 @@
 <span class="ort ort-{{ t.datenhaltung }}" title="{{ t.dh.kurz }}">{{ icon("pin", 13) }}{{ t.dh.label }}</span>
 {%- endmacro %}
 
-{% macro avatar() -%}
-<div class="av" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 3v3M12 9.5v5M12 18v3M4 12h15M15.5 8.5 19 12l-3.5 3.5" fill="none" stroke-linecap="round" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
-{%- endmacro %}
+{% macro avatar() -%}{%- endmacro %}
 
 {% macro lst(l, kurz=false) -%}
 {% if l.key not in ('na', 'keine') %}<span class="lst lst-{{ l.key }}" title="Leistung: {{ l.label }}{% if l.bedingung %} ({{ l.bedingung }}){% endif %}">{{ icon("spark", 13) }}{{ l.kurz if kurz else l.label }}</span>{% endif %}
+{%- endmacro %}
+
+{# ---------- Szenario-Karten ---------- #}
+
+{# Ampel: klein nur als Zeichen (Bezeichnung für Screenreader und Tooltip), gross oder mit text=true mit Bezeichnung #}
+{% macro kampel(a, gross=false, text=false) -%}
+{% set x = AMPEL_KARTE[a] %}{% if gross or text %}<span class="ka ka-{{ a }}{% if gross %} ka-gross{% endif %}" title="{{ x.lang }}"><i aria-hidden="true">{{ x.zeichen }}</i>{{ x.label }}</span>{% else %}<span class="ka ka-{{ a }} ka-mini" title="{{ x.label }}"><i aria-hidden="true">{{ x.zeichen }}</i><span class="sr">{{ x.label }}:</span></span>{% endif %}
+{%- endmacro %}
+
+{# Eine Frage als aufklappbare Zeile: Ebene 1 sichtbar, Ebene 2 aufklappen, Ebene 3 auf der Kartenseite #}
+{% macro kzeile(k, attrs=true) -%}
+<li class="kz"{% if attrs %} data-id="{{ k.id }}" data-a="{{ k.ampel }}" data-kat="{{ k.kategorie }}" data-b="{{ k.branchen|join(' ') }}" data-d="{{ k.datenklassen|join(' ') }}" data-eu="{{ 1 if k.eu_relevant else 0 }}" data-s="{{ k.suchtext }}"{% endif %}>
+  <details class="kzeile">
+    <summary>
+      {{ kampel(k.ampel) }}
+      <span class="kt">{{ k.titel }}</span>
+      <span class="auf" aria-hidden="true">{{ icon("chev", 20) }}</span>
+    </summary>
+    <div class="kzeile-bd">
+      <p class="kk">{{ k.kurz_einfach }}</p>
+      <p>{{ k.warum_einfach }}</p>
+      <a class="pfeil-link" href="{{ url(k.pfad) }}">Ganze Antwort {{ icon("arrow", 16) }}</a>
+    </div>
+  </details>
+</li>
+{%- endmacro %}
+
+{% macro qliste(quellen) -%}
+<ul class="qliste">
+  {% for q in quellen %}
+  <li><span class="qid">{{ q.id }}</span><span><span class="qtyp{% if q.primaer %} primaer{% endif %}">{{ q.typ_label }}</span><a href="{{ q.url }}" target="_blank" rel="noopener">{{ q.titel }}</a><small>{{ q.herausgeber }}{% if q.datum not in ('laufend', 'o. D.') %} · {% if q.datum|length == 10 %}{{ q.datum|dkurz }}{% else %}{{ q.datum }}{% endif %}{% elif q.datum == 'laufend' %} · laufend aktualisiert{% endif %}{% if q.status == 'js' %} · Seite braucht JavaScript{% endif %}</small></span></li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{# Kurze Quellenangabe im Text: [EDÖB] verlinkt #}
+{% macro qrefs(quellen) -%}
+{% for q in quellen %}<a class="qref" href="{{ q.url }}" target="_blank" rel="noopener" title="{{ q.herausgeber }}: {{ q.titel }}">{{ q.herausgeber.split(' (')[0] }}</a>{% if not loop.last %} {% endif %}{% endfor %}
+{%- endmacro %}
+
+{% macro stand(extra="") -%}
+<p class="stand">Stand {{ karten_stand|datum }}{% if extra %} · {{ extra }}{% endif %}</p>
+{%- endmacro %}
+
+{% macro brot(teile) -%}
+<ol class="brot">
+  <li><a href="{{ url() }}">Start</a></li>
+  {% for text, ziel in teile %}<li>{% if ziel %}<a href="{{ url(ziel) }}">{{ text }}</a>{% else %}<span aria-current="page">{{ text }}</span>{% endif %}</li>{% endfor %}
+</ol>
+{%- endmacro %}
+
+{% macro druck(text="Drucken oder als PDF speichern") -%}
+<button type="button" class="btn btn-s btn-klein no-print nur-js" data-drucken>{{ icon("print", 17) }} {{ text }}</button>
 {%- endmacro %}

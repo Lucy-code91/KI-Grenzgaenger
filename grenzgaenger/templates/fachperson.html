@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, qliste, stand with context %}
+{% block title %}Wann brauche ich eine Fachperson? Anlaufstellen zu KI und Datenschutz{% endblock %}
+{% block description %}Vier Faustregeln, wann Sie bei KI eine Fachperson beiziehen sollten – und welche Stelle wofür zuständig ist: EDÖB, BACS, Polizei, Verbände.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Absichern", "absichern/"), ("Fachperson & Anlaufstellen", "")]) }}
+    <h1>Wann brauche ich eine Fachperson?</h1>
+    <p class="lead">Diese Seite hilft bei den häufigsten Fragen. Sie ersetzt keine Beratung. Ziehen Sie eine Fachperson bei, wenn einer dieser Punkte zutrifft:</p>
+    {{ stand() }}
+  </div>
+</div>
+<div class="wrap schmal inhalt">
+  <ol class="hinweise vier">
+    {% for f in a.faustregel %}<li><p>{{ f|gl }}</p></li>{% endfor %}
+  </ol>
+
+  <section class="abschnitt">
+    <h2>Wer ist wofür zuständig?</h2>
+    <ul class="anlauf">
+      {% for s in a.stellen %}
+      <li>
+        <div><h3>{{ s.name }}</h3>{% if s.url %}<a class="pfeil-link klein" href="{{ s.url }}" target="_blank" rel="noopener">Website {{ icon("external", 14) }}</a>{% endif %}</div>
+        <div><p class="wofuer">{{ s.wofuer }}</p><p>{{ s.details }}</p></div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="muted klein" style="margin-top:1.2rem">{{ a.neutral }}</p>
+  </section>
+
+  <section class="abschnitt">
+    <details class="fachleute">
+      <summary><span>Quellen<small>Abgerufen am {{ karten_stand|datum }}</small></span>{{ icon("chev", 22) }}</summary>
+      {{ qliste(quellen_q) }}
+    </details>
+  </section>
+</div>
+{% endblock %}

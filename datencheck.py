@@ -1,4 +1,5 @@
-"""Prüft docs/ki_tools_verzeichnis.json auf Fehler und Unstimmigkeiten.
+"""Prüft docs/ki_tools_verzeichnis.json sowie die Szenario-Karten, Quellen und Wissensdaten
+(docs/szenario-karten.json, docs/quellen.json, docs/wissen.json) auf Fehler und Unstimmigkeiten.
 
     python datencheck.py          # nur prüfen
     python datencheck.py --fix    # Zähler (meta.anzahl, anzahl_pruefpunkte) automatisch korrigieren
@@ -16,6 +17,7 @@ from datetime import date
 from pathlib import Path
 
 from grenzgaenger.data import DATEN_DATEI, KATEGORIEN, ampel, datenhaltung_key
+from grenzgaenger.karten import pruefen_inhalte
 
 DATENHALTUNG_WERTE = {"CH möglich", "EU/EWR(+CH) möglich", "EU bedingt", "USA/Global", "China", "unklar – prüfen"}
 DATUM = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -147,7 +149,10 @@ def main() -> int:
     parser.add_argument("--fix", action="store_true", help="meta.anzahl und anzahl_pruefpunkte neu berechnen und speichern")
     parser.add_argument("--datei", default=str(DATEN_DATEI))
     args = parser.parse_args()
-    return 0 if pruefen(Path(args.datei), fix=args.fix) else 1
+    ok = pruefen(Path(args.datei), fix=args.fix)
+    print("")
+    ok = pruefen_inhalte() and ok
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

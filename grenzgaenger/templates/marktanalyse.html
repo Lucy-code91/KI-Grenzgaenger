@@ -1,16 +1,18 @@
 {% extends "base.html" %}
-{% block title %}Marktanalyse{% endblock %}
+{% from "_makros.html" import brot with context %}
+{% block title %}Marktanalyse KI-Tools Schweiz & Europa{% endblock %}
 {% block content %}
 <div class="wrap analyse-layout">
   <aside class="toc">
-    <p class="eyebrow">Inhalt</p>
+    <b>Inhalt</b>
     <ul>
       {% for id, titel in toc %}<li><a href="#{{ id }}">{{ titel|safe }}</a></li>{% endfor %}
     </ul>
   </aside>
   <article class="prosa analyse">
-    <p class="eyebrow">Marktanalyse · Stand {{ daten_stand|datum }}</p>
+    {{ brot([("Wissen", "wissen/"), ("Marktanalyse", "")]) }}
     <h1>{{ titel }}</h1>
+    <p class="stand"><span>{{ icon("calendar", 16) }}Datenstand {{ daten_stand|datum }}</span></p>
     {{ inhalt }}
   </article>
 </div>

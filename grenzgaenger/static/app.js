@@ -1,6 +1,7 @@
 // KI-Grenzgänger – statische Seite (GitHub Pages).
-// Berater, Steckbriefe, Grundlagen und Marktanalyse funktionieren ohne JavaScript;
-// das Skript ergänzt Schublade, Filter im Verzeichnis und Suchvorschläge.
+// Alle Seiten funktionieren ohne JavaScript. Das Skript ergänzt: Schublade, Filter (Verzeichnis und Fragen),
+// Suchvorschläge, Glossar-Tooltips, das leichte Profil, den Starter-Plan-Fortschritt, den Richtlinien-Generator,
+// den EU-Fragebaum sowie Drucken und Kopieren. Gespeichert wird nur im Browser (localStorage), nichts geht an Server.
 document.documentElement.classList.add("js");
 
 const ROOT = document.documentElement.dataset.root || "";
@@ -26,7 +27,412 @@ document.addEventListener("DOMContentLoaded", () => {
   initSuche();
   initZurueck();
   initMenu();
+  initGlossar();
+  initProfil();
+  initFragen();
+  initDrucken();
+  initKopieren();
+  initPlan();
+  initGenerator();
+  initEuBaum();
+  initRadar();
+  initBalken();
 });
+
+/* ---------- Speicher (nur im Browser) ---------- */
+const speicher = {
+  lesen(key, vorgabe) { try { return JSON.parse(localStorage.getItem(key)) ?? vorgabe; } catch (_) { return vorgabe; } },
+  schreiben(key, wert) { try { localStorage.setItem(key, JSON.stringify(wert)); } catch (_) { /* privat-Modus */ } },
+  loeschen(key) { try { localStorage.removeItem(key); } catch (_) { /* egal */ } },
+};
+
+/* ---------- Glossar-Tooltips ---------- */
+function initGlossar() {
+  let pop = null, aktiv = null;
+  const zu = () => { if (pop) { pop.remove(); pop = null; } if (aktiv) { aktiv.setAttribute("aria-expanded", "false"); aktiv = null; } };
+  document.querySelectorAll("button.gl").forEach((b) => { b.removeAttribute("title"); b.setAttribute("aria-expanded", "false"); });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button.gl");
+    if (!b) { if (pop && !pop.contains(e.target)) zu(); return; }
+    e.preventDefault();
+    if (aktiv === b) { zu(); return; }
+    zu();
+    aktiv = b;
+    b.setAttribute("aria-expanded", "true");
+    pop = document.createElement("div");
+    pop.className = "gl-pop";
+    pop.setAttribute("role", "tooltip");
+    pop.id = "gl-pop";
+    pop.innerHTML = `<b>${esc(b.dataset.gl)}</b>${esc(b.dataset.erkl)}<br><a href="${ROOT}wissen/glossar/">Zum Glossar</a>`;
+    b.setAttribute("aria-describedby", "gl-pop");
+    document.body.appendChild(pop);
+    const r = b.getBoundingClientRect();
+    const breite = pop.offsetWidth;
+    const links = Math.max(12, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - breite - 12));
+    pop.style.left = links + "px";
+    pop.style.top = (window.scrollY + r.bottom + 8) + "px";
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && aktiv) { const b = aktiv; zu(); b.focus(); } });
+  window.addEventListener("resize", zu);
+}
+
+/* ---------- Leichtes Profil: Branche und Daten, nur im Browser ---------- */
+const PROFIL_KEY = "kig-profil";
+function profilLesen() { return speicher.lesen(PROFIL_KEY, {}); }
+function initProfil() {
+  const dialog = document.getElementById("profil-dialog");
+  const band = document.querySelector("[data-profil-band]");
+  const labels = (() => {
+    const l = { branche: {}, daten: {} };
+    if (dialog) {
+      dialog.querySelectorAll('select[name="branche"] option').forEach((o) => (l.branche[o.value] = o.textContent));
+      dialog.querySelectorAll('select[name="daten"] option').forEach((o) => (l.daten[o.value] = o.textContent));
+    }
+    return l;
+  })();
+  const text = (p) => [p.branche && labels.branche[p.branche], p.daten && labels.daten[p.daten]].filter(Boolean).join(" · ");
+
+  const anzeigen = () => {
+    const p = profilLesen();
+    const t = text(p);
+    if (band) {
+      band.hidden = !t;
+      band.querySelector("[data-profil-text]").textContent = t;
+    }
+    document.querySelectorAll("[data-profil-knopf]").forEach((el) => (el.textContent = t ? "Ihre Sicht ändern" : "Für meine Branche anpassen"));
+    startListe(p, t);
+  };
+  const setzen = (p) => {
+    const sauber = {};
+    if (p.branche) sauber.branche = p.branche;
+    if (p.daten) sauber.daten = p.daten;
+    if (Object.keys(sauber).length) speicher.schreiben(PROFIL_KEY, sauber); else speicher.loeschen(PROFIL_KEY);
+    anzeigen();
+    document.dispatchEvent(new CustomEvent("profil"));
+  };
+  const oeffnen = () => {
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    const p = profilLesen();
+    dialog.querySelector('select[name="branche"]').value = p.branche || "";
+    dialog.querySelector('select[name="daten"]').value = p.daten || "";
+    dialog.showModal();
+  };
+  if (dialog) {
+    dialog.addEventListener("close", () => {
+      if (dialog.returnValue !== "speichern") return;
+      setzen({ branche: dialog.querySelector('select[name="branche"]').value, daten: dialog.querySelector('select[name="daten"]').value });
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-profil-oeffnen], [data-profil-aendern], [data-profil-loeschen], [data-profil-branche], [data-profil-daten]");
+    if (!t) return;
+    if (t.matches("[data-profil-loeschen]")) setzen({});
+    else if (t.matches("[data-profil-branche]")) { setzen({ ...profilLesen(), branche: t.dataset.profilBranche }); bestaetigen(t); }
+    else if (t.matches("[data-profil-daten]")) { setzen({ ...profilLesen(), daten: t.dataset.profilDaten }); bestaetigen(t); }
+    else oeffnen();
+  });
+  const bestaetigen = (t) => { t.textContent = "✓ Gemerkt – oben können Sie es jederzeit ändern"; t.disabled = true; };
+  anzeigen();
+}
+
+// Startseite: Fragen für die gewählte Branche/Daten zuerst
+async function startListe(p, t) {
+  const box = document.querySelector("[data-profil-liste]");
+  if (!box) return;
+  if (!t) { box.hidden = true; return; }
+  let karten;
+  try { karten = await (await fetch(ROOT + "karten.json")).json(); } catch (_) { return; }
+  const rang = { rot: 0, gelb: 1, gruen: 2 };
+  const passend = karten.filter((k) => (!p.branche || k.b.includes(p.branche)) && (!p.daten || k.d.includes(p.daten)));
+  passend.sort((a, b) => (b.b.includes(p.branche) - a.b.includes(p.branche)) || (rang[a.a] - rang[b.a]));
+  const ampel = { gruen: ["✓", "Ja"], gelb: ["!", "Ja, wenn …"], rot: ["✕", "Grundsätzlich nein"] };
+  box.querySelector("[data-profil-liste-titel]").textContent = `Für Ihre Sicht: ${t}`;
+  box.querySelector("[data-profil-ziel]").innerHTML = passend.slice(0, 5).map((k) =>
+    `<li><a class="kzeile-link" href="${ROOT}${k.p}"><span class="ka ka-${k.a}"><i aria-hidden="true">${ampel[k.a][0]}</i>${ampel[k.a][1]}</span><span><span class="kt">${esc(k.t)}</span><span class="kk">${esc(k.k)}</span></span></a></li>`).join("");
+  const q = new URLSearchParams();
+  if (p.branche) q.set("branche", p.branche);
+  if (p.daten) q.set("daten", p.daten);
+  box.querySelector("[data-profil-link]").href = ROOT + "darf-ich/?" + q;
+  box.hidden = !passend.length;
+}
+
+/* ---------- Fragen «Darf ich das?»: Suche und Filter im Browser ---------- */
+function initFragen() {
+  const form = document.getElementById("kfilter");
+  if (!form) return;
+  const zeilen = [...document.querySelectorAll("[data-gruppen] li.kz")];
+  const gruppen = [...document.querySelectorAll("[data-gruppe]")];
+  const top = document.querySelector("[data-top]");
+  const kopf = document.querySelector("[data-treffer-kopf]");
+  const keine = document.querySelector("[data-keine]");
+  const profilHinweis = document.querySelector("[data-profil-filter]");
+  const AMPELN = ["gruen", "gelb", "rot"];
+
+  const ausParams = (p) => ({
+    q: p.get("q") || "", branche: p.get("branche") || "", daten: p.get("daten") || "", kat: p.get("kat") || "",
+    ampel: p.getAll("ampel").filter((a) => AMPELN.includes(a)), eu: p.get("eu") === "1",
+  });
+  const formular = (s) => {
+    form.q.value = s.q; form.branche.value = s.branche; form.daten.value = s.daten; form.kat.value = s.kat;
+    form.querySelectorAll('input[name="ampel"]').forEach((i) => (i.checked = s.ampel.includes(i.value)));
+    form.eu.checked = s.eu;
+  };
+  const ausFormular = () => ausParams(new URLSearchParams(new FormData(form)));
+  const aktiv = (s) => !!(s.q || s.branche || s.daten || s.kat || s.ampel.length || s.eu);
+
+  let s = ausParams(new URLSearchParams(location.search));
+  let ausProfil = false;
+  if (!aktiv(s)) {
+    const p = profilLesen();
+    if (p.branche || p.daten) { s = { ...s, branche: p.branche || "", daten: p.daten || "" }; ausProfil = true; }
+  }
+
+  const zeigen = (url = true) => {
+    const woerter = suchwoerter(s.q);
+    let n = 0;
+    zeilen.forEach((li) => {
+      const d = li.dataset;
+      const ok = (!s.branche || d.b.split(" ").some((b) => b === s.branche || b === "alle"))
+        && (!s.daten || d.d.split(" ").includes(s.daten))
+        && (!s.kat || d.kat === s.kat)
+        && (!s.ampel.length || s.ampel.includes(d.a))
+        && (!s.eu || d.eu === "1")
+        && woerter.every((w) => d.s.includes(w));
+      li.hidden = !ok;
+      if (ok) n++;
+    });
+    // Branchenspezifische Fragen zuerst
+    gruppen.forEach((g) => {
+      const ul = g.querySelector("ul");
+      const items = [...ul.children];
+      items.sort((a, b) => {
+        const sa = s.branche && a.dataset.b.split(" ").includes(s.branche) ? 0 : 1;
+        const sb = s.branche && b.dataset.b.split(" ").includes(s.branche) ? 0 : 1;
+        return sa - sb || items.indexOf(a) - items.indexOf(b);
+      }).forEach((li) => ul.appendChild(li));
+      const sichtbar = items.filter((li) => !li.hidden).length;
+      g.hidden = !sichtbar;
+      g.querySelector("[data-gruppe-n]").textContent = sichtbar;
+    });
+    const a = aktiv(s);
+    if (top) top.hidden = a;
+    kopf.hidden = !a;
+    keine.hidden = n > 0;
+    kopf.querySelector("[data-treffer]").textContent = `${n} ${n === 1 ? "Frage" : "Fragen"}`;
+    profilHinweis.hidden = !ausProfil;
+    if (url) {
+      const p = new URLSearchParams();
+      if (s.q) p.set("q", s.q);
+      if (s.branche) p.set("branche", s.branche);
+      if (s.daten) p.set("daten", s.daten);
+      if (s.kat) p.set("kat", s.kat);
+      s.ampel.forEach((x) => p.append("ampel", x));
+      if (s.eu) p.set("eu", "1");
+      history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
+    }
+  };
+
+  formular(s);
+  const mehr = form.querySelector("[data-mehr-filter]");
+  if (mehr && (s.branche || s.daten || s.kat || s.eu)) mehr.open = true;
+  zeigen(!ausProfil);
+  form.addEventListener("change", () => { s = ausFormular(); ausProfil = false; zeigen(); });
+  let timer;
+  form.q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { s = ausFormular(); ausProfil = false; zeigen(); }, 120); });
+  form.addEventListener("submit", (e) => { e.preventDefault(); s = ausFormular(); zeigen(); });
+  document.querySelectorAll("[data-zuruecksetzen]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    s = ausParams(new URLSearchParams()); ausProfil = false; formular(s); zeigen();
+  }));
+  if (s.q || location.hash === "#suche") form.q.focus();
+  // Eine einzelne Frage per Link aufklappen (#A1)
+  const ziel = location.hash && document.querySelector(`li.kz[data-id="${CSS.escape(location.hash.slice(1))}"] details`);
+  if (ziel) { ziel.open = true; ziel.scrollIntoView(); }
+}
+
+/* ---------- Drucken: vorher alles aufklappen ---------- */
+function initDrucken() {
+  let zu = [];
+  window.addEventListener("beforeprint", () => {
+    zu = [...document.querySelectorAll("details:not([open])")].filter((d) => !d.closest(".no-print"));
+    zu.forEach((d) => (d.open = true));
+  });
+  window.addEventListener("afterprint", () => { zu.forEach((d) => (d.open = false)); zu = []; });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-drucken]")) window.print(); });
+}
+
+/* ---------- Kopieren und Link teilen ---------- */
+async function inZwischenablage(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (_) {
+    const t = document.createElement("textarea");
+    t.value = text; document.body.appendChild(t); t.select();
+    const ok = document.execCommand("copy"); t.remove(); return ok;
+  }
+}
+function quittieren(btn, text) {
+  const alt = btn.innerHTML;
+  btn.classList.add("ok");
+  btn.textContent = text;
+  setTimeout(() => { btn.innerHTML = alt; btn.classList.remove("ok"); }, 1800);
+}
+function initKopieren() {
+  document.addEventListener("click", async (e) => {
+    const k = e.target.closest("[data-kopieren]");
+    if (k) {
+      const quelle = document.querySelector(k.dataset.kopieren);
+      if (quelle && await inZwischenablage(quelle.innerText)) quittieren(k, "✓ Kopiert");
+      return;
+    }
+    const t = e.target.closest("[data-teilen]");
+    if (t) {
+      if (navigator.share && window.matchMedia("(max-width: 700px)").matches) {
+        try { await navigator.share({ title: t.dataset.titel, url: location.href }); } catch (_) { /* abgebrochen */ }
+      } else if (await inZwischenablage(location.href.split("#")[0])) quittieren(t, "✓ Link kopiert");
+    }
+    const alle = e.target.closest("[data-alle-auf]");
+    if (alle) {
+      const ds = [...document.querySelectorAll(alle.dataset.alleAuf)];
+      const auf = !ds.every((d) => d.open);
+      ds.forEach((d) => (d.open = auf));
+      alle.textContent = auf ? "Alle zuklappen" : "Alle aufklappen";
+    }
+  });
+}
+
+/* ---------- Starter-Plan: Fortschritt im Browser ---------- */
+function initPlan() {
+  const plan = document.querySelector("[data-plan]");
+  if (!plan) return;
+  const KEY = "kig-plan";
+  const status = document.querySelector("[data-plan-status]");
+  const boxen = [...plan.querySelectorAll("[data-aufgabe]")];
+  const erledigt = new Set(speicher.lesen(KEY, []));
+  boxen.forEach((b) => (b.checked = erledigt.has(b.dataset.aufgabe)));
+  const aktualisieren = () => {
+    const schritte = [...plan.querySelectorAll("[data-schritt]")];
+    let fertig = 0;
+    schritte.forEach((li, i) => {
+      const bs = [...li.querySelectorAll("[data-aufgabe]")];
+      const ok = bs.length && bs.every((b) => b.checked);
+      li.classList.toggle("erledigt", ok);
+      if (ok) fertig++;
+      const balken = status.querySelectorAll(".fortschritt i")[i];
+      balken.className = ok ? (i === schritte.length - 1 ? "on letzt" : "on") : "";
+    });
+    const n = boxen.filter((b) => b.checked).length;
+    status.querySelector("[data-plan-text]").textContent = fertig === schritte.length
+      ? "Alle fünf Schritte erledigt. Prüfen Sie Ihre Regeln einmal im Jahr."
+      : n ? `${fertig} von ${schritte.length} Schritten erledigt · ${n} von ${boxen.length} Aufgaben abgehakt (nur in diesem Browser gespeichert)`
+        : "Noch nichts abgehakt. Ihr Fortschritt bleibt nur in diesem Browser.";
+  };
+  plan.addEventListener("change", (e) => {
+    const b = e.target.closest("[data-aufgabe]");
+    if (!b) return;
+    if (b.checked) erledigt.add(b.dataset.aufgabe); else erledigt.delete(b.dataset.aufgabe);
+    speicher.schreiben(KEY, [...erledigt]);
+    aktualisieren();
+  });
+  aktualisieren();
+}
+
+/* ---------- KI-Richtlinie zusammenstellen ---------- */
+function initGenerator() {
+  const form = document.getElementById("gen-form");
+  const datenEl = document.getElementById("richtlinie-daten");
+  if (!form || !datenEl) return;
+  const r = JSON.parse(datenEl.textContent);
+  const ausgabe = document.getElementById("gen-text");
+  const geheimFeld = document.querySelector("[data-geheimnis-feld]");
+  const KEY = "kig-richtlinie";
+  const gespeichert = speicher.lesen(KEY, null);
+  if (gespeichert) {
+    ["firma", "tools", "kontakt", "geheimnis_tool"].forEach((f) => { if (gespeichert[f]) form[f].value = gespeichert[f]; });
+    form.querySelectorAll('input[name="modul"]').forEach((i) => (i.checked = (gespeichert.module || []).includes(i.value)));
+  }
+  const heute = new Date().toLocaleDateString("de-CH");
+  let text = "";
+  const bauen = () => {
+    const f = (n, ersatz) => form[n].value.trim() || ersatz;
+    const module = [...form.querySelectorAll('input[name="modul"]:checked')].map((i) => i.value);
+    geheimFeld.hidden = !module.includes("geheimnis");
+    const werte = { "{tools}": f("tools", "[Liste der Tools]"), "{kontakt}": f("kontakt", "[Ansprechperson]"),
+      "{geheimnis_tool}": f("geheimnis_tool", "[Spezialtool]") };
+    const abschnitte = r.abschnitte.filter((a) => (!a.modul || module.includes(a.modul)) && !(a.ohne && module.includes(a.ohne)));
+    const kopf = `KI-Richtlinie der ${f("firma", "[Firma]")}  ·  Version 1 vom ${heute}`;
+    const teile = abschnitte.map((a, i) => `${i + 1}. ${a.titel}\n${a.text.replace(/\{\w+\}/g, (m) => werte[m] ?? m)}`);
+    text = [kopf, ...teile, "—\nErstellt mit dem KI-Grenzgänger (Muster ohne Gewähr, an den Betrieb anpassen)."].join("\n\n");
+    ausgabe.textContent = text;
+    speicher.schreiben(KEY, { firma: form.firma.value, tools: form.tools.value, kontakt: form.kontakt.value,
+      geheimnis_tool: form.geheimnis_tool.value, module });
+  };
+  form.addEventListener("input", bauen);
+  form.addEventListener("change", bauen);
+  document.querySelector("[data-herunterladen]").addEventListener("click", () => {
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "KI-Richtlinie.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  bauen();
+}
+
+/* ---------- Betrifft mich der EU AI Act? ---------- */
+function initEuBaum() {
+  const form = document.getElementById("eu-baum");
+  if (!form) return;
+  const ergebnis = form.querySelector("[data-eu-ergebnis]");
+  const textEl = form.querySelector("[data-eu-text]");
+  const neinText = form.querySelector("[data-eu-nein]").textContent;
+  const fragen = [...form.querySelectorAll("[data-eu-ja]")];
+  fragen.forEach((f) => (f.hidden = true));
+  const auswerten = () => {
+    const daten = new FormData(form);
+    let beantwortet = 0;
+    const ja = [], weiss = [];
+    fragen.forEach((f) => {
+      const id = f.dataset.euJa, v = daten.get(id);
+      f.hidden = v !== "ja" && v !== "weiss";
+      if (v) beantwortet++;
+      if (v === "ja") ja.push(f); else if (v === "weiss") weiss.push(f);
+    });
+    if (beantwortet < fragen.length) { ergebnis.hidden = true; return; }
+    ergebnis.hidden = false;
+    if (!ja.length && !weiss.length) {
+      textEl.innerHTML = `<p><span class="ka ka-gruen"><i aria-hidden="true">✓</i>Kaum betroffen</span></p><p>${esc(neinText)}</p>`;
+    } else {
+      const titel = ja.length ? `<span class="ka ka-gelb"><i aria-hidden="true">!</i>Sie sind betroffen</span>`
+        : `<span class="ka ka-gelb"><i aria-hidden="true">?</i>Klären Sie das</span>`;
+      textEl.innerHTML = `<p>${titel}</p><p>${ja.length ? `Bei ${ja.length} von ${fragen.length} Fragen gelten Pflichten. Die Hinweise stehen jeweils unter der Frage.` : ""}${weiss.length ? ` Bei ${weiss.length} ${weiss.length === 1 ? "Frage" : "Fragen"} sind Sie unsicher – klären Sie das mit Ihrem Team oder einer Fachperson.` : ""}</p><p><a href="${ROOT}absichern/fachperson/">Wann brauche ich eine Fachperson?</a></p>`;
+    }
+  };
+  form.addEventListener("change", auswerten);
+}
+
+/* ---------- Rechts-Radar: nach Schweiz/EU filtern ---------- */
+function initRadar() {
+  const radar = document.querySelector("[data-radar]");
+  if (!radar) return;
+  document.querySelectorAll('input[name="spur"]').forEach((i) => i.addEventListener("change", () => {
+    const v = i.value;
+    radar.querySelectorAll("li").forEach((li) => {
+      const s = li.dataset.spur;
+      li.hidden = !(!v || s === "alle" || s === v || (v === "eu" && s === "int"));
+    });
+  }));
+}
+
+/* ---------- Balken füllen sich beim Scrollen ---------- */
+function initBalken() {
+  const listen = document.querySelectorAll("[data-balken]");
+  if (!listen.length) return;
+  if (!("IntersectionObserver" in window)) { listen.forEach((l) => l.classList.add("sichtbar")); return; }
+  const io = new IntersectionObserver((eintraege) => eintraege.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("sichtbar"); io.unobserve(e.target); }
+  }), { threshold: 0.3 });
+  listen.forEach((l) => io.observe(l));
+}
 
 /* ---------- Menü auf dem Handy ---------- */
 function initMenu() {

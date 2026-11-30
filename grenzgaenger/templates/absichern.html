@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, stand, druck with context %}
+{% block title %}Starter-Plan: KI im Betrieb sicher einführen{% endblock %}
+{% block description %}In fünf Schritten KI im KMU sauber einführen: Tools wählen, Firmenkonten, KI-Regeln, Team schulen, Vorfall-Ablauf. Mit Vorlagen zum Kopieren.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Absichern", "")]) }}
+    <h1>KI im Betrieb sicher einführen</h1>
+    <p class="lead">Fünf Schritte, die meisten in einer Stunde erledigt. Haken Sie ab, was Sie schon haben.</p>
+  </div>
+</div>
+
+<div class="wrap schmal inhalt">
+  <div>
+    <div class="plan-status nur-js" data-plan-status>
+      <div class="fortschritt" aria-hidden="true">{% for s in plan %}<i></i>{% endfor %}</div>
+      <p data-plan-text>Noch nichts abgehakt.</p>
+    </div>
+    <ol class="plan" data-plan>
+      {% for s in plan %}
+      <li id="{{ s.id }}" data-schritt>
+        <div>
+          <h2 class="h3" style="font-size:1.4rem;margin-bottom:.3rem">{{ s.titel }}</h2>
+          <p class="warum">{{ s.warum }}</p>
+          <ul class="aufgaben">
+            {% for a in s.aufgaben %}<li><label><input type="checkbox" data-aufgabe="{{ s.id }}-{{ loop.index }}"><span>{{ a|gl }}</span></label></li>{% endfor %}
+          </ul>
+          <div class="plan-links">{% for l in s.links %}<a class="pfeil-link" href="{{ url(l.ziel) }}">{{ l.text }} {{ icon("arrow", 15) }}</a>{% endfor %}</div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+
+  <section class="abschnitt">
+    <h2>Werkzeuge</h2>
+    <ul class="s-fragen">
+      <li><a href="{{ url('absichern/ki-richtlinie/') }}"><span>KI-Richtlinie zusammenstellen</span>{{ icon("arrow", 18) }}</a></li>
+      <li><a href="{{ url('absichern/vorlagen/') }}"><span>Vorlagen zum Kopieren</span>{{ icon("arrow", 18) }}</a></li>
+      <li><a href="{{ url('absichern/merkblatt/') }}"><span>Merkblatt fürs Team</span>{{ icon("arrow", 18) }}</a></li>
+      <li><a href="{{ url('absichern/notfall/') }}"><span>Notfall-Ablauf</span>{{ icon("arrow", 18) }}</a></li>
+      <li><a href="{{ url('absichern/fachperson/') }}"><span>Wann brauche ich eine Fachperson?</span>{{ icon("arrow", 18) }}</a></li>
+    </ul>
+    <p class="leise no-print">{{ druck("Plan drucken") }}</p>
+  </section>
+</div>
+{% endblock %}

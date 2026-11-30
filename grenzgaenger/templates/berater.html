@@ -1,15 +1,15 @@
 {% extends "base.html" %}
-{% from "_makros.html" import amp, kat, ort, avatar, lst %}
+{% from "_makros.html" import amp, kat, ort, avatar, lst with context %}
 {% block title %}{% if fertig %}KI-Empfehlung: {{ seiten_titel }}{% else %}Welche KI passt zu Ihren Daten?{% endif %}{% endblock %}
 {% block description %}{% if fertig %}{{ seiten_text }}{% else %}{{ super() }}{% endif %}{% endblock %}
-{% block head %}{% if pfad %}<meta name="robots" content="noindex, follow">{% endif %}{% endblock %}
+{% block head %}{% if pfad != "berater/" %}<meta name="robots" content="noindex, follow">{% endif %}{% endblock %}
 {% block body_class %}seite-berater{% endblock %}
 {% block content %}
 <div class="vb-main">
-  <section class="vb-welcome{% if pfad %} kompakt{% endif %}">
-    {% if not pfad %}<div class="logo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v3M12 9.5v5M12 18v3M4 12h15M15.5 8.5 19 12l-3.5 3.5" fill="none" stroke-linecap="round" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></div>{% endif %}
+  <section class="vb-welcome{% if pfad != "berater/" %} kompakt{% endif %}">
+    <ol class="brot"><li><a href="{{ url() }}">Start</a></li><li>{% if pfad != "berater/" %}<a href="{{ url('berater/') }}">Tool-Berater</a>{% else %}<span aria-current="page">Tool-Berater</span>{% endif %}</li></ol>
     <h1>Welche KI passt zu Ihren Daten?</h1>
-    {% if not pfad %}<p>Drei Fragen – dann zeige ich passende Tools.</p>{% endif %}
+    {% if pfad == "berater/" %}<p>Drei Fragen – dann zeigen wir passende Tools mit Begründung. Unsicher bei Ihren Daten? <a href="{{ url('daten-einordnen/') }}">Zuerst einordnen</a>.</p>{% endif %}
     <p class="vb-meta">{{ daten_anzahl }} Tools · unabhängig · Stand {{ daten_stand|datum }}</p>
   </section>
 
@@ -91,9 +91,9 @@
       {% endif %}
 
       {% if sens == "bg" %}
-      <div class="vb-tip"><b>Mein Hinweis:</b> Bei Berufsgeheimnissen braucht es fast immer eine Zusatzvereinbarung mit dem Anbieter, und die Websuche sollte ausgeschaltet sein. <a href="{{ url('grundlagen/') }}#berufsgeheimnis">Mehr erfahren</a></div>
+      <div class="vb-tip"><b>Mein Hinweis:</b> Bei Berufsgeheimnissen braucht es fast immer eine Zusatzvereinbarung mit dem Anbieter, und die Websuche sollte ausgeschaltet sein. <a href="{{ url('wissen/was-gilt/') }}#berufsgeheimnis">Mehr erfahren</a></div>
       {% elif sens == "pd" %}
-      <div class="vb-tip"><b>Mein Hinweis:</b> Schliessen Sie mit dem Anbieter einen Auftragsverarbeitungsvertrag (AVV) ab und verwenden Sie nie die Gratis-Version für Kundendaten.</div>
+      <div class="vb-tip"><b>Mein Hinweis:</b> Schliessen Sie mit dem Anbieter einen Auftragsbearbeitungsvertrag (AVV) ab und verwenden Sie nie die Gratis-Version für Kundendaten. <a href="{{ url('absichern/vorlagen/') }}#checkliste-tool">Checkliste für den Vertrag</a></div>
       {% endif %}
       {% endif %}
     </div>
@@ -126,13 +126,13 @@
 <form class="vb-comp" action="{{ url('verzeichnis/') }}" method="get" role="search">
   <div class="vb-comp-in">
     <div class="vb-sugg" id="vb-sugg" hidden></div>
+    <label class="vb-lab" for="vb-q">Kennen Sie schon ein Tool?</label>
     <div class="vb-box">
-      <label class="sr" for="vb-q">Tool suchen</label>
-      <input id="vb-q" name="q" placeholder="Kennen Sie schon ein Tool? Name eingeben, z.B. «Copilot» oder «Mistral»" autocomplete="off">
+      <input id="vb-q" name="q" placeholder="Name eingeben, z. B. «Copilot» oder «Mistral»" autocomplete="off">
       <button class="send" type="submit" aria-label="Suchen">{{ icon("up", 18) }}</button>
     </div>
-    <div class="vb-note">Redaktionelle Einschätzung, keine Rechtsberatung · Datenstand {{ daten_stand|datum }} · <a href="{{ url('ueber/') }}">Über das Projekt</a></div>
+    <div class="vb-note">Redaktionelle Einschätzung, keine Rechtsberatung · Datenstand {{ daten_stand|datum }} · <a href="{{ url('grundlagen/') }}">So bewerten wir Tools</a></div>
   </div>
 </form>
 {% endblock %}
-{% block footer %}{% endblock %}
+

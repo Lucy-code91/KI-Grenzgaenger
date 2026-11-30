@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_makros.html" import kampel, kzeile, brot with context %}
+{% block title %}Darf ich das? {{ anzahl }} Fragen zu KI im Betrieb{% endblock %}
+{% block description %}{{ anzahl }} Alltagsfragen von Schweizer KMU zu KI – mit Ampel, Antwort in einem Satz, Beispiel und Quellen. Filter nach Branche und Daten.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Darf ich das?", "")]) }}
+    <h1>Darf ich das?</h1>
+    <p class="lead">{{ anzahl }} Fragen aus dem Alltag. Tippen Sie auf eine Frage für die Antwort.</p>
+
+    <form class="filterleiste" id="kfilter" action="./" method="get" role="search">
+      <div class="suche-gross" id="suche">
+        {{ icon("search", 22) }}
+        <label class="sr" for="kq">Frage suchen</label>
+        <input id="kq" name="q" type="search" placeholder="Stichwort, z. B. Bewerbung" autocomplete="off">
+        <button class="btn btn-p js-weg" type="submit">Suchen</button>
+      </div>
+      <div class="filter-reihe">
+        <fieldset class="schalter" aria-label="Ampel">
+          <label><input type="checkbox" name="ampel" value="gruen"><span class="dot dot-gruen"></span>Ja</label>
+          <label><input type="checkbox" name="ampel" value="gelb"><span class="dot dot-gelb"></span>Ja, wenn …</label>
+          <label><input type="checkbox" name="ampel" value="rot"><span class="dot dot-rot"></span>Nein</label>
+        </fieldset>
+        <details class="mehr-filter" data-mehr-filter>
+          <summary>{{ icon("chev", 16) }} Mehr Filter</summary>
+          <div class="filter-reihe">
+            <label class="feld">Branche
+              <select name="branche"><option value="">Alle Branchen</option>{% for b, l in branchen %}<option value="{{ b }}">{{ l }}</option>{% endfor %}</select>
+            </label>
+            <label class="feld">Ihre Daten
+              <select name="daten"><option value="">Alle Daten</option>{% for d, l in datenklassen %}<option value="{{ d }}">{{ l }}</option>{% endfor %}</select>
+            </label>
+            <label class="feld">Thema
+              <select name="kat"><option value="">Alle Themen</option>{% for k, l in kategorien %}<option value="{{ k }}">{{ l }}</option>{% endfor %}</select>
+            </label>
+            <label class="check-feld"><input type="checkbox" name="eu" value="1"> Nur mit EU-Bezug</label>
+          </div>
+        </details>
+        <button type="submit" class="btn btn-s btn-klein js-weg">Filtern</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="wrap schmal inhalt">
+  <div class="treffer-kopf" data-treffer-kopf hidden>
+    <h2 data-treffer></h2>
+    <div class="btns"><span class="profil-hinweis muted" data-profil-filter hidden>Vorgefiltert nach Ihrer Sicht.</span><a class="btn btn-t" href="./" data-zuruecksetzen>{{ icon("x", 16) }} Zurücksetzen</a></div>
+  </div>
+  <p class="keine-treffer" data-keine hidden>Keine Frage passt. <a href="./" data-zuruecksetzen>Zurücksetzen</a> oder <a href="{{ url('absichern/fachperson/') }}">eine Fachperson fragen</a>.</p>
+
+  <div data-gruppen>
+    {% for g in gruppen %}
+    <section class="kgruppe" data-gruppe="{{ g.id }}" id="{{ g.id|replace('_', '-') }}">
+      <h2>{{ g.label }} <small data-gruppe-n>{{ g.karten|length }}</small></h2>
+      <ul class="kliste">{% for k in g.karten %}{{ kzeile(k) }}{% endfor %}</ul>
+    </section>
+    {% endfor %}
+  </div>
+
+  <p class="leise">Ihre Frage fehlt? {% if repo_url %}<a href="{{ repo_url }}/issues/new?template=fehler-melden.yml&amp;title={{ 'Neue Frage: '|urlencode }}" target="_blank" rel="noopener">Schlagen Sie sie vor.</a>{% else %}<a href="{{ url('ueber/') }}#fehler">Schlagen Sie sie vor.</a>{% endif %}</p>
+</div>
+{% endblock %}

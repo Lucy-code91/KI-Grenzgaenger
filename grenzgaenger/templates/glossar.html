@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, stand with context %}
+{% block title %}Glossar: KI und Datenschutz verständlich erklärt{% endblock %}
+{% block description %}Fachbegriffe zu KI und Datenschutz in einem Satz erklärt: AVV, DSFA, Abuse Monitoring, Berufsgeheimnis, CLOUD Act, Hochrisiko-KI und mehr.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Wissen", "wissen/"), ("Glossar", "")]) }}
+    <h1>Glossar</h1>
+    <p class="lead">Fachbegriffe in einem Satz erklärt. Auf allen Seiten sind sie gepunktet unterstrichen – antippen genügt.</p>
+    {% set buchstaben = [] %}{% for g in glossar %}{% set b = g.begriff[0]|upper %}{% if b not in buchstaben %}{% set _ = buchstaben.append(b) %}{% endif %}{% endfor %}
+    <nav class="alphabet" aria-label="Nach Anfangsbuchstabe">{% for b in buchstaben %}<a href="#b-{{ b }}">{{ b }}</a>{% endfor %}</nav>
+    {{ stand() }}
+  </div>
+</div>
+<div class="wrap schmal inhalt">
+  <dl class="glossar">
+    {% for g in glossar %}{% set b = g.begriff[0]|upper %}
+    <div id="{{ anker(g.begriff) }}">
+      {% if loop.first or glossar[loop.index0 - 1].begriff[0]|upper != b %}<span id="b-{{ b }}" class="sr"></span>{% endif %}
+      <dt>{{ g.begriff }}</dt>
+      <dd>{{ g.kurz }}{% if g.quelle %} <a class="qref" href="{{ quellen_d[g.quelle].url }}" target="_blank" rel="noopener" title="{{ quellen_d[g.quelle].titel }}">{{ quellen_d[g.quelle].herausgeber.split(' (')[0] }}</a>{% endif %}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</div>
+{% endblock %}

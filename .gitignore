@@ -4,3 +4,5 @@ __pycache__/
 _site/
 .env
 design/design-auswahl.html
+
+privat docs/

@@ -1,12 +1,15 @@
 # KI-Grenzgänger
 
-**Welche KI geht mit Ihren Firmendaten über die Grenze?**
+**Was darf ich mit KI? Klare Antworten für Schweizer KMU.**
 
-![KI-Grenzgänger – Welche KI geht mit Ihren Firmendaten über die Grenze?](grenzgaenger/static/og-bild.png)
+![KI-Grenzgänger – Was darf ich mit KI?](grenzgaenger/static/og-bild.png)
 
-Über 100 KI-Tools aus der Schweiz, Europa und den USA, eingeordnet nach zwei Fragen:
-**Wo liegen die Daten?** und **Darf ich Kunden- oder Personendaten eingeben?**
-Drei Fragen im Berater genügen, dann gibt es eine Empfehlung mit Begründung.
+Der One-Stop-Shop für KMU, die KI sicher nutzen wollen:
+
+- **Darf ich das?** – 49 Alltagsfragen mit Ampel, Antwort in einem Satz, Beispiel, «So geht's / Finger weg» und Quellen
+- **Tools** – über 100 KI-Tools, eingeordnet nach Datenort und Datenschutz; Berater in drei Fragen
+- **Absichern** – Starter-Plan in fünf Schritten, KI-Richtlinie zum Ausfüllen, Vorlagen, Merkblatt, Notfall-Ablauf
+- **Wissen** – Rechtsgebiete, Rechts-Radar, EU-AI-Act-Fragebaum, Mythen, Zahlen, Glossar, Quellen
 
 - Unabhängig: keine Werbung, keine Affiliate-Links, kein Tracking
 - Ampeln für Personendaten und Berufsgeheimnis, mit Quellen in jedem Steckbrief
@@ -47,23 +50,53 @@ Bei eigener Domain `GRENZGAENGER_SITE_URL` im Workflow fest eintragen. Lokal sin
 
 ### Seiten
 
+Navigation mit fünf Punkten: **Fragen · Tools · Absichern · Wissen · Über uns**. Die Startseite folgt der Storyline
+Beruhigen → Einordnen → Antworten → Handeln → Absichern → Dranbleiben und bietet drei Türen
+(konkrete Frage · passendes Tool · Betrieb absichern).
+
 | Seite | Inhalt |
 | --- | --- |
-| `/` – **Berater** | Drei Fragen (Datenart, Datenort, Einsatzzweck) → bis zu drei Empfehlungen. Fallen Leistung und Datenschutz auseinander: «Beste Leistung», «Bester Datenschutz», «Guter Kompromiss». Erfüllt ein Tool beides: «Beste Wahl» + «Ebenfalls passend». Jede Kombination ist eine eigene Seite mit eigener Vorschau, z.B. `/berater/personendaten/europa/chat/`. |
+| `/` | Startseite: Leitsatz, drei Türen, fünf Fragen vor jedem KI-Einsatz, häufigste Fragen, Starter-Plan, Radar |
+| `/darf-ich/` | Alle Szenario-Karten mit Suche und Filtern (Branche, Daten, Thema, Ampel, EU). Filter in der Adresse (`?branche=gesundheit&daten=berufsgeheimnis`). |
+| `/darf-ich/<slug>/` | Eine Karte in drei Ebenen: Ampel + ein Satz · Warum, Beispiel, So geht's / Finger weg · «Für Fachleute» mit Fachfassung, Artikeln, Quellen. Genau ein nächster Schritt. |
+| `/daten-einordnen/` | Helfer «Welche Daten habe ich?» (Ja/Nein-Fragen → Datenklasse), funktioniert ohne JavaScript |
+| `/branchen/`, `/branchen/<id>/` | 14 Branchen-Einstiege: drei Hinweise, passende Karten, passender Berater-Pfad |
+| `/absichern/` | Starter-Plan (Fortschritt nur im Browser gespeichert), dazu `ki-richtlinie/` (Generator), `vorlagen/`, `merkblatt/`, `notfall/`, `fachperson/` |
+| `/wissen/` | Kernbotschaften, dazu `was-gilt/`, `was-kommt/`, `eu-ai-act/`, `mythen/`, `zahlen/`, `glossar/`, `quellen/` |
+| `/berater/` – **Berater** | Drei Fragen (Datenart, Datenort, Einsatzzweck) → bis zu drei Empfehlungen. Fallen Leistung und Datenschutz auseinander: «Beste Leistung», «Bester Datenschutz», «Guter Kompromiss». Erfüllt ein Tool beides: «Beste Wahl» + «Ebenfalls passend». Jede Kombination ist eine eigene Seite mit eigener Vorschau, z.B. `/berater/personendaten/europa/chat/`. |
 | `/verzeichnis/` | Alle Tools mit Filtern und Sortierung. Filter stehen in der Adresse (`?sens=pd&ort=ch`). |
 | `/tool/<id>/` | Steckbrief, mit Link «Fehler melden». Zusätzlich `steckbrief.html` als Fragment für die seitliche Schublade. |
-| `/grundlagen/` | Faustregeln, Ampel-Erklärung, Glossar |
+| `/grundlagen/` | So bewerten wir Tools: Faustregeln, Ampeln, Leistungsstufen |
 | `/marktanalyse/` | Die Marktanalyse aus `docs/Marktanalyse*.md` |
-| `/ueber/` | Über das Projekt, Vollständigkeit der Daten, Fehler melden, Lizenz |
+| `/ueber/` | Vertrauensseite: wer, wie geprüft (Quellenhierarchie, Verständlichkeit), was neu ist, Fehler melden, Lizenz |
 
-**Die Berater-Adressen nicht mehr umbenennen** (`PFAD_NAMEN` in `grenzgaenger/site.py`) – sie stehen in geteilten Links.
+**Leichtes Profil:** Branche und Datenart lassen sich freiwillig wählen («Ihre Sicht»). Gespeichert wird nur im
+Browser (localStorage) – kein Konto, kein Server, kein Tracking.
+
+**Die Berater-Adressen nicht mehr umbenennen** (`PFAD_NAMEN` in `grenzgaenger/site.py`) – sie stehen in geteilten Links. Die Berater-Startseite liegt seit dem Ausbau unter `/berater/`; die Startseite `/` ist neu der Einstieg mit den drei Türen.
 
 ### Daten aktualisieren
 
-Alle Inhalte kommen aus `docs/ki_tools_verzeichnis.json` und `docs/Marktanalyse*.md`.
+Alle Inhalte kommen aus `docs/`:
+
+| Datei | Inhalt |
+| --- | --- |
+| `docs/ki_tools_verzeichnis.json` | Tool-Verzeichnis |
+| `docs/szenario-karten.json` | Szenario-Karten «Darf ich das?» und Taxonomie (Branchen, Datenklassen, Kategorien) |
+| `docs/quellen.json` | Zentrales Quellenverzeichnis (Q-IDs) mit Typ und Prüfstatus |
+| `docs/wissen.json` | Texte für Startseite, Wissen, Absichern, Branchen, Daten-Helfer, Glossar, Zeitleiste, Zahlen |
+| `docs/Marktanalyse*.md` | Marktanalyse |
+
+**Szenario-Karten pflegen:** Jede Karte hat eine Fachfassung (`kurz`, `warum`) und eine einfache Fassung
+(`kurz_einfach`, `warum_einfach`, `beispiel`). Für die einfache Fassung gelten die Schreibregeln: höchstens
+15 Wörter pro Satz, Alltagswort zuerst, «Sie»-Anrede. Der Build misst sie mit der 1. Wiener Sachtextformel
+(Ziel ≤ 7 bzw. ≤ 9) und meldet Ausreisser. `weiter` bestimmt den einen nächsten Schritt
+(`tool`, `richtlinie`, `notfall`, `fachperson`, `eu-ai-act` oder `vorlage:<id>`). Jede Quelle braucht einen Eintrag in
+`docs/quellen.json`. **Die Adresse (`slug`) einer veröffentlichten Karte nicht mehr ändern** – sie steht in geteilten Links.
 
 - Mit Claude Code: Skill **`/ki-daten-aktualisieren`** (`.claude/skills/ki-daten-aktualisieren/SKILL.md`).
-- Danach immer prüfen: `.venv\Scripts\python datencheck.py --fix`
+- Danach immer prüfen: `.venv\Scripts\python datencheck.py --fix` (prüft auch Karten, Quellen und Wissensdaten:
+  unbekannte Quellen, Karten-Verweise, Branchen oder Datenklassen brechen den Build ab)
 
 ### Marktanalyse schreiben
 
@@ -81,8 +114,9 @@ Normales Markdown (Tabellen erlaubt; `## Überschriften` bilden das Inhaltsverze
 docs/                     Daten (JSON) und Marktanalyse (Markdown)
 build.py                  Baut die Website nach _site/ (--serve: lokale Vorschau)
 datencheck.py             Validierung der Daten (--fix korrigiert Zähler)
-grenzgaenger/data.py           Laden der JSON + Übersetzung in einfache Sprache (Ampeln, Kategorien, Empfehlungen)
-grenzgaenger/site.py           Seiten erzeugen: Berater, Verzeichnis, Steckbriefe, Marktanalyse, Über
+grenzgaenger/data.py           Tool-Verzeichnis laden + Übersetzung in einfache Sprache (Ampeln, Kategorien, Empfehlungen)
+grenzgaenger/karten.py         Karten, Quellen, Wissen laden und prüfen; Glossar-Tooltips; Wiener Sachtextformel
+grenzgaenger/site.py           Alle Seiten erzeugen
 grenzgaenger/ui.py             Icons und kleine HTML-Bausteine
 grenzgaenger/templates/        HTML (Jinja2)
 grenzgaenger/static/           CSS, JS, Vorschaubild für LinkedIn (og-bild.png)

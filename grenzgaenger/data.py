@@ -82,7 +82,7 @@ AMPEL_SATZ = {
         "offen": "Für Personendaten noch nicht beurteilt.",
     },
     "bg": {
-        "gruen": "Auch für Berufsgeheimnisse (Anwalt, Arzt, Treuhand) geeignet.",
+        "gruen": "Auch für Berufsgeheimnisse (Anwältin, Arzt, Revision) geeignet.",
         "gelb": "Für Berufsgeheimnisse nur mit Zusatzvereinbarung und richtigen Einstellungen.",
         "orange": "Für Berufsgeheimnisse nur eingeschränkt – Zusatz muss verhandelt werden.",
         "rot": "Nicht für Berufsgeheimnisse verwenden.",
@@ -264,7 +264,7 @@ DETAIL_GRUPPEN = [
         ("us_cloud_act", "Können US-Behörden Zugriff verlangen – auch in europäischen Rechenzentren?"),
     ]},
     {"id": "vertrag", "titel": "Vertrag & Datenschutz", "felder": [
-        ("dpa_avv", "Auftragsverarbeitungsvertrag – Pflicht bei Personendaten."),
+        ("dpa_avv", "Vertrag zur Auftragsbearbeitung (AVV/DPA) – nötig, wenn der Anbieter Personendaten für Sie bearbeitet."),
         ("training_kundendaten", "Werden Ihre Eingaben zum Trainieren der KI genutzt?"),
         ("retention_zdr", "Wie lange Anfragen gespeichert werden und wer sie sehen kann."),
         ("websuche_hinweis", "Bei der Websuche gehen Fragen oft an Dritte – häufig ohne Datenschutzvertrag."),

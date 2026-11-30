@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_makros.html" import kzeile, brot, stand, qrefs with context %}
+{% block title %}KI in der Branche {{ b.titel }}: Was darf ich?{% endblock %}
+{% block description %}{{ b.intro }} Drei Hinweise, {{ auswahl|length + weitere|length }} Fragen speziell für {{ b.titel }} und passende Tools.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Darf ich das?", "darf-ich/"), ("Branchen", "branchen/"), (b.titel, "")]) }}
+    <h1>KI in der Branche {{ b.titel }}</h1>
+    <p class="lead">{{ b.intro }}</p>
+    <div class="btns">
+      <a class="btn btn-p" href="{{ url('berater/' ~ b.berater ~ '/') }}">Passendes Tool finden {{ icon("arrow", 18) }}</a>
+      <button type="button" class="btn btn-s nur-js" data-profil-branche="{{ bid }}">{{ icon("check", 17) }} Als meine Branche merken</button>
+    </div>
+    {{ stand() }}
+  </div>
+</div>
+
+<div class="wrap schmal inhalt">
+  <section>
+    <h2>Drei Dinge, die Sie wissen sollten</h2>
+    <ol class="hinweise">
+      {% for h in hinweise %}<li><p>{{ h.text|gl }}</p>{{ qrefs(h.quellen) }}</li>{% endfor %}
+    </ol>
+  </section>
+
+  <section class="abschnitt">
+    <div class="abschnitt-kopf"><div><h2>Speziell für Ihre Branche</h2><p>Tippen Sie auf eine Frage für Begründung und Beispiel.</p></div></div>
+    <ul class="kliste">{% for k in auswahl %}{{ kzeile(k, false) }}{% endfor %}{% for k in weitere %}{{ kzeile(k, false) }}{% endfor %}</ul>
+  </section>
+
+  <section class="abschnitt">
+    <details class="fachleute">
+      <summary><span>Gilt auch für Sie: {{ allgemein|length }} Fragen für alle Branchen<small>Von der Kundenmail bis zum CEO-Betrug</small></span>{{ icon("chev", 22) }}</summary>
+      <ul class="kliste">{% for k in allgemein %}{{ kzeile(k, false) }}{% endfor %}</ul>
+    </details>
+  </section>
+
+  <section class="abschnitt">
+    <div class="zwei">
+      <div class="spalte">
+        <h3>Tools für {{ berater_label }}</h3>
+        <p>Der Berater zeigt Tools, deren Ampel zu Ihren Daten passt – mit Datenort und Leistung.</p>
+        <a class="pfeil-link" href="{{ url('berater/' ~ b.berater ~ '/') }}">Zum Tool-Berater {{ icon("arrow", 15) }}</a>
+      </div>
+      <div class="spalte">
+        <h3>Erste Anlaufstelle</h3>
+        <p>Für Musterverträge und Standesregeln: {{ b.verband }}. Für Rechtsfragen im Einzelfall eine Fachperson.</p>
+        <a class="pfeil-link" href="{{ url('absichern/fachperson/') }}">Wann brauche ich eine Fachperson? {{ icon("arrow", 15) }}</a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

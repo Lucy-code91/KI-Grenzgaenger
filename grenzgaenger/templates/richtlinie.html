@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, qrefs with context %}
+{% block title %}KI-Richtlinie für Mitarbeitende zusammenstellen{% endblock %}
+{% block description %}Eine Seite mit klaren KI-Regeln für Ihr Team – in fünf Minuten zusammengestellt, zum Kopieren, Herunterladen oder Drucken. Kostenlos, ohne Anmeldung.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap">
+    {{ brot([("Absichern", "absichern/"), ("KI-Richtlinie", "")]) }}
+    <h1>Ihre KI-Richtlinie in fünf Minuten</h1>
+    <p class="lead">{{ r.intro }}</p>
+    <p class="stand">Grundlage: {{ qrefs(basis_q) }} · Muster ohne Gewähr – an Ihren Betrieb anpassen.</p>
+  </div>
+</div>
+
+<div class="wrap inhalt generator" data-generator>
+  <form class="gen-form no-print" id="gen-form" autocomplete="off">
+    <label class="feld">Name des Betriebs
+      <input name="firma" placeholder="z. B. Muster AG">
+    </label>
+    <label class="feld">Erlaubte KI-Tools (mit Firmenkonto)
+      <textarea name="tools" placeholder="z. B. Microsoft 365 Copilot (Firmenkonto), DeepL Pro"></textarea>
+    </label>
+    <label class="feld">Ansprechperson für Fragen und Vorfälle
+      <input name="kontakt" placeholder="z. B. Sandra Meier, 044 000 00 00">
+    </label>
+    <fieldset>
+      <legend>Was trifft auf Ihren Betrieb zu?</legend>
+      <div class="module">
+        {% for m in r.module %}<label><input type="checkbox" name="modul" value="{{ m.id }}"{% if m.id in ('kunden', 'meetings', 'zahlungen') %} checked{% endif %}><span>{{ m.label }}</span></label>{% endfor %}
+      </div>
+    </fieldset>
+    <label class="feld" data-geheimnis-feld hidden>Freigegebenes Spezialtool für Berufsgeheimnisse
+      <input name="geheimnis_tool" placeholder="z. B. Tool mit Zusatz zur Verschwiegenheit">
+    </label>
+    <p class="klein muted">Nichts davon wird gesendet oder gespeichert.</p>
+  </form>
+
+  <div class="gen-vorschau">
+    <div class="vorlage-kopf" style="margin-bottom:.8rem">
+      <h2 style="font-size:1.3rem;margin:0">Vorschau</h2>
+      <div class="btns no-print">
+        <button type="button" class="btn btn-p btn-klein nur-js" data-kopieren="#gen-text">{{ icon("copy", 17) }} Kopieren</button>
+        <button type="button" class="btn btn-s btn-klein nur-js" data-herunterladen>{{ icon("download", 17) }} Als Textdatei</button>
+        <button type="button" class="btn btn-s btn-klein nur-js" data-drucken>{{ icon("print", 17) }} Drucken</button>
+      </div>
+    </div>
+    <pre class="vorlagetext" id="gen-text">KI-Richtlinie der [Firma]  ·  Version 1 vom [Datum]
+{% for a in r.abschnitte if a.modul is not defined or a.modul in ('kunden', 'meetings', 'zahlungen') %}
+{{ loop.index }}. {{ a.titel }}
+{{ a.text|replace('{tools}', '[Liste]')|replace('{kontakt}', '[Ansprechperson]')|replace('{geheimnis_tool}', '[Spezialtool]') }}
+{% endfor %}</pre>
+    <p class="muster-hinweis">Muster nach dem BAKOM-Leitfaden für einen KI-Kodex und den Empfehlungen von BACS und EDÖB. Interne Regeln gelten als Weisungen des Arbeitgebers – sie müssen dem Team aber bekannt sein. <a href="{{ url('absichern/merkblatt/') }}">Merkblatt fürs Team</a></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}{{ r|json_script("richtlinie-daten") }}{% endblock %}

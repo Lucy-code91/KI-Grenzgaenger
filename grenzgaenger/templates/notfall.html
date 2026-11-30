@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, druck, qrefs, stand with context %}
+{% block title %}Notfall: Datenleck, CEO-Betrug oder Hackerangriff – was tun?{% endblock %}
+{% block description %}Schritt für Schritt, mit Telefonnummern: was zu tun ist, wenn Daten im falschen KI-Tool landen, ein Anruf «vom Chef» Geld verlangt oder ein Konto gehackt wurde.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Absichern", "absichern/"), ("Notfall", "")]) }}
+    <h1>Wenn etwas schiefgeht</h1>
+    <p class="lead">Ruhe bewahren. Was ist passiert?</p>
+    <ul class="s-fragen notfall-wahl">{% for n in notfaelle %}<li><a href="#{{ n.id }}"><span>{{ n.titel }}</span>{{ icon("arrow", 18) }}</a></li>{% endfor %}</ul>
+  </div>
+</div>
+<div class="wrap schmal inhalt">
+  <div class="notruf dunkel">
+    <div><b>117</b><span>Polizei</span></div>
+    <div><b>112</b><span>Notruf</span></div>
+    <div><b>058 462 43 95</b><span>EDÖB-Hotline, Mo–Fr 10–11.30 Uhr</span></div>
+    <div><b><a href="https://www.report.ncsc.admin.ch/de/" target="_blank" rel="noopener" style="color:#fff">BACS-Meldeportal</a></b><span>Cybervorfälle online melden – keine Bearbeitung rund um die Uhr</span></div>
+  </div>
+
+  <div style="margin-top:3.5rem">
+    <div>
+      {% for n in notfaelle %}
+      <section class="notfall" id="{{ n.id }}">
+        <h2>{{ n.titel }}</h2>
+        <p class="lage">{{ n.lage }}</p>
+        <ol class="schritte-liste">{% for s in n.schritte %}<li><span>{{ s|gl }}</span></li>{% endfor %}</ol>
+        <div class="kontakte">
+          {% for c in n.kontakte_d %}<div class="kontakt"><b>{{ c.name }}</b><span>{{ c.details }}{% if c.url %} <a href="{{ c.url }}" target="_blank" rel="noopener">Website</a>{% endif %}</span></div>{% endfor %}
+        </div>
+        <p class="muster-hinweis" style="margin-top:1rem">Grundlage: {{ qrefs(n.quellen_q) }}{% if n.karte_k %} · Ausführlich: <a href="{{ url(n.karte_k.pfad) }}">{{ n.karte_k.titel }}</a>{% endif %}</p>
+      </section>
+      {% endfor %}
+    </div>
+    <div class="kasten"><p><b>Meldepflicht?</b> Ein Datenleck mit voraussichtlich hohem Risiko müssen Sie dem EDÖB melden. Cyberangriffe zu melden, ist für die meisten KMU freiwillig.</p></div>
+    <section class="abschnitt">
+      <h2>Vorbeugen</h2>
+      <ul class="s-fragen">
+        <li><a href="{{ url('absichern/vorlagen/') }}#ceo-betrug"><span>Aushang gegen CEO-Betrug</span>{{ icon("arrow", 18) }}</a></li>
+        <li><a href="{{ url('absichern/ki-richtlinie/') }}"><span>KI-Richtlinie mit Meldeweg</span>{{ icon("arrow", 18) }}</a></li>
+        <li><a href="{{ url('absichern/fachperson/') }}"><span>Alle Anlaufstellen</span>{{ icon("arrow", 18) }}</a></li>
+      </ul>
+      <p class="leise no-print">{{ druck("Notfall-Checkliste drucken") }}</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

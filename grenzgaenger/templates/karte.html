@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_makros.html" import kampel, qliste, stand, brot, druck with context %}
+{% block title %}{{ k.titel }}{% endblock %}
+{% block description %}{{ AMPEL_KARTE[k.ampel].label }}: {{ k.kurz_einfach }} {{ k.warum_einfach }}{% endblock %}
+{% block content %}
+<article>
+  <div class="seitenkopf karte-kopf">
+    <div class="wrap schmal">
+      {{ brot([("Darf ich das?", "darf-ich/"), (kategorie, "darf-ich/?kat=" ~ k.kategorie)]) }}
+      <h1>{{ k.titel }}</h1>
+      <div class="antwort flaeche">
+        {{ kampel(k.ampel, true) }}
+        <p>{{ k.kurz_einfach }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap schmal inhalt karte-layout">
+    <div class="karte-haupt">
+      <section>
+        <h2>Warum?</h2>
+        <p>{{ k.warum_einfach|gl }}</p>
+        <div class="beispiel beispiel-gut">{{ icon("check", 20) }}<span><b>So macht man es richtig</b>{{ k.beispiel }}</span></div>
+      </section>
+
+      <section class="sg-fw">
+        {% if k.so_gehts %}
+        <div><h3>{{ "So geht's" if k.ampel != 'rot' else "Was stattdessen geht" }}</h3><ul class="haken">{% for x in k.so_gehts %}<li>{{ x|gl }}</li>{% endfor %}</ul></div>
+        {% endif %}
+        {% if k.finger_weg %}
+        <div><h3>Finger weg</h3><ul class="haken nein">{% for x in k.finger_weg %}<li>{{ x|gl }}</li>{% endfor %}</ul></div>
+        {% endif %}
+      </section>
+
+      <section class="naechster">
+        <p>{{ weiter.hilfe }}</p>
+        <a class="btn btn-p" href="{{ url(weiter.ziel) }}">{{ weiter.text }} {{ icon("arrow", 18) }}</a>
+      </section>
+
+      <details class="fachleute">
+        <summary><span>Für Fachleute: Rechtsgrundlagen und Quellen<small>Fachfassung, Gesetzesartikel, Stand der Quellen</small></span>{{ icon("chev", 22) }}</summary>
+        <div class="fachleute-bd">
+          <h3>Kurz (Fachfassung)</h3>
+          <p class="fachfassung">{{ k.kurz|gl }}</p>
+          <h3>Begründung (Fachfassung)</h3>
+          <p class="fachfassung">{{ k.warum|gl }}</p>
+          {% if recht %}
+          <h3>Rechtsgrundlagen</h3>
+          <ul class="normen">{% for r in recht %}<li>{% if r.url %}<a class="norm" href="{{ r.url }}" target="_blank" rel="noopener">{{ r.norm }}</a>{% else %}<span class="norm">{{ r.norm }}</span>{% endif %}</li>{% endfor %}</ul>
+          {% endif %}
+          <h3>Quellen</h3>
+          {{ qliste(quellen) }}
+          <p class="muted klein" style="margin-top:1rem">Alle Quellen am {{ karten_stand|datum }} aufgerufen und geprüft. Behörden und Gesetze stehen zuerst, Kanzleien und Fachmedien ergänzen. Redaktionelle Einschätzung, keine Rechtsberatung.</p>
+        </div>
+      </details>
+    </div>
+
+    {% if aehnlich %}
+    <section class="aehnlich">
+      <h2>Ähnliche Fragen</h2>
+      <ul class="s-fragen">{% for a in aehnlich[:3] %}<li><a href="{{ url(a.pfad) }}">{{ kampel(a.ampel) }}<span>{{ a.titel }}</span>{{ icon("arrow", 18) }}</a></li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+    <p class="aktionen leise">
+      Stand {{ karten_stand|datum }}
+      <button type="button" class="nur-js" data-drucken>Drucken</button>
+      <button type="button" class="nur-js" data-teilen data-titel="{{ k.titel }}">Link kopieren</button>
+      {% if repo_url %}<a href="{{ repo_url }}/issues/new?template=fehler-melden.yml&amp;title={{ ('Frage ' ~ k.id ~ ': ')|urlencode }}" target="_blank" rel="noopener">Fehler melden</a>{% endif %}
+    </p>
+  </div>
+</article>
+{% endblock %}

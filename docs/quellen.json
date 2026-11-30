@@ -1,0 +1,528 @@
+{
+ "meta": {
+  "stand": "2026-11-30",
+  "hinweis": "Zentrales Quellenverzeichnis für Szenario-Karten und Wissensseiten. status: geprueft = am Stand-Datum aufgerufen und gelesen; index = nur im Suchindex gesehen; js = Adresse korrekt, Inhalt lädt nur mit JavaScript.",
+  "typen": {
+   "behoerde": "Behörde",
+   "gesetz": "Gesetz",
+   "eu": "EU / International",
+   "kanzlei": "Kanzlei",
+   "fachpublikation": "Fachpublikation",
+   "verband": "Verband",
+   "studie": "Studie",
+   "medien": "Medien",
+   "anbieter": "Anbieter"
+  },
+  "primaer": [
+   "behoerde",
+   "gesetz",
+   "eu"
+  ]
+ },
+ "quellen": {
+  "Q01": {
+   "titel": "Bundesrat nimmt Zwischenstand zur KI-Regulierung zur Kenntnis",
+   "herausgeber": "Bundesrat",
+   "datum": "2026-10-28",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.admin.ch/en/newnsb/s2TQiUUjrA5D"
+  },
+  "Q02": {
+   "titel": "Künstliche Intelligenz (Gesetzgebungsprojekt)",
+   "herausgeber": "Bundesamt für Justiz",
+   "datum": "laufend",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bj.admin.ch/de/kuenstliche-intelligenz"
+  },
+  "Q03": {
+   "titel": "Künstliche Intelligenz: Auslegeordnung, Bericht, Leitfaden",
+   "herausgeber": "BAKOM",
+   "datum": "laufend",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bakom.admin.ch/en/artificial-intelligence"
+  },
+  "Q04": {
+   "titel": "Leitfaden für einen KI-Kodex (Guide to Drafting an AI Code)",
+   "herausgeber": "BAKOM",
+   "datum": "2026-10",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bakom.admin.ch/dam/en/sd-web/PmtwViJrHW7Q/Handreichung%20fur%20einen%20KI-Kodex_EN.pdf"
+  },
+  "Q05": {
+   "titel": "Bericht über sektorielle Massnahmen zur Regulierung von KI",
+   "herausgeber": "BAKOM",
+   "datum": "2026-10-26",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bakom.admin.ch/dam/en/sd-web/ih2vAdRDvcyk/Bericht%20%C3%BCber%20sektorielle%20Massnahmen%20zur%20Regulierung%20von%20k%C3%BCnstlicher%20Intelligenz%20DE.pdf"
+  },
+  "Q07": {
+   "titel": "Bis Anfang 2027 soll ein Vorentwurf zur KI-Regulierung ausgearbeitet werden",
+   "herausgeber": "KMU-Portal des Bundes",
+   "datum": "2026-09-23",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.kmu.admin.ch/de/bis-anfang-2027-soll-ein-vorentwurf-zur-ki-regulierung-ausgearbeitet-werden"
+  },
+  "Q08": {
+   "titel": "KI und Datenschutz (AI and data protection)",
+   "herausgeber": "EDÖB",
+   "datum": "2025-09-24",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/en/ai-and-data-protection"
+  },
+  "Q09": {
+   "titel": "Update: Geltendes Datenschutzrecht ist direkt auf KI anwendbar",
+   "herausgeber": "EDÖB",
+   "datum": "2025-05-08",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/en/update-current-legislation-directly-applicable-ai"
+  },
+  "Q10": {
+   "titel": "KI im Alltag: reale Beispiele und Mitteilungen zu KI",
+   "herausgeber": "EDÖB",
+   "datum": "2026-10-16",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/en/ai-in-everyday-life"
+  },
+  "Q11": {
+   "titel": "Generative KI am Arbeitsplatz – gemeinsame Kampagne EDÖB/BACS",
+   "herausgeber": "EDÖB",
+   "datum": "2026-10-16",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/en/csm-generative-ai-in-the-workplace-data-protection-challenges"
+  },
+  "Q12": {
+   "titel": "KI im Arbeitsalltag: Chancen nutzen, Daten schützen (FAQ)",
+   "herausgeber": "BACS",
+   "datum": "2026-10-16",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bacs.admin.ch/en/csm26-s3-en"
+  },
+  "Q13": {
+   "titel": "Abschluss der Vorabklärung X/Grok",
+   "herausgeber": "EDÖB",
+   "datum": "2025-03-20",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/en/conclusion-investigation-x-grok"
+  },
+  "Q14": {
+   "titel": "Bekanntgabe von Personendaten ins Ausland",
+   "herausgeber": "EDÖB",
+   "datum": "laufend",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/en/cross-border-transfer-of-personal-data"
+  },
+  "Q15": {
+   "titel": "Anerkennung von Staaten mit angemessenem Datenschutz (Staatenliste)",
+   "herausgeber": "Bundesamt für Justiz",
+   "datum": "2026-02-05",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bj.admin.ch/de/schweizerische-anerkennung-von-staaten-die-einen-angemessenen-datenschutz-gewaehrleisten"
+  },
+  "Q17": {
+   "titel": "Totalrevision DSG: Häufig gestellte Fragen",
+   "herausgeber": "Bundesamt für Justiz",
+   "datum": "2024-02",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bj.admin.ch/dam/bj/de/data/staat/datenschutz/faq-dsr.pdf.download.pdf/faq-dsr-d.pdf"
+  },
+  "Q18": {
+   "titel": "FAQ Datenschutz: Aufzeichnung von Telefongesprächen",
+   "herausgeber": "EDÖB",
+   "datum": "laufend",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/de/faq-datenschutz"
+  },
+  "Q19": {
+   "titel": "Wegleitung ArGV 3, Art. 26: Überwachung der Arbeitnehmer",
+   "herausgeber": "SECO",
+   "datum": "2023-02",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.seco.admin.ch/dam/de/sd-web/8lyeSNQ1DUCs/ArGV3-Artikel-26-SECO-AB-2023-DE.pdf"
+  },
+  "Q21": {
+   "titel": "FINMA-Aufsichtsmitteilung 08/2024 zu KI",
+   "herausgeber": "FINMA",
+   "datum": "2024-12-18",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.finma.ch/de/news/2024/12/20241218-mm-finma-am-08-24/"
+  },
+  "Q22": {
+   "titel": "FAQ KI und Urheberrecht",
+   "herausgeber": "IGE (via Bundeskanzlei)",
+   "datum": "o. D.",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bk.admin.ch/dam/de/sd-web/7yKxqGSYS7BW/FAQ%20KI%20und%20Urheberrecht_DE.pdf"
+  },
+  "Q23": {
+   "titel": "Urheberrecht: Alles neu mit KI? (Blog)",
+   "herausgeber": "IGE",
+   "datum": "2026-09-22",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.ige.ch/de/blog/blog-artikel/urheberrecht-alles-neu-mit-ki"
+  },
+  "Q24": {
+   "titel": "FAQ KI und Recht (für die Bundesverwaltung)",
+   "herausgeber": "Bundeskanzlei / BJ",
+   "datum": "o. D.",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bk.admin.ch/dam/de/sd-web/iXUeHG8nCE8D/FAQ%20KI%20und%20Recht_DE.pdf"
+  },
+  "Q25": {
+   "titel": "Empfehlungen zum Schutz vor algorithmischer Diskriminierung",
+   "herausgeber": "EKF / EKR",
+   "datum": "2025-11",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.ekr.admin.ch/pdf/D_Empfehlungen_Schutz_vor_algorithmischer_Diskriminierung.pdf"
+  },
+  "Q26": {
+   "titel": "CEO-Betrug bleibt eine Gefahr für KMU (Wochenrückblick 4/2026)",
+   "herausgeber": "BACS",
+   "datum": "2026-01-27",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bacs.admin.ch/en/26w4-en"
+  },
+  "Q27": {
+   "titel": "Rahmenkonvention über künstliche Intelligenz (CETS 225)",
+   "herausgeber": "Europarat",
+   "datum": "laufend",
+   "typ": "eu",
+   "status": "geprueft",
+   "url": "https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence"
+  },
+  "Q28": {
+   "titel": "Die EU ratifiziert die KI-Rahmenkonvention des Europarats",
+   "herausgeber": "Europarat",
+   "datum": "Mai 2026",
+   "typ": "eu",
+   "status": "geprueft",
+   "url": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence"
+  },
+  "Q29": {
+   "titel": "AI Omnibus tritt in Kraft",
+   "herausgeber": "EU-Kommission",
+   "datum": "2026-07-27",
+   "typ": "eu",
+   "status": "geprueft",
+   "url": "https://digital-strategy.ec.europa.eu/de/news/ai-omnibus-enters-force"
+  },
+  "Q30": {
+   "titel": "Verordnung (EU) 2024/1689 (AI Act)",
+   "herausgeber": "EUR-Lex",
+   "datum": "2024-06-13",
+   "typ": "eu",
+   "status": "geprueft",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+  },
+  "Q31": {
+   "titel": "EU-Icons zur Kennzeichnung KI-generierter Inhalte",
+   "herausgeber": "EU-Kommission",
+   "datum": "2026-10-13",
+   "typ": "eu",
+   "status": "geprueft",
+   "url": "https://digital-strategy.ec.europa.eu/de/policies/eu-icons-labelling-ai-generated-content"
+  },
+  "Q32": {
+   "titel": "EU AI Omnibus enters into force, amending the AI Act",
+   "herausgeber": "White & Case",
+   "datum": "2026-08-04",
+   "typ": "kanzlei",
+   "status": "geprueft",
+   "url": "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act"
+  },
+  "Q33": {
+   "titel": "Council of the EU gives AI Omnibus final green light",
+   "herausgeber": "Lewis Silkin",
+   "datum": "2026-07-09",
+   "typ": "kanzlei",
+   "status": "geprueft",
+   "url": "https://lewissilkin.com/insights/2026/07/09/council-of-the-eu-gives-ai-omnibus-final-green-light-102nbb1"
+  },
+  "Q34": {
+   "titel": "EU AI Act: Auswirkungen auf Schweizer KMU",
+   "herausgeber": "WEKA (Marco S. Meier)",
+   "datum": "2026-07-08",
+   "typ": "fachpublikation",
+   "status": "geprueft",
+   "url": "https://www.weka.ch/themen/datenschutz-und-it-recht/kuenstliche-intelligenz-und-recht/article/eu-ai-act-auswirkungen-des-eu-ai-acts-auf-schweizer-kmu/"
+  },
+  "Q35": {
+   "titel": "Kennzeichnung: KI-generierte Inhalte",
+   "herausgeber": "WEKA (Cornelia Mattig)",
+   "datum": "2026-03-05",
+   "typ": "fachpublikation",
+   "status": "geprueft",
+   "url": "https://www.weka.ch/themen/datenschutz-und-it-recht/kuenstliche-intelligenz-und-recht/article/kennzeichnung-ki-generierte-inhalte/"
+  },
+  "Q36": {
+   "titel": "Protokolle: Rechtliche Grenzen bei KI-Aufzeichnungen",
+   "herausgeber": "WEKA (David Schneeberger)",
+   "datum": "2026-11-10",
+   "typ": "fachpublikation",
+   "status": "geprueft",
+   "url": "https://www.weka.ch/themen/datenschutz-und-it-recht/kuenstliche-intelligenz-und-recht/article/protokolle-rechtliche-grenzen-bei-ki-aufzeichnungen/"
+  },
+  "Q37": {
+   "titel": "KI im Bewerbungsprozess: Darf der Arbeitgeber CVs automatisch vorsortieren lassen?",
+   "herausgeber": "Arbeitsrecht-Aktuell (Nicolas Facincani)",
+   "datum": "2026-04-30",
+   "typ": "fachpublikation",
+   "status": "geprueft",
+   "url": "https://www.arbeitsrecht-aktuell.ch/de/2026/04/30/ki-im-bewerbungsprozess-darf-der-arbeitgeber-cvs-automatisch-vorsortieren-lassen/"
+  },
+  "Q38": {
+   "titel": "KI in der Arbeitswelt – ein rechtlicher Überblick",
+   "herausgeber": "Swissmem",
+   "datum": "2026-02-13",
+   "typ": "verband",
+   "status": "geprueft",
+   "url": "https://www.swissmem.ch/de/wissen/personalwesen/arbeitsrecht/ki-in-der-arbeitswelt-ein-rechtlicher-ueberblick.html"
+  },
+  "Q39": {
+   "titel": "Part 31: AI Tools – What about data protection? (2026)",
+   "herausgeber": "VISCHER",
+   "datum": "2026-07-14",
+   "typ": "kanzlei",
+   "status": "geprueft",
+   "url": "https://www.vischer.com/insights/part-31-ai-tools-what-about-data-protection-2026"
+  },
+  "Q40": {
+   "titel": "Das Potenzial von Open-Source-KI im Kontext von Datenschutz und Berufsgeheimnis",
+   "herausgeber": "Berner Fachhochschule mit Bernischem Anwaltsverband",
+   "datum": "2026-03-03",
+   "typ": "studie",
+   "status": "geprueft",
+   "url": "https://arbor.bfh.ch/bitstreams/9ecd72b4-6b16-47bb-86bb-34a9da2f84a0/download"
+  },
+  "Q41": {
+   "titel": "Schweizer Medienbranche einigt sich auf KI-Kodex",
+   "herausgeber": "Blick",
+   "datum": "2026-05-07",
+   "typ": "medien",
+   "status": "geprueft",
+   "url": "https://www.blick.ch/digital/vertrauen-durch-verantwortung-schweizer-medienbranche-einigt-sich-auf-ki-kodex-id21928701.html"
+  },
+  "Q42": {
+   "titel": "KMU-Arbeitsmarktstudie 2026: Künstliche Intelligenz (336 KMU)",
+   "herausgeber": "AXA / Sotomo",
+   "datum": "2026-09-15",
+   "typ": "studie",
+   "status": "geprueft",
+   "url": "https://www.axa.ch/de/ueber-axa/medien/medienmitteilungen/aktuelle-medienmitteilungen/2026/20260915-kmu-arbeitsmarktstudie-kuenstliche-intelligenz.html"
+  },
+  "Q43": {
+   "titel": "KI in Schweizer Unternehmen breit etabliert (604 Befragte)",
+   "herausgeber": "EY Schweiz",
+   "datum": "2026-05-27",
+   "typ": "studie",
+   "status": "geprueft",
+   "url": "https://www.ey.com/de_ch/newsroom/2026/05/artificial-intelligence-widely-established-in-swiss-companies-but-many-are-still-in-the-early-stages-of-scaling"
+  },
+  "Q44": {
+   "titel": "KI setzt sich in Schweizer Unternehmen zunehmend durch",
+   "herausgeber": "KMU-Portal des Bundes",
+   "datum": "2026-07-15",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.kmu.admin.ch/de/ki-setzt-sich-in-schweizer-unternehmen-zunehmend-durch"
+  },
+  "Q45": {
+   "titel": "Internetnutzung in den Schweizer Haushalten 2025",
+   "herausgeber": "BFS",
+   "datum": "2025-12-05",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36304417/master"
+  },
+  "Q46": {
+   "titel": "KMU ZH Monitor 2026: KI-Vertiefung (1287 Firmen)",
+   "herausgeber": "ZKB / ZHAW",
+   "datum": "2026",
+   "typ": "studie",
+   "status": "geprueft",
+   "url": "https://www.zkb.ch/de/unternehmen/kmu-wissen/initiativen-und-studien/kmu-zh-monitor/kmu-zh-monitor-2026/ki-vertiefung.html"
+  },
+  "Q50": {
+   "titel": "Apertus – vollständig offenes Schweizer Sprachmodell",
+   "herausgeber": "Swiss AI Initiative",
+   "datum": "laufend",
+   "typ": "anbieter",
+   "status": "geprueft",
+   "url": "https://www.apertus-ai.org/"
+  },
+  "Q59a": {
+   "titel": "Datenschutzgesetz (DSG), SR 235.1 – Fedlex",
+   "herausgeber": "Bundeskanzlei",
+   "datum": "laufend",
+   "typ": "gesetz",
+   "status": "js",
+   "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
+  },
+  "Q59d": {
+   "titel": "Obligationenrecht (OR), SR 220 – Fedlex",
+   "herausgeber": "Bundeskanzlei",
+   "datum": "laufend",
+   "typ": "gesetz",
+   "status": "js",
+   "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+  },
+  "Q59f": {
+   "titel": "Urheberrechtsgesetz (URG), SR 231.1 – Fedlex",
+   "herausgeber": "Bundeskanzlei",
+   "datum": "laufend",
+   "typ": "gesetz",
+   "status": "js",
+   "url": "https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/de"
+  },
+  "Q59g": {
+   "titel": "Bundesgesetz gegen den unlauteren Wettbewerb (UWG), SR 241 – Fedlex",
+   "herausgeber": "Bundeskanzlei",
+   "datum": "laufend",
+   "typ": "gesetz",
+   "status": "js",
+   "url": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de"
+  },
+  "Q59h": {
+   "titel": "Verordnung 3 zum Arbeitsgesetz (ArGV 3), SR 822.113 – Fedlex",
+   "herausgeber": "Bundeskanzlei",
+   "datum": "laufend",
+   "typ": "gesetz",
+   "status": "js",
+   "url": "https://www.fedlex.admin.ch/eli/cc/1993/2564_2564_2564/de"
+  },
+  "Q62": {
+   "titel": "Datenschutzgesetz (DSG), SR 235.1, amtliche PDF-Fassung",
+   "herausgeber": "Fedlex / Bundeskanzlei",
+   "datum": "2023-09-01",
+   "typ": "gesetz",
+   "status": "geprueft",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2022/491/20230901/de/pdf-a/fedlex-data-admin-ch-eli-cc-2022-491-20230901-de-pdf-a.pdf"
+  },
+  "Q63": {
+   "titel": "Strafgesetzbuch (StGB), SR 311.0",
+   "herausgeber": "LexFind (Text der Bundeskanzlei)",
+   "datum": "2026-11-01",
+   "typ": "gesetz",
+   "status": "geprueft",
+   "url": "https://lexfind.ch/tol/26328/de"
+  },
+  "Q64": {
+   "titel": "Merkblatt zu Anmeldeformularen für Mietwohnungen",
+   "herausgeber": "EDÖB",
+   "datum": "2025-07-15",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/dam/en/sd-web/F7ojQw99LBH-/Merkblatt%20zu%20Anmeldeformularen%20f%C3%BCr%20Mietwohnungen%20DE_20250715.pdf"
+  },
+  "Q65": {
+   "titel": "Innovation Sandbox: KI in der medizinischen Dokumentation – Anwendungsfälle",
+   "herausgeber": "Kanton Zürich, Amt für Wirtschaft",
+   "datum": "2026-01-30",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.zh.ch/de/wirtschaft-arbeit/wirtschaftsstandort/innovation-sandbox/phase-ii/medizinische-dokumentation/4-einschaetzung-verschiedener-anwendungsfaelle.html"
+  },
+  "Q66": {
+   "titel": "Wann ist Massenversand erlaubt? (Spam-Verbot, Art. 3 lit. o UWG)",
+   "herausgeber": "BAKOM",
+   "datum": "2021-07-02",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bakom.admin.ch/en/when-is-mass-sending-allowed"
+  },
+  "Q67": {
+   "titel": "Videoüberwachung durch Private",
+   "herausgeber": "EDÖB",
+   "datum": "o. D.",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/en/video-surveillance-by-private-individuals"
+  },
+  "Q68": {
+   "titel": "Videoüberwachung am Arbeitsplatz",
+   "herausgeber": "EDÖB",
+   "datum": "o. D.",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/en/video-surveillance-in-the-workplace"
+  },
+  "Q69": {
+   "titel": "Digitale Überwachung in Pflegeeinrichtungen: Leitfaden von EDÖB und privatim",
+   "herausgeber": "EDÖB / privatim",
+   "datum": "2026-09-16",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.admin.ch/de/newnsb/tbRqnj30sW2P"
+  },
+  "Q70": {
+   "titel": "Interview mit Cyril Berger: KI und Recht",
+   "herausgeber": "TREUHAND|SUISSE",
+   "datum": "o. D.",
+   "typ": "verband",
+   "status": "geprueft",
+   "url": "https://treuhandsuisse.rokka.io/dynamic/noop/b9744c815acec3c5c8eb326b3e1a335195fb4a7b/interview-cyril-berger-ki-und-recht.pdf"
+  },
+  "Q71": {
+   "titel": "Visible 7/2023: Medizinprodukte-Software und KI",
+   "herausgeber": "Swissmedic",
+   "datum": "2023",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.swissmedic.ch/swissmedic/de/home/ueber-uns/publikationen/visible/visible-single-page.spa.v7.app/de/nachgeforscht.html"
+  },
+  "Q72": {
+   "titel": "Kontakt EDÖB: Hotline, Formulare, Meldeportal für Datenpannen",
+   "herausgeber": "EDÖB",
+   "datum": "2026-11-30",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/de/kontakt"
+  },
+  "Q73": {
+   "titel": "Meldeportal für Cybervorfälle",
+   "herausgeber": "BACS",
+   "datum": "2026-11-30",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.report.ncsc.admin.ch/de/"
+  },
+  "Q74": {
+   "titel": "Vorfälle dem BACS melden (freiwillig; Pflicht für kritische Infrastrukturen seit 1.4.2025)",
+   "herausgeber": "BACS",
+   "datum": "2026-11-30",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bacs.admin.ch/en/report-to-ncsc"
+  },
+  "Q75": {
+   "titel": "privatim – Konferenz der schweizerischen Datenschutzbeauftragten",
+   "herausgeber": "privatim",
+   "datum": "2026-11-30",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.privatim.ch/de/"
+  }
+ }
+}

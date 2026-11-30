@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, stand with context %}
+{% block title %}Rechts-Radar: Was kommt bei KI-Regeln in der Schweiz und der EU?{% endblock %}
+{% block description %}Zeitleiste der KI-Regulierung: Schweizer KI-Gesetz (Vernehmlassung Frühling 2027), EU AI Act mit allen Fristen, KI-Konvention des Europarats.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Wissen", "wissen/"), ("Was kommt", "")]) }}
+    <h1>Rechts-Radar: Was kommt?</h1>
+    <p class="lead">Die Regeln für KI ändern sich gerade. Hier sehen Sie, was schon gilt, was beschlossen ist und was noch kommt – in der Schweiz und in der EU.</p>
+    {{ stand() }}
+  </div>
+</div>
+<div class="wrap schmal inhalt">
+  <fieldset class="schalter radar-filter nur-js" aria-label="Zeitleiste filtern">
+    <label><input type="radio" name="spur" value="" checked>Alle</label>
+    <label><input type="radio" name="spur" value="ch">Schweiz</label>
+    <label><input type="radio" name="spur" value="eu">EU &amp; International</label>
+  </fieldset>
+  <ol class="radar" data-radar>
+    {% set heute_gezeigt = namespace(ja=false) %}
+    {% for e in zeitleiste %}
+    {% if not e.vergangen and not heute_gezeigt.ja %}{% set heute_gezeigt.ja = true %}
+    <li class="heute" data-spur="alle"><time datetime="{{ karten_stand }}">{{ karten_stand|dkurz }}</time><span class="punkt" aria-hidden="true"></span><div><h3>Heute – Stand dieser Seite</h3></div></li>
+    {% endif %}
+    {% set q = quellen_d[e.quelle] %}
+    <li class="{{ 'vergangen' if e.vergangen else 'zukunft' }}" data-spur="{{ e.spur }}">
+      <time datetime="{{ e.datum }}">{{ e.datum_text if e.datum_text is defined else e.d|dkurz }}</time>
+      <span class="punkt" aria-hidden="true"></span>
+      <div>
+        <h3>{{ e.titel }}</h3>
+        <p>{{ e.text|gl }}</p>
+        <div class="meta"><span class="spur">{{ e.spur_text }}</span><span class="status status-{{ e.status }}">{{ e.status_text }}</span><a class="qref" href="{{ q.url }}" target="_blank" rel="noopener" title="{{ q.titel }}">{{ q.herausgeber.split(' (')[0] }}</a></div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <p style="margin-top:2rem"><a class="pfeil-link" href="{{ url('wissen/eu-ai-act/') }}">Betrifft mich der EU AI Act? {{ icon("arrow", 15) }}</a></p>
+</div>
+{% endblock %}

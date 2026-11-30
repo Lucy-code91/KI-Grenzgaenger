@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, stand, qliste with context %}
+{% block title %}Quellen: Worauf sich unsere Antworten stützen{% endblock %}
+{% block description %}Alle Quellen des KI-Grenzgängers mit Herausgeber, Datum und Prüfstatus – Behörden und Gesetze zuerst, Kanzleien und Fachmedien ergänzend.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap">
+    {{ brot([("Wissen", "wissen/"), ("Quellen", "")]) }}
+    <h1>Quellen</h1>
+    <p class="lead">{{ quellen|length }} Quellen, alle am {{ karten_stand|datum }} aufgerufen. Behörden, Gesetze und EU-Stellen stehen zuerst; Kanzleien, Studien und Fachmedien ergänzen.</p>
+    {{ stand() }}
+  </div>
+</div>
+<div class="wrap inhalt schmal">
+  {% set primaer = quellen|selectattr("primaer")|list %}
+  {% set sekundaer = quellen|rejectattr("primaer")|list %}
+  <section>
+    <h2>Behörden, Gesetze, EU</h2>
+    {{ qliste(primaer) }}
+  </section>
+  <section class="abschnitt">
+    <h2>Kanzleien, Verbände, Studien, Medien</h2>
+    {{ qliste(sekundaer) }}
+  </section>
+  <p class="muted klein" style="margin-top:2rem">Gesetzestexte auf Fedlex laden ihren Inhalt nur mit JavaScript. Das Datenschutzgesetz verlinken wir darum als amtliche PDF-Fassung, das Strafgesetzbuch über LexFind. Fehler oder veraltete Links? <a href="{{ url('ueber/') }}#fehler">Melden Sie es uns.</a></p>
+</div>
+{% endblock %}

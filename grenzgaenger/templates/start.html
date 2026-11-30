@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_makros.html" import kampel with context %}
+{% block title %}Was darf ich mit KI? Klare Antworten für Schweizer KMU{% endblock %}
+{% block body_class %}seite-start{% endblock %}
+{% block content %}
+
+<section class="s-held">
+  <div class="wrap">
+    <h1>Was darf ich mit KI?</h1>
+    <p class="s-unter">Klare Antworten für Schweizer KMU – mit Ampel, in einem Satz.</p>
+    <form class="s-suche" action="{{ url('darf-ich/') }}" method="get" role="search">
+      {{ icon("search", 22) }}
+      <label class="sr" for="start-q">Was möchten Sie mit KI tun?</label>
+      <input id="start-q" name="q" placeholder="z. B. Bewerbungen sortieren" autocomplete="off">
+      <button class="btn btn-p" type="submit">Antwort finden</button>
+    </form>
+    <p class="s-tipps">Oft gesucht:
+      <a href="{{ url('darf-ich/') }}?q=ChatGPT">ChatGPT</a>
+      <a href="{{ url('darf-ich/') }}?q=Bewerbung">Bewerbungen</a>
+      <a href="{{ url('darf-ich/') }}?q=Meeting">Meetings</a>
+      <a href="{{ url('darf-ich/') }}?q=Chatbot">Chatbot</a>
+    </p>
+  </div>
+</section>
+
+<section class="s-block wrap" aria-labelledby="regel-titel">
+  <h2 id="regel-titel">Es kommt auf die Daten an</h2>
+  <ol class="s-regel">
+    {% for s in stufen %}
+    <li>{{ kampel(s.ton, true) }}<h3>{{ s.titel }}</h3><p>{{ s.folge }}</p></li>
+    {% endfor %}
+  </ol>
+  <a class="pfeil-link" href="{{ url('daten-einordnen/') }}">Welche Daten habe ich? {{ icon("arrow", 16) }}</a>
+</section>
+
+<section class="s-block wrap" aria-labelledby="top-titel">
+  <h2 id="top-titel">Häufig gefragt</h2>
+  <ul class="s-fragen">
+    {% for k in top[:5] %}<li><a href="{{ url(k.pfad) }}">{{ kampel(k.ampel) }}<span>{{ k.titel }}</span>{{ icon("arrow", 18) }}</a></li>{% endfor %}
+  </ul>
+  <a class="pfeil-link" href="{{ url('darf-ich/') }}">Alle {{ karten_anzahl }} Fragen {{ icon("arrow", 16) }}</a>
+</section>
+
+<section class="s-block wrap" aria-labelledby="wege-titel">
+  <h2 id="wege-titel">Was brauchen Sie?</h2>
+  <ul class="s-wege">
+    <li><a href="{{ url('berater/') }}"><b>Ein passendes Tool</b><span>Drei Fragen, dann sehen Sie, was zu Ihren Daten passt.</span>{{ icon("arrow", 20) }}</a></li>
+    <li><a href="{{ url('absichern/') }}"><b>Ordnung im Betrieb</b><span>Fünf Schritte mit Vorlagen zum Kopieren.</span>{{ icon("arrow", 20) }}</a></li>
+    <li><a href="{{ url('absichern/notfall/') }}"><b>Hilfe bei einer Panne</b><span>Was jetzt zu tun ist – Schritt für Schritt.</span>{{ icon("arrow", 20) }}</a></li>
+  </ul>
+</section>
+{% endblock %}

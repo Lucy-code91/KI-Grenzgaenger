@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_makros.html" import kampel, brot with context %}
+{% block title %}{% if art == "frage" %}Welche Daten habe ich?{% else %}Ihre Daten: {{ label }}{% endif %}{% endblock %}
+{% block description %}In drei Fragen herausfinden, welche Art von Daten Sie mit KI bearbeiten – und was dafür gilt.{% endblock %}
+{% block head %}{% if pfad != "daten-einordnen/" %}<meta name="robots" content="noindex, follow">{% endif %}{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Darf ich das?", "darf-ich/"), ("Daten einordnen", "" if pfad == "daten-einordnen/" else "daten-einordnen/")]) }}
+    {% if art == "frage" %}
+    <div class="fortschritt" aria-hidden="true">{% for n in range(1, total + 1) %}<i class="{% if n <= nr %}on{% endif %}"></i>{% endfor %}</div>
+    <p class="frage-label">Frage {{ nr }} von höchstens {{ total }}</p>
+    <h1>{{ frage.frage }}</h1>
+    <p class="lead">{{ frage.hilfe }}</p>
+    {% else %}
+    <div class="fortschritt" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on letzt"></i></div>
+    <p class="frage-label">Ergebnis</p>
+    <h1>{{ label }}</h1>
+    <p class="lead">{{ e.text }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="wrap schmal inhalt">
+  {% if art == "frage" %}
+  <div class="optionen" role="list">
+    {% for a in antworten %}<a class="option" role="listitem" href="{{ url(a.pfad) }}">{{ a.text }}{{ icon("arrow", 18) }}</a>{% endfor %}
+  </div>
+  <p class="btns" style="margin-top:2rem">
+    {% if zurueck %}<a class="btn btn-t" href="{{ url(zurueck) }}">← Eine Frage zurück</a>{% endif %}
+    <a class="btn btn-t" href="{{ url('darf-ich/') }}">Lieber direkt alle Fragen ansehen</a>
+  </p>
+  {% else %}
+  <div class="kasten">
+    <p><b>Was dazu zählt:</b> {{ beschreibung|gl }}</p>
+    <p><b>Tipp:</b> {{ e.tipp }}</p>
+  </div>
+  <div class="btns" style="margin-top:2rem">
+    <a class="btn btn-p" href="{{ url('darf-ich/') }}?daten={{ klasse }}">{{ anzahl }} passende Fragen ansehen {{ icon("arrow", 18) }}</a>
+    <a class="btn btn-s" href="{{ url('berater/' ~ stufe ~ '/') }}">Tools für {{ stufe_label }}</a>
+    <button type="button" class="btn btn-t nur-js" data-profil-daten="{{ klasse }}">{{ icon("check", 17) }} Als meine Sicht merken</button>
+  </div>
+
+  {% if karten %}
+  <section class="abschnitt">
+    <h2>Typische Fragen zu diesen Daten</h2>
+    <ul class="mini-liste">{% for k in karten %}<li><a href="{{ url(k.pfad) }}">{{ kampel(k.ampel) }}<span>{{ k.titel }}</span></a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  <p style="margin-top:2.5rem"><a class="btn btn-t" href="{{ url('daten-einordnen/') }}">↺ Neu beginnen</a></p>
+  {% endif %}
+</div>
+{% endblock %}

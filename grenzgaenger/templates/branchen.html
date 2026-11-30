@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, stand with context %}
+{% block title %}KI nach Branche: Was gilt für meinen Betrieb?{% endblock %}
+{% block description %}Für 14 Branchen die wichtigsten Regeln zu KI: Treuhand, Arztpraxis, Kanzlei, Handel, Gastronomie, Bau und mehr.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap">
+    {{ brot([("Darf ich das?", "darf-ich/"), ("Branchen", "")]) }}
+    <h1>Was gilt in Ihrer Branche?</h1>
+    <p class="lead">Jede Branche hat ihre eigenen heiklen Punkte. Wählen Sie Ihre – dann sehen Sie drei Hinweise, die passenden Fragen und geeignete Tools.</p>
+    {{ stand() }}
+  </div>
+</div>
+<div class="wrap inhalt">
+  <ul class="branchen-raster">
+    {% for bid, b, label in branchen %}
+    <li><a href="{{ url('branchen/' ~ bid ~ '/') }}">{{ icon(b.icon, 24) }}<span><b>{{ b.titel }}</b><small>{{ label }}</small></span></a></li>
+    {% endfor %}
+  </ul>
+  <p class="muted" style="margin-top:2rem">Ihre Branche fehlt? Die meisten Fragen gelten für alle Betriebe: <a href="{{ url('darf-ich/') }}">alle Fragen ansehen</a>.</p>
+</div>
+{% endblock %}

@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- Vorlage für das Vorschaubild (grenzgaenger/static/og-bild.png, 1200×627 – genau die Grösse, die LinkedIn anzeigt; so verkleinert LinkedIn nicht selbst).
      Alles Wichtige steht in der Mitte (627×627): WhatsApp & Co. schneiden daraus ein Quadrat aus.
+     Gestaltung nach Style Guide «klassisch»: dunkles Feld (Navy-Verlauf), Cyan nur auf dunklem Grund.
      Neu erzeugen:  .venv\Scripts\python design\build_og_bild.py -->
 <html lang="de-CH">
 <head>
@@ -8,29 +9,36 @@
 <style>
   html, body { margin: 0; width: 1200px; height: 627px; overflow: hidden; }
   body {
-    background: #faf9f5; color: #141413; font-family: "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(120% 140% at 50% 0%, #1e3a60 0%, #0f1c2e 70%); color: #fff;
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
     position: relative;
   }
   /* Grenzlinien links und rechts – ausserhalb des quadratischen Ausschnitts */
-  .grenze { position: absolute; top: 70px; bottom: 70px; width: 0; border-left: 5px dashed #cdb8a8; }
-  .grenze.l { left: 205px; } .grenze.r { right: 205px; }
+  .grenze { position: absolute; top: 80px; bottom: 80px; width: 0; border-left: 4px dashed rgba(255,255,255,.22); }
+  .grenze.l { left: 210px; } .grenze.r { right: 210px; }
   .pfeil { position: absolute; top: 50%; width: 150px; height: 60px; margin-top: -30px; }
-  .pfeil.l { left: 130px; } .pfeil.r { right: 130px; }
-  .m { width: 112px; height: 112px; border-radius: 28px; background: #c96442; display: grid; place-items: center; margin-bottom: 22px; }
-  .name { font-family: "Palatino Linotype", Palatino, Georgia, serif; font-size: 50px; margin-bottom: 26px; }
-  .name b { color: #c96442; font-weight: 500; }
-  h1 { font-family: "Palatino Linotype", Palatino, Georgia, serif; font-weight: 500; font-size: 46px; line-height: 1.15; margin: 0; max-width: 560px; color: #24231f; }
-  .unten { position: absolute; bottom: 0; left: 0; right: 0; height: 14px; background: #c96442; }
+  .pfeil.l { left: 135px; } .pfeil.r { right: 135px; }
+  .marke { display: flex; align-items: center; gap: 16px; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 30px; }
+  .m { width: 64px; height: 64px; border-radius: 16px; background: #fff; display: grid; place-items: center; }
+  .marke b { color: #2ee6e6; }
+  h1 { font-size: 64px; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; font-weight: 700; }
+  p { font-size: 27px; line-height: 1.35; margin: 0 0 30px; color: #c3d0e2; font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+  .ampeln { display: flex; gap: 12px; }
+  .a { display: flex; align-items: center; gap: 10px; font: 700 22px "Segoe UI", sans-serif; padding: 9px 16px 9px 10px; border-radius: 9px; }
+  .a i { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; font-style: normal; font-size: 18px; }
+  .a-g { background: #e2f3e9; color: #1d7a4a; } .a-g i { background: #22995a; color: #fff; }
+  .a-y { background: #fbf1d6; color: #875a00; } .a-y i { background: #d49a0b; color: #3a2800; }
+  .a-r { background: #fbe4e1; color: #b42318; } .a-r i { background: #d92d20; color: #fff; }
 </style>
 </head>
 <body>
   <div class="grenze l"></div><div class="grenze r"></div>
-  <svg class="pfeil l" viewBox="0 0 150 60"><path d="M10 30h120M112 14l18 16-18 16" fill="none" stroke="#c96442" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></svg>
-  <svg class="pfeil r" viewBox="0 0 150 60"><path d="M10 30h120M112 14l18 16-18 16" fill="none" stroke="#c96442" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/></svg>
-  <div class="m"><svg viewBox="0 0 24 24" width="66" height="66"><path d="M12 3v3M12 9.5v5M12 18v3M4 12h15M15.5 8.5 19 12l-3.5 3.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="name"><b>KI</b>-Grenzgänger</div>
-  <h1>Welche KI geht<br>mit Ihren Firmendaten<br>über die Grenze?</h1>
-  <div class="unten"></div>
+  <svg class="pfeil l" viewBox="0 0 150 60"><path d="M10 30h120M112 14l18 16-18 16" fill="none" stroke="#2ee6e6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>
+  <svg class="pfeil r" viewBox="0 0 150 60"><path d="M10 30h120M112 14l18 16-18 16" fill="none" stroke="#2ee6e6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>
+  <div class="marke"><span class="m"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M12 3v3M12 9.5v5M12 18v3M4 12h11" fill="none" stroke="#0f1c2e" stroke-width="2.3" stroke-linecap="round"/><path d="M15.5 8.5 19 12l-3.5 3.5" fill="none" stroke="#2e6bdb" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>KI</b>-Grenzgänger</span></div>
+  <h1>Was darf ich mit KI?</h1>
+  <p>Klare Antworten für Schweizer KMU –<br>mit Ampel, Beispiel und Quellen</p>
+  <div class="ampeln"><span class="a a-g"><i>✓</i>Ja</span><span class="a a-y"><i>!</i>Ja, wenn …</span><span class="a a-r"><i>✕</i>Nein</span></div>
 </body>
 </html>

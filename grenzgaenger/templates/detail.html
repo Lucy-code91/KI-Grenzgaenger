@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_makros.html" import kat, ort %}
+{% from "_makros.html" import kat, ort with context %}
 {% block title %}{{ tool.name }}{% endblock %}
 {% block description %}{{ tool.name }} ({{ tool.anbieter }}): Datenort {{ tool.dh.label }}, Personendaten «{{ tool.ampel_pd.label }}», Berufsgeheimnis «{{ tool.ampel_bg.label }}». Steckbrief im KI-Grenzgänger.{% endblock %}
 {% block content %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, stand, kampel, qliste with context %}
+{% block title %}Betrifft mich der EU AI Act? Vier Fragen für Schweizer KMU{% endblock %}
+{% block description %}Der EU AI Act gilt auch für Schweizer Firmen, wenn ihre KI in der EU wirkt. Vier Fragen zeigen, welche Pflichten Sie treffen – mit Fristen und Risikostufen.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Wissen", "wissen/"), ("EU AI Act", "")]) }}
+    <h1>Betrifft mich der EU AI Act?</h1>
+    <p class="lead">{{ eu.kurz|gl }}</p>
+    {{ stand() }}
+  </div>
+</div>
+<div class="wrap schmal inhalt">
+  <form id="eu-baum" class="no-print">
+    <ol class="eu-fragen">
+      {% for f in eu.fragen %}
+      <li>
+        <div>
+          <h3>{{ f.frage }}</h3>
+          <p>{{ f.hilfe }}</p>
+          <fieldset class="schalter nur-js" aria-label="{{ f.frage }}">
+            <label><input type="radio" name="{{ f.id }}" value="ja">Ja</label>
+            <label><input type="radio" name="{{ f.id }}" value="nein">Nein</label>
+            <label><input type="radio" name="{{ f.id }}" value="weiss">Weiss nicht</label>
+          </fieldset>
+          <div class="eu-ja kasten" data-eu-ja="{{ f.id }}">
+            <p><b>Wenn ja:</b> {{ f.ja|gl }}</p>
+            {% if eu_karten[f.id] %}<p class="klein">{% for k in eu_karten[f.id] %}<a href="{{ url(k.pfad) }}">{{ k.titel }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="ergebnis flaeche nur-js" data-eu-ergebnis hidden style="margin-top:2rem" aria-live="polite">
+      <h2>Ihre Einschätzung</h2>
+      <div data-eu-text></div>
+    </div>
+    <div hidden data-eu-nein>{{ eu.nein_alle }}</div>
+  </form>
+
+  <section class="abschnitt">
+    <h2>Die vier Risikostufen</h2>
+    <ul class="risiko">
+      {% for s in eu.stufen %}
+      <li><span class="stufe-l"><i class="dot-{{ 'gelb' if s.ton == 'orange' else s.ton }}" style="{% if s.ton == 'orange' %}background:var(--orange-mark){% endif %}"></i>{{ s.stufe }}</span><span>{{ s.beispiele }}</span><span class="folge">{{ s.folge }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="abschnitt">
+    <h2>Gut zu wissen</h2>
+    <ul class="haken">{% for z in eu.zusatz %}<li>{{ z|gl }}</li>{% endfor %}</ul>
+    <p><a class="pfeil-link" href="{{ url('wissen/was-kommt/') }}">Alle Fristen im Rechts-Radar {{ icon("arrow", 15) }}</a></p>
+  </section>
+
+  <section class="abschnitt">
+    <details class="fachleute">
+      <summary><span>Quellen<small>Abgerufen am {{ karten_stand|datum }}</small></span>{{ icon("chev", 22) }}</summary>
+      {{ qliste(quellen_q) }}
+    </details>
+  </section>
+</div>
+{% endblock %}
