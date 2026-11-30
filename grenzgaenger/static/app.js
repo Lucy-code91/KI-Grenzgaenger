@@ -18,22 +18,13 @@ const relevanz = (t, woerter) => {
   return p;
 };
 const suchwoerter = (q) => q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-// Fragen-Suche: Die Fragen nennen meist «ChatGPT» oder «KI-Tool» stellvertretend für alle Assistenten.
-// Wer nach einem anderen Produkt sucht, soll dieselben Fragen finden.
+// Fragen-Suche: die Engine steht in suche.js (ganze Fragen, Wortstämme, Synonyme, Tippfehler).
+// Nennt jemand ein KI-Produkt, zeigt die Fragen-Seite zusätzlich den Weg ins Tool-Verzeichnis.
 const PRODUKTE = ["chatgpt", "claude", "gemini", "copilot", "mistral", "perplexity", "deepseek", "grok", "llama",
   "openai", "anthropic"];
-const KI_ASSISTENTEN = [...PRODUKTE, "ki-tool", "ki-assistent", "ki-chat", "sprachmodell"];
-const SYNONYME = [
-  KI_ASSISTENTEN,
-  ["deepl", "übersetz"],
-  ["teams", "zoom", "meeting", "transkri"],
-  ["bewerb", "rekrut", "stelleninserat"],
-];
-const fragenWort = (w) => {
-  const g = SYNONYME.find((g) => g.some((s) => w.includes(s) || (w.length >= 5 && s.startsWith(w))));
-  return g ? [w, ...g] : [w];
-};
 const istProduktname = (w) => PRODUKTE.some((s) => w.includes(s));
+const AMPEL_MINI = { gruen: ["✓", "Ja"], gelb: ["!", "Ja, wenn …"], rot: ["✕", "Grundsätzlich nein"] };
+const ampelMini = (a) => `<span class="ka ka-${a} ka-mini" title="${AMPEL_MINI[a][1]}"><i aria-hidden="true">${AMPEL_MINI[a][0]}</i><span class="sr">${AMPEL_MINI[a][1]}:</span></span>`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -41,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initDetails(document);
   initVerzeichnis();
   initSuche();
+  initStartSuche();
   initZurueck();
   initMenu();
   initGlossar();
@@ -161,10 +153,9 @@ async function startListe(p, t) {
   const rang = { rot: 0, gelb: 1, gruen: 2 };
   const passend = karten.filter((k) => (!p.branche || k.b.includes(p.branche)) && (!p.daten || k.d.includes(p.daten)));
   passend.sort((a, b) => (b.b.includes(p.branche) - a.b.includes(p.branche)) || (rang[a.a] - rang[b.a]));
-  const ampel = { gruen: ["✓", "Ja"], gelb: ["!", "Ja, wenn …"], rot: ["✕", "Grundsätzlich nein"] };
   box.querySelector("[data-profil-liste-titel]").textContent = `Für Ihre Sicht: ${t}`;
   box.querySelector("[data-profil-ziel]").innerHTML = passend.slice(0, 5).map((k) =>
-    `<li><a class="kzeile-link" href="${ROOT}${k.p}"><span class="ka ka-${k.a}"><i aria-hidden="true">${ampel[k.a][0]}</i>${ampel[k.a][1]}</span><span><span class="kt">${esc(k.t)}</span><span class="kk">${esc(k.k)}</span></span></a></li>`).join("");
+    `<li><a class="kzeile-link" href="${ROOT}${k.p}"><span class="ka ka-${k.a}"><i aria-hidden="true">${AMPEL_MINI[k.a][0]}</i>${AMPEL_MINI[k.a][1]}</span><span><span class="kt">${esc(k.t)}</span><span class="kk">${esc(k.k)}</span></span></a></li>`).join("");
   const q = new URLSearchParams();
   if (p.branche) q.set("branche", p.branche);
   if (p.daten) q.set("daten", p.daten);
@@ -183,7 +174,18 @@ function initFragen() {
   const keine = document.querySelector("[data-keine]");
   const profilHinweis = document.querySelector("[data-profil-filter]");
   const toolHinweis = document.querySelector("[data-tool-hinweis]");
+  const gruppenBox = document.querySelector("[data-gruppen]");
+  const rangliste = document.querySelector("[data-rangliste]");
+  const beste = rangliste && rangliste.querySelector("[data-beste]");
+  const weitere = rangliste && rangliste.querySelector("[data-weitere]");
+  const weitereTitel = rangliste && rangliste.querySelector("[data-weitere-titel]");
   const AMPELN = ["gruen", "gelb", "rot"];
+  // Jede Zeile merkt sich ihre Gruppe, damit sie nach einer Suche dorthin zurückkehrt
+  zeilen.forEach((li, i) => { li._heim = li.parentElement; li._nr = i; });
+  const idx = window.Suche && rangliste ? Suche.index(zeilen.map((li) => ({
+    li, id: li.dataset.id, titel: li.querySelector(".kt").textContent, stichworte: (li.dataset.w || "").split("|"), text: li.dataset.s,
+  }))) : null;
+  let aufgeklappt = null;
 
   const ausParams = (p) => ({
     q: p.get("q") || "", branche: p.get("branche") || "", daten: p.get("daten") || "", kat: p.get("kat") || "",
@@ -204,8 +206,14 @@ function initFragen() {
     if (p.branche || p.daten) { s = { ...s, branche: p.branche || "", daten: p.daten || "" }; ausProfil = true; }
   }
 
-  const zeigen = (url = true) => {
-    const woerter = suchwoerter(s.q).map(fragenWort);
+  // aufklappen=true: beim Laden und nach Enter die beste Antwort gleich öffnen (beim Tippen nicht – das springt)
+  const zeigen = (url = true, aufklappen = false) => {
+    const woerter = suchwoerter(s.q);
+    // Mit Engine: Rangliste nach Punkten; ohne (Skript fehlt): jedes Wort muss vorkommen
+    // Nur Füllwörter («Darf ich?») sind keine Suche: dann bleibt alles sichtbar
+    const treffer = idx && Suche.woerter(s.q).length ? Suche.suchen(idx, s.q) : null;
+    const rang = treffer && treffer.length ? new Map(treffer.map((t, i) => [t.karte.li, i])) : null;
+    const textOk = (li) => (treffer ? !!rang && rang.has(li) : idx || woerter.every((w) => li.dataset.s.includes(w)));
     let n = 0;
     zeilen.forEach((li) => {
       const d = li.dataset;
@@ -214,10 +222,32 @@ function initFragen() {
         && (!s.kat || d.kat === s.kat)
         && (!s.ampel.length || s.ampel.includes(d.a))
         && (!s.eu || d.eu === "1")
-        && woerter.every((g) => g.some((w) => d.s.includes(w)));
+        && textOk(li);
       li.hidden = !ok;
       if (ok) n++;
     });
+    if (rangliste) {
+      const sichtbar = rang ? zeilen.filter((li) => !li.hidden).sort((a, b) => rang.get(a) - rang.get(b)) : [];
+      if (sichtbar.length) {
+        beste.replaceChildren(sichtbar[0]);
+        weitere.replaceChildren(...sichtbar.slice(1));
+        weitereTitel.hidden = sichtbar.length < 2;
+      } else {
+        // Zurück in die Gruppen, in der ursprünglichen Reihenfolge
+        [...beste.children, ...weitere.children].sort((a, b) => a._nr - b._nr).forEach((li) => {
+          const nach = [...li._heim.children].find((x) => x._nr > li._nr);
+          li._heim.insertBefore(li, nach || null);
+        });
+      }
+      rangliste.hidden = !sichtbar.length;
+      gruppenBox.hidden = !!sichtbar.length;
+      if (aufklappen || !sichtbar.length) {
+        if (aufgeklappt) aufgeklappt.open = false;
+        aufgeklappt = null;
+        const d = sichtbar.length && sichtbar[0].querySelector("details");
+        if (d && !d.open) { d.open = true; aufgeklappt = d; }
+      }
+    }
     // Branchenspezifische Fragen zuerst
     gruppen.forEach((g) => {
       const ul = g.querySelector("ul");
@@ -260,11 +290,11 @@ function initFragen() {
   formular(s);
   const mehr = form.querySelector("[data-mehr-filter]");
   if (mehr && (s.branche || s.daten || s.kat || s.eu)) mehr.open = true;
-  zeigen(!ausProfil);
-  form.addEventListener("change", () => { s = ausFormular(); ausProfil = false; zeigen(); });
+  zeigen(!ausProfil, true);
+  form.addEventListener("change", (e) => { if (e.target === form.q) return; s = ausFormular(); ausProfil = false; zeigen(); });
   let timer;
   form.q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { s = ausFormular(); ausProfil = false; zeigen(); }, 120); });
-  form.addEventListener("submit", (e) => { e.preventDefault(); s = ausFormular(); zeigen(); });
+  form.addEventListener("submit", (e) => { e.preventDefault(); s = ausFormular(); zeigen(true, true); });
   document.querySelectorAll("[data-zuruecksetzen]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
     s = ausParams(new URLSearchParams()); ausProfil = false; formular(s); zeigen();
@@ -766,6 +796,76 @@ function initSuche() {
     }
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".vb-comp")) sugg.hidden = true; });
+}
+
+/* ---------- Startseite: passende Fragen schon beim Tippen ---------- */
+// Pfeiltasten wählen, Enter öffnet die gewählte Frage; ohne Auswahl geht Enter wie bisher zur Fragen-Seite.
+function initStartSuche() {
+  const eingabe = document.getElementById("start-q");
+  const box = document.getElementById("start-sugg");
+  if (!eingabe || !box || !window.Suche) return;
+  const form = eingabe.form;
+  let idx = null, laden = null, links = [], sel = -1, timer;
+  const holen = () => laden || (laden = fetch(ROOT + "karten.json").then((r) => r.json())
+    .then((d) => (idx = Suche.index(d.map((k) => ({ ...k, titel: k.t, stichworte: k.w, text: k.s })))))
+    .catch(() => (idx = Suche.index([]))));
+
+  const zu = () => { box.hidden = true; eingabe.setAttribute("aria-expanded", "false"); eingabe.removeAttribute("aria-activedescendant"); sel = -1; };
+  const markieren = (i) => {
+    sel = i;
+    links.forEach((a, j) => { a.classList.toggle("sel", j === sel); a.setAttribute("aria-selected", j === sel ? "true" : "false"); });
+    if (sel >= 0) eingabe.setAttribute("aria-activedescendant", links[sel].id); else eingabe.removeAttribute("aria-activedescendant");
+  };
+  const zeigen = async () => {
+    await holen();
+    const q = eingabe.value.trim();
+    const treffer = q ? Suche.suchen(idx, q).slice(0, 5) : [];
+    if (!treffer.length) { zu(); links = []; return; }
+    const alle = `${ROOT}darf-ich/?q=${encodeURIComponent(q)}`;
+    // Der beste Treffer zeigt gleich die Antwort in einem Satz
+    box.innerHTML = treffer.map(({ karte: k }, i) =>
+      `<a id="start-sugg-${i}" role="option" href="${ROOT}${k.p}"${i ? "" : ' class="s-sugg-erst"'}>${ampelMini(k.a)}<span><span class="s-sugg-t">${esc(k.titel)}</span>${i ? "" : `<span class="s-sugg-k">${esc(k.k)}</span>`}</span></a>`).join("")
+      + `<a id="start-sugg-alle" role="option" class="s-sugg-alle" href="${alle}">Alle passenden Fragen zeigen →</a>`;
+    links = [...box.querySelectorAll("a")];
+    box.hidden = false;
+    eingabe.setAttribute("aria-expanded", "true");
+    markieren(-1);
+  };
+  eingabe.addEventListener("focus", () => { holen(); if (eingabe.value.trim()) zeigen(); });
+  eingabe.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(zeigen, 60); });
+  eingabe.addEventListener("keydown", (e) => {
+    if (box.hidden || !links.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const n = links.length;
+      markieren(e.key === "ArrowDown" ? (sel + 1) % n : (sel - 1 + n) % n);
+    } else if (e.key === "Enter" && sel >= 0) {
+      e.preventDefault();
+      location.href = links[sel].href;
+    } else if (e.key === "Escape") {
+      zu();
+    }
+  });
+  document.addEventListener("click", (e) => { if (!form.contains(e.target)) zu(); });
+
+  // Beispielfragen: sichtbar ins Feld tippen, dann gehen die Vorschläge auf (ohne Animation bei reduzierter Bewegung)
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tippen;
+  document.querySelectorAll("[data-beispiel]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    clearInterval(tippen);
+    const text = a.textContent.replace(/[«»]/g, "").trim();
+    eingabe.focus();
+    if (ruhig) { eingabe.value = text; zeigen(); return; }
+    let i = 0;
+    eingabe.value = "";
+    tippen = setInterval(() => {
+      eingabe.value = text.slice(0, ++i);
+      if (i % 4 === 0 || i === text.length) zeigen();
+      if (i === text.length) clearInterval(tippen);
+    }, 28);
+  }));
 }
 
 /* ---------- Zurück-Link: Filter/Antworten beibehalten ---------- */

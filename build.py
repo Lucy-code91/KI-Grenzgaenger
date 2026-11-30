@@ -1,6 +1,6 @@
 """Baut die statische Website nach _site/ (für GitHub Pages).
 
-    python build.py            # prüfen (datencheck) und bauen
+    python build.py            # prüfen (datencheck), bauen und Suche testen (tests/suchtest.js, braucht Node)
     python build.py --serve    # bauen, lokal unter http://127.0.0.1:8000 anzeigen und bei Änderungen neu bauen
 """
 from __future__ import annotations
@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import shutil
 import subprocess
 import sys
 import threading
@@ -40,6 +41,22 @@ def build(still_pruefen: bool = False) -> bool:
         bauen(ZIEL)
     except BuildFehler as exc:
         print(f"Build abgebrochen: {exc}")
+        return False
+    return suchtest(still_pruefen)
+
+
+def suchtest(still: bool = False) -> bool:
+    """Prüft die Fragen-Suche mit echten Formulierungen (tests/suchtest.js). Braucht Node; fehlt es, nur ein Hinweis."""
+    node = shutil.which("node")
+    if not node:
+        print("Hinweis: Node ist nicht installiert – der Suchtest (tests/suchtest.js) wurde übersprungen.")
+        return True
+    erg = subprocess.run([node, str(PROJEKT / "tests" / "suchtest.js"), str(ZIEL / "karten.json")],
+                         capture_output=True, text=True, encoding="utf-8")
+    if erg.returncode or not still:
+        print(erg.stdout.strip() or erg.stderr.strip())
+    if erg.returncode:
+        print("Build abgebrochen: Die Fragen-Suche findet nicht mehr, was sie finden soll (siehe oben).")
         return False
     return True
 

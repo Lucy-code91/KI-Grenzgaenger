@@ -347,6 +347,10 @@ a.qref:hover { color: var(--blau-text); background: var(--blau-soft); }
 .sg-fw h4 { margin-bottom: .45rem; }
 .sg-fw .haken { font-size: .97rem; }
 .keine-treffer { padding: 2.5rem 0; text-align: center; }
+/* Fragen-Suche: bester Treffer oben, aufgeklappt */
+.rang-label { font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+.rangliste [data-beste] { background: var(--flaeche); border-radius: 0 0 var(--r) var(--r); }
+.rang-titel { font-size: 1.15rem; margin: 2.5rem 0 .8rem; }
 
 /* Karte (Einzelseite) */
 .karte-kopf h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); max-width: 52rem; }
@@ -1036,11 +1040,26 @@ fieldset.radar-filter { margin-bottom: 2.5rem; }
 .s-suche { display: flex; align-items: center; gap: .6rem; background: var(--flaeche); border: 1px solid var(--linie-2); border-radius: 14px;
   padding: .45rem .45rem .45rem 1.2rem; box-shadow: var(--schatten); text-align: left; transition: border-color .15s; }
 .s-suche:focus-within { border-color: var(--blau); }
+.s-suche { position: relative; }
+/* Vorschläge unter dem Suchfeld der Startseite */
+.s-sugg { position: absolute; top: calc(100% + .4rem); left: 0; right: 0; background: var(--flaeche); border: 1px solid var(--linie);
+  border-radius: 12px; box-shadow: var(--schatten); overflow: hidden; z-index: 20; text-align: left; }
+.s-sugg a { display: flex; align-items: flex-start; gap: .8rem; padding: .75rem 1rem; border-top: 1px solid var(--linie);
+  color: var(--navy); text-decoration: none; font-size: 1rem; line-height: 1.4; }
+.s-sugg a:first-child { border-top: 0; }
+.s-sugg a:hover, .s-sugg a.sel { background: var(--tint); }
+.s-sugg .ka-mini { flex: none; }
+.s-sugg-t, .s-sugg-k { display: block; }
+.s-sugg-erst .s-sugg-t { font-weight: 650; }
+.s-sugg-k { margin-top: .2rem; font-size: .92rem; color: var(--muted); }
+.s-sugg a.s-sugg-alle { font-size: .92rem; font-weight: 600; color: var(--blau); background: var(--flaeche-2); }
+.s-sugg a.s-sugg-alle:hover, .s-sugg a.s-sugg-alle.sel { background: var(--tint); }
 .s-suche > svg { color: var(--muted); }
 .s-suche input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 1.1rem; padding: .8rem 0; color: var(--navy); }
 .s-suche input::placeholder { color: var(--muted); }
 .s-tipps { margin: 1.4rem 0 0; font-size: .95rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; }
 .s-tipps a { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--linie-2); }
+.s-tipps > span { flex-basis: 100%; }
 .s-tipps a:hover { text-decoration-color: var(--blau); }
 
 .s-block { padding-top: 6rem; max-width: calc(880px + 2 * var(--rand)); }

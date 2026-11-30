@@ -773,13 +773,14 @@ def bauen(ziel: Path, log=print) -> int:
     datei_schreiben(ziel / "llms.txt", llms)
     datei_schreiben(ziel / "llms-full.txt", llms_voll)
 
-    # Suchdaten: Tools (Vorschläge im Berater) und Karten (Startseite, Profil)
+    # Suchdaten: Tools (Vorschläge im Berater) und Karten (Suche auf Startseite und Fragen-Seite, Profil)
     datei_schreiben(ziel / "suche.json", json.dumps(
         [{"id": t.id, "name": t.name, "kat": t.kat["label"], "ort": t.dh["label"], "dh": t.datenhaltung, "such": t.suchtext,
           "n": t.name.lower(), "a": t.anbieter.lower(), "k": t.such_kategorie, "r": t.ampel_pd["rang"]}
          for t in v.tools], ensure_ascii=False))
     datei_schreiben(ziel / "karten.json", json.dumps(
-        [{"id": k.id, "p": k.pfad, "t": k.titel, "a": k.ampel, "k": k.kurz_einfach, "b": k.branchen, "d": k.datenklassen}
+        [{"id": k.id, "p": k.pfad, "t": k.titel, "a": k.ampel, "k": k.kurz_einfach, "b": k.branchen, "d": k.datenklassen,
+          "w": k.stichworte, "s": k.suchtext}
          for k in inh.karten], ensure_ascii=False))
 
     # Statische Dateien

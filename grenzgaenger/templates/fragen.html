@@ -12,8 +12,8 @@
     <form class="filterleiste" id="kfilter" action="./" method="get" role="search">
       <div class="suche-gross" id="suche">
         {{ icon("search", 22) }}
-        <label class="sr" for="kq">Frage suchen</label>
-        <input id="kq" name="q" type="search" placeholder="Stichwort, z. B. Bewerbung" autocomplete="off">
+        <label class="sr" for="kq">Frage suchen: Stichwort oder ganze Frage</label>
+        <input id="kq" name="q" type="search" placeholder="Stichwort oder ganze Frage, z. B. Bewerbung" autocomplete="off">
         <button class="btn btn-p js-weg" type="submit">Suchen</button>
       </div>
       <div class="filter-reihe">
@@ -51,6 +51,13 @@
   <p class="leise" data-tool-hinweis data-ziel="{{ url('verzeichnis/') }}" hidden>Die Fragen gelten für alle KI-Assistenten. Wie <span data-produkt></span> beim Datenschutz abschneidet, steht im <a href="{{ url('verzeichnis/') }}">Tool-Verzeichnis</a>.</p>
   <p class="keine-treffer" data-keine hidden>Keine Frage passt. <a href="./" data-zuruecksetzen>Zurücksetzen</a> oder <a href="{{ url('absichern/fachperson/') }}">eine Fachperson fragen</a>.</p>
 
+  <div class="rangliste" data-rangliste hidden>
+    <p class="rang-label">Passt am besten</p>
+    <ul class="kliste" data-beste></ul>
+    <h3 class="rang-titel" data-weitere-titel>Weitere passende Fragen</h3>
+    <ul class="kliste" data-weitere></ul>
+  </div>
+
   <div data-gruppen>
     {% for g in gruppen %}
     <section class="kgruppe" data-gruppe="{{ g.id }}" id="{{ g.id|replace('_', '-') }}">
@@ -63,3 +70,4 @@
   <p class="leise">Ihre Frage fehlt? {% if repo_url %}<a href="{{ repo_url }}/issues/new?template=fehler-melden.yml&amp;title={{ 'Neue Frage: '|urlencode }}" target="_blank" rel="noopener">Schlagen Sie sie vor.</a>{% else %}<a href="{{ url('ueber/') }}#fehler">Schlagen Sie sie vor.</a>{% endif %}</p>
 </div>
 {% endblock %}
+{% block scripts %}<script src="{{ root }}static/suche.js" defer></script>{% endblock %}

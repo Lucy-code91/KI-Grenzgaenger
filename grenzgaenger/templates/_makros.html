@@ -25,7 +25,7 @@
 
 {# Eine Frage als aufklappbare Zeile: Ebene 1 sichtbar, Ebene 2 aufklappen, Ebene 3 auf der Kartenseite #}
 {% macro kzeile(k, attrs=true) -%}
-<li class="kz"{% if attrs %} data-id="{{ k.id }}" data-a="{{ k.ampel }}" data-kat="{{ k.kategorie }}" data-b="{{ k.branchen|join(' ') }}" data-d="{{ k.datenklassen|join(' ') }}" data-eu="{{ 1 if k.eu_relevant else 0 }}" data-s="{{ k.suchtext }}"{% endif %}>
+<li class="kz"{% if attrs %} data-id="{{ k.id }}" data-a="{{ k.ampel }}" data-kat="{{ k.kategorie }}" data-b="{{ k.branchen|join(' ') }}" data-d="{{ k.datenklassen|join(' ') }}" data-eu="{{ 1 if k.eu_relevant else 0 }}" data-s="{{ k.suchtext }}" data-w="{{ k.stichworte|join('|') }}"{% endif %}>
   <details class="kzeile">
     <summary>
       {{ kampel(k.ampel) }}

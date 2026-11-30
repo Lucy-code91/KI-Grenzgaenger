@@ -10,15 +10,16 @@
     <p class="s-unter">Klare Antworten für Schweizer KMU – mit Ampel, in einem Satz.</p>
     <form class="s-suche" action="{{ url('darf-ich/') }}" method="get" role="search">
       {{ icon("search", 22) }}
-      <label class="sr" for="start-q">Was möchten Sie mit KI tun?</label>
-      <input id="start-q" name="q" placeholder="z. B. Bewerbungen sortieren" autocomplete="off">
+      <label class="sr" for="start-q">Was möchten Sie mit KI tun? Stichwort oder ganze Frage</label>
+      <input id="start-q" name="q" placeholder="Ihre Frage oder ein Stichwort" autocomplete="off"
+             role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="start-sugg">
       <button class="btn btn-p" type="submit">Antwort finden</button>
+      <div class="s-sugg" id="start-sugg" role="listbox" aria-label="Passende Fragen" hidden></div>
     </form>
-    <p class="s-tipps">Oft gesucht:
-      <a href="{{ url('darf-ich/') }}?q=ChatGPT">ChatGPT</a>
-      <a href="{{ url('darf-ich/') }}?q=Bewerbung">Bewerbungen</a>
-      <a href="{{ url('darf-ich/') }}?q=Meeting">Meetings</a>
-      <a href="{{ url('darf-ich/') }}?q=Chatbot">Chatbot</a>
+    <p class="s-tipps"><span>Fragen Sie einfach, zum Beispiel:</span>
+      {% for b in ["Darf ich Kundenmails in ChatGPT kopieren?", "Darf KI Bewerbungen vorsortieren?", "Darf ich Meetings aufnehmen lassen?", "Muss ich KI-Texte kennzeichnen?"] %}
+      <a href="{{ url('darf-ich/') }}?q={{ b|urlencode }}" data-beispiel>«{{ b }}»</a>
+      {% endfor %}
     </p>
   </div>
 </section>
@@ -50,3 +51,4 @@
   </ul>
 </section>
 {% endblock %}
+{% block scripts %}<script src="{{ root }}static/suche.js" defer></script>{% endblock %}
