@@ -586,11 +586,11 @@
    "kategorie": "daten_tools",
    "ampel": "gelb",
    "kurz": "Vorfall dokumentieren und prüfen, ob ein hohes Risiko besteht; dann muss der EDÖB so rasch wie möglich informiert werden.",
-   "warum": "Verletzungen der Datensicherheit mit voraussichtlich hohem Risiko sind meldepflichtig. Der BAKOM-Kodexleitfaden empfiehlt einfache Meldewege ohne Nachteile für meldende Mitarbeitende.",
+   "warum": "Verletzungen der Datensicherheit mit voraussichtlich hohem Risiko sind meldepflichtig. Der BAKOM-Kodexleitfaden empfiehlt einfache Meldewege ohne Nachteile für meldende Mitarbeitende. Laut Bundesverwaltungsgericht sind Betroffene zu informieren, wenn es ihrem Schutz dient – auch wenn die Lücke behoben ist.",
    "so_gehts": [
     "Löschung beim Anbieter beantragen",
     "Risiko beurteilen und dokumentieren",
-    "Bei hohem Risiko EDÖB melden, ggf. Betroffene informieren",
+    "Bei hohem Risiko EDÖB melden; Betroffene informieren, wenn sie sich schützen müssen (etwa vor Phishing)",
     "Ursache beheben (Schulung, freigegebene Tools)"
    ],
    "finger_weg": [
@@ -605,7 +605,8 @@
    "quellen": [
     "Q62",
     "Q04",
-    "Q12"
+    "Q12",
+    "Q81"
    ],
    "datenklassen": [
     "personendaten",
@@ -929,11 +930,12 @@
    "kategorie": "kommunikation",
    "ampel": "gelb",
    "kurz": "Ja, wenn klar ist, dass es eine Maschine ist, und die Datenschutzerklärung den Chatbot beschreibt.",
-   "warum": "Nach EDÖB haben Nutzende das Recht zu wissen, ob sie mit einer Maschine kommunizieren und ob Eingaben zum Training verwendet werden. Bei EU-Publikum gilt seit August 2026 die Hinweispflicht des AI Act.",
+   "warum": "Nach EDÖB haben Nutzende das Recht zu wissen, ob sie mit einer Maschine kommunizieren und ob Eingaben zum Training verwendet werden. Bei EU-Publikum gilt seit August 2026 die Hinweispflicht des AI Act: Der Hinweis muss spätestens bei der ersten Interaktion kommen, ein Satz in den AGB genügt nicht. Die Pflicht trifft den Anbieter des Chatbots; wer ihn unter eigenem Namen betreibt, kann selbst Anbieter sein.",
    "so_gehts": [
     "Gut sichtbarer Hinweis «KI-Assistent»",
     "Hinweis auf mögliche Fehler und verbindlichen Kontaktkanal",
-    "Keine Speicherung zum Training"
+    "Keine Speicherung zum Training",
+    "Eingekaufter Chatbot: Anbieter nach dem KI-Hinweis fragen"
    ],
    "finger_weg": [
     "Chatbot, der sich als Mensch ausgibt"
@@ -948,7 +950,8 @@
     "Q08",
     "Q07",
     "Q24",
-    "Q62"
+    "Q62",
+    "Q78"
    ],
    "datenklassen": [
     "personendaten"
@@ -1169,7 +1172,7 @@
    "kategorie": "kommunikation",
    "ampel": "gruen",
    "kurz": "In der Schweiz keine allgemeine Pflicht; bei Täuschungsgefahr und für EU-Publikum teils schon.",
-   "warum": "Eine Kennzeichnung kann sich aus UWG und DSG ergeben, wo Täuschungsgefahr besteht. Die EU verlangt seit August 2026 die Kennzeichnung von KI-Texten, die die Öffentlichkeit über Themen von öffentlichem Interesse informieren – ausser ein Mensch hat sie redaktionell geprüft und trägt die Verantwortung. Freiwillige EU-Icons stehen zur Verfügung.",
+   "warum": "Eine Kennzeichnung kann sich aus UWG und DSG ergeben, wo Täuschungsgefahr besteht. Die EU verlangt seit August 2026 die Kennzeichnung von KI-Texten, die die Öffentlichkeit über Themen von öffentlichem Interesse informieren – ausser ein Mensch hat sie redaktionell geprüft und trägt die Verantwortung. Freiwillige EU-Icons stehen zur Verfügung; sie ersetzen den gesetzlich verlangten Hinweis aber nicht.",
    "so_gehts": [
     "Im Zweifel kennzeichnen, z. B. «mit KI-Unterstützung erstellt und geprüft»"
    ],
@@ -1180,7 +1183,9 @@
    "quellen": [
     "Q35",
     "Q07",
-    "Q31"
+    "Q31",
+    "Q78",
+    "Q79"
    ],
    "datenklassen": [
     "allgemein"
@@ -1465,7 +1470,7 @@
    "kategorie": "meetings_telefon",
    "ampel": "gelb",
    "kurz": "Ja, wenn Anrufende wissen, dass sie mit einer Maschine sprechen.",
-   "warum": "Telefonaufnahmen über Bestellungen und Reservationen sind straflos, dürfen aber nur als Beweis verwendet werden. Der EDÖB verlangt, dass Nutzende wissen, ob sie mit einer Maschine kommunizieren. Bei Gesundheitsterminen kommen besonders schützenswerte Daten und das Berufsgeheimnis dazu.",
+   "warum": "Telefonaufnahmen über Bestellungen und Reservationen sind straflos, dürfen aber nur als Beweis verwendet werden. Der EDÖB verlangt, dass Nutzende wissen, ob sie mit einer Maschine kommunizieren. Bei Gesundheitsterminen kommen besonders schützenswerte Daten und das Berufsgeheimnis dazu. Wer Anrufende an der Stimme erkennen will, braucht laut Bundesverwaltungsgericht (13.10.2026) eine ausdrückliche Einwilligung; Weiterreden nach einem Hinweis genügt nicht.",
    "so_gehts": [
     "Ansage «Sie sprechen mit einem digitalen Assistenten»",
     "Weiterleitung an einen Menschen anbieten",
@@ -1473,7 +1478,8 @@
    ],
    "finger_weg": [
     "Bot, der sich als Mitarbeiterin ausgibt",
-    "Gesundheitsangaben ohne geeigneten Anbieter erfassen"
+    "Gesundheitsangaben ohne geeigneten Anbieter erfassen",
+    "Anrufer ohne ausdrückliches Ja an der Stimme erkennen"
    ],
    "recht": [
     {
@@ -1484,7 +1490,8 @@
    "quellen": [
     "Q63",
     "Q08",
-    "Q18"
+    "Q18",
+    "Q80"
    ],
    "datenklassen": [
     "bild_stimme",
@@ -1569,16 +1576,17 @@
    "kategorie": "produkte_eu",
    "ampel": "gelb",
    "kurz": "Ja, sobald die Ergebnisse in der EU genutzt werden.",
-   "warum": "Laut KMU-Portal können auch Anbieter und Betreiber aus Drittländern betroffen sein, wenn Ergebnisse ihrer KI-Systeme in der EU genutzt werden. Personen müssen informiert werden, wenn sie mit einem Chatbot interagieren.",
+   "warum": "Laut KMU-Portal können auch Anbieter und Betreiber aus Drittländern betroffen sein, wenn Ergebnisse ihrer KI-Systeme in der EU genutzt werden. Personen müssen informiert werden, wenn sie mit einem Chatbot interagieren. Laut Leitlinien der Kommission muss der Hinweis spätestens bei der ersten Interaktion kommen; ein Satz in den AGB genügt nicht.",
    "so_gehts": [
-    "Chatbot-Hinweis von Beginn an",
+    "Chatbot-Hinweis gleich zu Beginn – nicht nur in den AGB",
     "Prüfen, ob auch die DSGVO gilt"
    ],
    "finger_weg": [],
    "recht": [],
    "quellen": [
     "Q07",
-    "Q34"
+    "Q34",
+    "Q78"
    ],
    "datenklassen": [
     "personendaten"

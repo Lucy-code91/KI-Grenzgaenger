@@ -81,7 +81,7 @@ Der Schweizer Markt bietet 2026 Verarbeitung ausschliesslich in der Schweiz, abe
 ### Weitere Beobachtungen
 
 - **Proton** betreibt seinen KI-Assistenten [Lumo](tool:ch-proton-lumo) bewusst aus Deutschland und Norwegen, nicht aus der Schweiz.
-- **Regulierung:** Die Schweiz hat kein eigenes KI-Gesetz. Es gelten das Datenschutzgesetz (DSG), das Berufsgeheimnis und Branchenregeln wie jene der FINMA. Eine Vorlage zur Umsetzung der KI-Konvention des Europarats ist für Ende 2026 angekündigt ([Bundesamt für Justiz](https://www.bj.admin.ch/de/kuenstliche-intelligenz)).
+- **Regulierung:** Die Schweiz hat kein eigenes KI-Gesetz. Es gelten das Datenschutzgesetz (DSG), das Berufsgeheimnis und Branchenregeln wie jene der FINMA. Die Vernehmlassung zu einem Schweizer KI-Gesetz ist laut Bundesrat für Frühling 2027 geplant ([Bundesamt für Justiz](https://www.bj.admin.ch/de/kuenstliche-intelligenz)).
 
 ## Europa: grosse Auswahl, aber den Datenpfad prüfen
 

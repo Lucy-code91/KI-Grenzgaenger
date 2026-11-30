@@ -253,6 +253,22 @@
    "quelle": "Q74"
   },
   {
+   "datum": "2025-08-02",
+   "titel": "EU: Regeln für grosse KI-Modelle",
+   "text": "Anbieter grosser KI-Modelle wie GPT müssen ihr Modell dokumentieren und das Urheberrecht beachten.",
+   "spur": "eu",
+   "status": "gilt",
+   "quelle": "Q77"
+  },
+  {
+   "datum": "2026-04-08",
+   "titel": "Gericht: Betroffene nach Datenleck informieren",
+   "text": "Betroffene müssen erfahren, wenn sie sich schützen müssen, etwa vor Phishing. Eine behobene Lücke ändert daran nichts.",
+   "spur": "ch",
+   "status": "gilt",
+   "quelle": "Q81"
+  },
+  {
    "datum": "2026-05-07",
    "titel": "KI-Kodex der Medienbranche",
    "text": "Schweizer Medienhäuser verpflichten sich zu Transparenz, etwa bei Deepfakes und Chatbots.",
@@ -270,12 +286,20 @@
    "datum_text": "Mai 2026"
   },
   {
-   "datum": "2026-07-27",
-   "titel": "EU passt den AI Act an («Digital Omnibus»)",
-   "text": "Fristen für Hochrisiko-KI werden verschoben. Erleichterungen für KMU werden ausgeweitet.",
+   "datum": "2026-07-20",
+   "titel": "EU erklärt die Hinweispflichten",
+   "text": "Die Kommission erklärt, wer welchen KI-Hinweis geben muss. Ein Satz in den AGB reicht nicht.",
    "spur": "eu",
    "status": "gilt",
-   "quelle": "Q29"
+   "quelle": "Q78"
+  },
+  {
+   "datum": "2026-07-27",
+   "titel": "EU passt den AI Act an («Digital Omnibus»)",
+   "text": "Fristen für Hochrisiko-KI werden verschoben. Neue Verbote gelten ab 2.12.2026. Erleichterungen für KMU werden ausgeweitet.",
+   "spur": "eu",
+   "status": "gilt",
+   "quelle": "Q76"
   },
   {
    "datum": "2026-08-02",
@@ -283,15 +307,31 @@
    "text": "Chatbots müssen sich als KI zu erkennen geben, Deepfakes müssen gekennzeichnet sein.",
    "spur": "eu",
    "status": "gilt",
-   "quelle": "Q32"
+   "quelle": "Q78"
   },
   {
    "datum": "2026-09-22",
    "titel": "Urheberrecht und KI in Arbeit",
-   "text": "Das IGE erarbeitet eine KI-Regelung im Urheberrecht. Der Entwurf geht zuerst an den Bundesrat; ein Termin ist offen.",
+   "text": "Das IGE erarbeitet KI-Regeln im Urheberrecht. Wer mit Werken trainiert, soll eine Erlaubnis brauchen. Die Vernehmlassung kommt frühestens im Frühling 2027.",
    "spur": "ch",
    "status": "in_arbeit",
-   "quelle": "Q23"
+   "quelle": "Q83"
+  },
+  {
+   "datum": "2026-10-13",
+   "titel": "Gericht: Stimme erkennen nur mit Ja",
+   "text": "Wer Anrufer an der Stimme erkennt, braucht ein ausdrückliches Ja. Weiterreden gilt nicht als Zustimmung.",
+   "spur": "ch",
+   "status": "gilt",
+   "quelle": "Q80"
+  },
+  {
+   "datum": "2026-10-13",
+   "titel": "privatim: neues Cloud-Merkblatt",
+   "text": "Für Behörden und ihre Auftragnehmer: Sensible Daten in der Cloud selbst verschlüsseln. US-Anbieter unterstehen dem CLOUD Act.",
+   "spur": "ch",
+   "status": "gilt",
+   "quelle": "Q82"
   },
   {
    "datum": "2026-10-28",
@@ -304,10 +344,10 @@
   {
    "datum": "2026-12-02",
    "titel": "EU: Wasserzeichen und neue Verbote",
-   "text": "KI-Inhalte älterer Systeme müssen maschinenlesbar markiert sein. Neu verboten: KI für intime Bilder realer Personen ohne Einwilligung und für Missbrauchsdarstellungen von Kindern.",
+   "text": "Anbieter von KI-Generatoren müssen KI-Inhalte maschinenlesbar markieren – auch bei älteren Systemen. Neu verboten: KI für intime Bilder realer Personen ohne Einwilligung und für Missbrauchsdarstellungen von Kindern.",
    "spur": "eu",
    "status": "kommt",
-   "quelle": "Q33"
+   "quelle": "Q76"
   },
   {
    "datum": "2027-04-01",
@@ -324,7 +364,7 @@
    "text": "Gilt etwa für KI in der Personalauswahl, beim Kreditscoring und in der Bildung.",
    "spur": "eu",
    "status": "kommt",
-   "quelle": "Q29"
+   "quelle": "Q76"
   },
   {
    "datum": "2028-08-02",
@@ -332,7 +372,7 @@
    "text": "Pflichten für KI, die in regulierte Produkte wie Maschinen eingebaut ist.",
    "spur": "eu",
    "status": "kommt",
-   "quelle": "Q29"
+   "quelle": "Q76"
   }
  ],
  "rechtsgebiete": [
@@ -805,7 +845,7 @@
    }
   ],
   "zusatz": [
-   "KI-Kompetenz (Art. 4): Anbieter und Betreiber fördern das KI-Wissen ihrer Leute. Ein bestimmtes Niveau oder ein Zertifikat verlangt das Gesetz nicht.",
+   "KI-Kompetenz (Art. 4): Anbieter und Betreiber fördern das KI-Wissen ihrer Leute. Ein bestimmtes Niveau oder ein Zertifikat verlangt das Gesetz nicht. Die EU hat die Pflicht 2026 gelockert, aber nicht gestrichen.",
    "Erleichterungen für KMU wurden auf «kleine Mid-Caps» ausgeweitet, etwa einfachere Pflichten und tiefere Bussen.",
    "Bussen: bis 35 Mio. Euro oder 7 % des weltweiten Umsatzes bei verbotenen Praktiken, bis 15 Mio. Euro oder 3 % bei anderen Pflichten – es gilt der höhere Betrag, für KMU der tiefere."
   ],
@@ -815,7 +855,9 @@
    "Q29",
    "Q32",
    "Q33",
-   "Q30"
+   "Q30",
+   "Q76",
+   "Q78"
   ]
  },
  "mythen": [
@@ -838,7 +880,8 @@
    "mythos": "Server in der Schweiz oder EU – dann ist alles gut.",
    "fakt": "Der Ort der Verarbeitung kann vom Speicherort abweichen. Bei US-Anbietern können zudem US-Behörden Zugriff verlangen.",
    "quellen": [
-    "Q39"
+    "Q39",
+    "Q82"
    ]
   },
   {
@@ -933,7 +976,7 @@
     "wert": "971",
     "text": "Meldungen zu CEO-Betrug beim BACS (Vorjahr: 719)",
     "quelle": "Q26",
-    "basis": "BACS, publiziert 27.1.2026"
+    "basis": "BACS, Meldungen 2025, publiziert 27.1.2026"
    }
   ],
   "grafiken": [
@@ -1075,6 +1118,32 @@
      }
     ],
     "hinweis": "Gewünscht werden vor allem konkrete Anwendungsbeispiele – genau dafür gibt es die Fragen «Darf ich das?»."
+   },
+   {
+    "id": "marketing",
+    "titel": "KI im Marketing von KMU",
+    "art": "balken",
+    "einheit": "%",
+    "quelle": "Q84",
+    "basis": "localsearch/HSLU, 504 KMU, Mai 2026",
+    "werte": [
+     {
+      "label": "Mittlere KMU",
+      "wert": 49
+     },
+     {
+      "label": "Kleine KMU",
+      "wert": 39
+     },
+     {
+      "label": "Alle KMU",
+      "wert": 21
+     },
+     {
+      "label": "Kleinstbetriebe",
+      "wert": 18
+     }
+    ]
    }
   ]
  },
@@ -1202,7 +1271,7 @@
    "muster": [
     "CLOUD Act"
    ],
-   "quelle": ""
+   "quelle": "Q82"
   },
   {
    "begriff": "Sub-Prozessor",
@@ -1313,24 +1382,24 @@
   },
   {
    "begriff": "Hochrisiko-KI",
-   "kurz": "Kategorie des EU AI Act, etwa für Personalauswahl, Kreditscoring oder Bildung. Pflichten gelten ab 2.12.2027.",
+   "kurz": "Kategorie des EU AI Act, etwa für Personalauswahl, Kreditscoring oder Bildung. Pflichten gelten ab 2.12.2027, für KI in Produkten wie Maschinen ab 2.8.2028.",
    "muster": [
     "Hochrisiko-KI",
     "Hochrisiko"
    ],
-   "quelle": "Q29"
+   "quelle": "Q76"
   },
   {
    "begriff": "KI-Kompetenz",
-   "kurz": "Pflicht nach EU AI Act, das KI-Wissen der eigenen Leute zu fördern. Ein Zertifikat ist nicht nötig.",
+   "kurz": "Pflicht nach EU AI Act, das KI-Wissen der eigenen Leute zu fördern. Die EU hat sie 2026 gelockert, aber nicht gestrichen. Ein Zertifikat ist nicht nötig.",
    "muster": [
     "KI-Kompetenz"
    ],
-   "quelle": "Q33"
+   "quelle": "Q76"
   },
   {
    "begriff": "KI-Konvention (CETS 225)",
-   "kurz": "Erster verbindlicher Staatsvertrag zu KI und Menschenrechten, vom Europarat. Die Schweiz hat ihn unterzeichnet.",
+   "kurz": "Erster verbindlicher Staatsvertrag zu KI und Menschenrechten, vom Europarat. Die Schweiz hat ihn unterzeichnet. In Kraft ist er noch nicht.",
    "muster": [
     "KI-Konvention"
    ],
@@ -1385,6 +1454,16 @@
    "kurz": "Die KI läuft auf Servern im eigenen Betrieb. Maximale Kontrolle, aber mehr Aufwand.",
    "muster": [],
    "quelle": ""
+  },
+  {
+   "begriff": "Biometrische Daten",
+   "kurz": "Körpermerkmale wie Gesicht, Fingerabdruck oder Stimme, an denen man Menschen erkennt. Sie sind besonders schützenswert.",
+   "muster": [
+    "biometrische Daten",
+    "biometrischen Daten",
+    "biometrischer Daten"
+   ],
+   "quelle": "Q80"
   }
  ],
  "anlaufstellen": {
@@ -1419,9 +1498,9 @@
    {
     "name": "Kantonale Datenschutzbeauftragte (privatim)",
     "wofuer": "Zuständig für Kantone und Gemeinden, nicht für private KMU",
-    "details": "Für Sie nur wichtig, wenn Sie im Auftrag einer Behörde arbeiten, etwa als Spitex mit Leistungsauftrag.",
+    "details": "Für Sie nur wichtig, wenn Sie im Auftrag einer Behörde arbeiten, etwa als Spitex mit Leistungsauftrag. Ihr Cloud-Merkblatt (Oktober 2026) verlangt etwa, sensible Daten selbst zu verschlüsseln.",
     "url": "https://www.privatim.ch/de/",
-    "quelle": "Q75"
+    "quelle": "Q82"
    },
    {
     "name": "Ihr Branchen- oder Berufsverband",
@@ -1458,7 +1537,7 @@
     "Aufschreiben: was, wann, welches Tool, welche Daten, wessen Daten.",
     "Beim Anbieter die Löschung verlangen. Den Chat oder die Datei sofort löschen.",
     "Risiko einschätzen: Droht den Betroffenen ernsthafter Schaden? Etwa bei Gesundheits- oder Kontodaten oder vielen Personen.",
-    "Wenn ja: so rasch wie möglich dem EDÖB melden und, wo nötig, die Betroffenen informieren.",
+    "Wenn ja: so rasch wie möglich dem EDÖB melden. Informieren Sie auch die Betroffenen, wenn sie sich schützen müssen.",
     "Ursache beheben: Firmenkonto bereitstellen, Regeln klären, Team schulen."
    ],
    "kontakte": [
@@ -1468,7 +1547,8 @@
     "Q62",
     "Q04",
     "Q12",
-    "Q72"
+    "Q72",
+    "Q81"
    ]
   },
   {
@@ -2460,6 +2540,10 @@
   }
  },
  "neuigkeiten": [
+  {
+   "datum": "2026-11-30",
+   "text": "Inhalte geprüft: neue Gerichtsurteile zu Stimmerkennung und Datenlecks, EU-Leitlinien zu KI-Hinweisen, aktuelle Gesetzesfassungen und neue Zahlen zu KI im Marketing."
+  },
   {
    "datum": "2026-11-30",
    "text": "Ausbau zum Wegweiser: 49 Fragen «Darf ich das?» mit Ampel, Starter-Plan, KI-Richtlinie zum Ausfüllen, Vorlagen, Notfall-Ablauf, Rechts-Radar, Glossar und Branchenseiten."

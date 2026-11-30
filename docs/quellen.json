@@ -165,7 +165,7 @@
    "url": "https://www.finma.ch/de/news/2024/12/20241218-mm-finma-am-08-24/"
   },
   "Q22": {
-   "titel": "FAQ KI und Urheberrecht",
+   "titel": "FAQ KI und Urheberrecht (Terminangabe überholt)",
    "herausgeber": "IGE (via Bundeskanzlei)",
    "datum": "o. D.",
    "typ": "behoerde",
@@ -373,52 +373,52 @@
    "url": "https://www.apertus-ai.org/"
   },
   "Q59a": {
-   "titel": "Datenschutzgesetz (DSG), SR 235.1 – Fedlex",
+   "titel": "Datenschutzgesetz (DSG), SR 235.1, amtliche PDF-Fassung",
    "herausgeber": "Bundeskanzlei",
-   "datum": "laufend",
+   "datum": "2025-07-07",
    "typ": "gesetz",
-   "status": "js",
-   "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de"
+   "status": "geprueft",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2022/491/20250707/de/pdf-a/fedlex-data-admin-ch-eli-cc-2022-491-20250707-de-pdf-a.pdf"
   },
   "Q59d": {
-   "titel": "Obligationenrecht (OR), SR 220 – Fedlex",
+   "titel": "Obligationenrecht (OR), SR 220, amtliche PDF-Fassung",
    "herausgeber": "Bundeskanzlei",
-   "datum": "laufend",
+   "datum": "2026-10-01",
    "typ": "gesetz",
-   "status": "js",
-   "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+   "status": "geprueft",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/27/317_321_377/20261001/de/pdf-a/fedlex-data-admin-ch-eli-cc-27-317_321_377-20261001-de-pdf-a.pdf"
   },
   "Q59f": {
-   "titel": "Urheberrechtsgesetz (URG), SR 231.1 – Fedlex",
+   "titel": "Urheberrechtsgesetz (URG), SR 231.1, amtliche PDF-Fassung",
    "herausgeber": "Bundeskanzlei",
-   "datum": "laufend",
+   "datum": "2025-07-01",
    "typ": "gesetz",
-   "status": "js",
-   "url": "https://www.fedlex.admin.ch/eli/cc/1993/1798_1798_1798/de"
+   "status": "geprueft",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1993/1798_1798_1798/20250701/de/pdf-a/fedlex-data-admin-ch-eli-cc-1993-1798_1798_1798-20250701-de-pdf-a.pdf"
   },
   "Q59g": {
-   "titel": "Bundesgesetz gegen den unlauteren Wettbewerb (UWG), SR 241 – Fedlex",
+   "titel": "Bundesgesetz gegen den unlauteren Wettbewerb (UWG), SR 241, amtliche PDF-Fassung",
    "herausgeber": "Bundeskanzlei",
-   "datum": "laufend",
+   "datum": "2025-01-01",
    "typ": "gesetz",
-   "status": "js",
-   "url": "https://www.fedlex.admin.ch/eli/cc/1988/223_223_223/de"
+   "status": "geprueft",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1988/223_223_223/20250101/de/pdf-a/fedlex-data-admin-ch-eli-cc-1988-223_223_223-20250101-de-pdf-a.pdf"
   },
   "Q59h": {
-   "titel": "Verordnung 3 zum Arbeitsgesetz (ArGV 3), SR 822.113 – Fedlex",
+   "titel": "Verordnung 3 zum Arbeitsgesetz (ArGV 3), SR 822.113, amtliche PDF-Fassung",
    "herausgeber": "Bundeskanzlei",
-   "datum": "laufend",
+   "datum": "2015-05-01",
    "typ": "gesetz",
-   "status": "js",
-   "url": "https://www.fedlex.admin.ch/eli/cc/1993/2564_2564_2564/de"
+   "status": "geprueft",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1993/2564_2564_2564/20150501/de/pdf-a/fedlex-data-admin-ch-eli-cc-1993-2564_2564_2564-20150501-de-pdf-a.pdf"
   },
   "Q62": {
    "titel": "Datenschutzgesetz (DSG), SR 235.1, amtliche PDF-Fassung",
    "herausgeber": "Fedlex / Bundeskanzlei",
-   "datum": "2023-09-01",
+   "datum": "2025-07-07",
    "typ": "gesetz",
    "status": "geprueft",
-   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2022/491/20230901/de/pdf-a/fedlex-data-admin-ch-eli-cc-2022-491-20230901-de-pdf-a.pdf"
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2022/491/20250707/de/pdf-a/fedlex-data-admin-ch-eli-cc-2022-491-20250707-de-pdf-a.pdf"
   },
   "Q63": {
    "titel": "Strafgesetzbuch (StGB), SR 311.0",
@@ -523,6 +523,78 @@
    "typ": "behoerde",
    "status": "geprueft",
    "url": "https://www.privatim.ch/de/"
+  },
+  "Q76": {
+   "titel": "Verordnung (EU) 2026/1744 zur Änderung des AI Act (Digital Omnibus)",
+   "herausgeber": "EUR-Lex",
+   "datum": "2026-07-24",
+   "typ": "eu",
+   "status": "geprueft",
+   "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
+  },
+  "Q77": {
+   "titel": "Verordnung (EU) 2024/1689 (AI Act), konsolidierte Fassung",
+   "herausgeber": "EUR-Lex",
+   "datum": "2026-07-27",
+   "typ": "eu",
+   "status": "geprueft",
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng"
+  },
+  "Q78": {
+   "titel": "Leitlinien zu den Transparenzpflichten nach Art. 50 AI Act",
+   "herausgeber": "EU-Kommission",
+   "datum": "2026-11-12",
+   "typ": "eu",
+   "status": "geprueft",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52026XC06005"
+  },
+  "Q79": {
+   "titel": "Verhaltenskodex zur Transparenz KI-generierter Inhalte (FAQ)",
+   "herausgeber": "EU-Kommission",
+   "datum": "2026-06-10",
+   "typ": "eu",
+   "status": "geprueft",
+   "url": "https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content"
+  },
+  "Q80": {
+   "titel": "Authentifizierung mittels Stimmerkennung: BVGer bestätigt Haltung des EDÖB",
+   "herausgeber": "EDÖB",
+   "datum": "2026-10-21",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/de/authentifizierung-mittels-stimmerkennung-bvg-bestaetigt-haltung-edoeb"
+  },
+  "Q81": {
+   "titel": "Datensicherheitsverletzung: BVGer bestätigt Informationspflicht der Onlineshop-Betreiberin",
+   "herausgeber": "EDÖB",
+   "datum": "2026-11-06",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/de/datensicherheitsverletzung-bundesverwaltungsgericht-bestaetigt-informationspflicht-der-onlineshop-betreiberin"
+  },
+  "Q82": {
+   "titel": "Merkblatt Cloud-spezifische Risiken und Massnahmen (V3.02)",
+   "herausgeber": "privatim",
+   "datum": "2026-10-13",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.privatim.ch/de/ueberarbeitetes-privatim-merkblatt-cloud-spezifische-risiken-und-massnahmen/"
+  },
+  "Q83": {
+   "titel": "KI und Urheberrecht: Wie die Schweiz regulieren will (Referat IGE an der CLTR 2026)",
+   "herausgeber": "Steiger Legal",
+   "datum": "2026-10-27",
+   "typ": "kanzlei",
+   "status": "geprueft",
+   "url": "https://steigerlegal.ch/2026/10/27/ki-urheberrecht-regulierung-schweiz-cltr-2026-ige-lena-leuenberger/"
+  },
+  "Q84": {
+   "titel": "Studie KMU Digital Pulse 2026 (localsearch/HSLU, 504 KMU)",
+   "herausgeber": "Handelsverband.swiss",
+   "datum": "2026-09-29",
+   "typ": "studie",
+   "status": "geprueft",
+   "url": "https://handelsverband.swiss/news/studie-kmu-digital-pulse-2026-schweizer-kmu-sind-noch-nicht-im-ki-zeitalter-angekommen/"
   }
  }
 }
