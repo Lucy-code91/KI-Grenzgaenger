@@ -18,6 +18,22 @@ const relevanz = (t, woerter) => {
   return p;
 };
 const suchwoerter = (q) => q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+// Fragen-Suche: Die Fragen nennen meist «ChatGPT» oder «KI-Tool» stellvertretend für alle Assistenten.
+// Wer nach einem anderen Produkt sucht, soll dieselben Fragen finden.
+const PRODUKTE = ["chatgpt", "claude", "gemini", "copilot", "mistral", "perplexity", "deepseek", "grok", "llama",
+  "openai", "anthropic"];
+const KI_ASSISTENTEN = [...PRODUKTE, "ki-tool", "ki-assistent", "ki-chat", "sprachmodell"];
+const SYNONYME = [
+  KI_ASSISTENTEN,
+  ["deepl", "übersetz"],
+  ["teams", "zoom", "meeting", "transkri"],
+  ["bewerb", "rekrut", "stelleninserat"],
+];
+const fragenWort = (w) => {
+  const g = SYNONYME.find((g) => g.some((s) => w.includes(s) || (w.length >= 5 && s.startsWith(w))));
+  return g ? [w, ...g] : [w];
+};
+const istProduktname = (w) => PRODUKTE.some((s) => w.includes(s));
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -166,6 +182,7 @@ function initFragen() {
   const kopf = document.querySelector("[data-treffer-kopf]");
   const keine = document.querySelector("[data-keine]");
   const profilHinweis = document.querySelector("[data-profil-filter]");
+  const toolHinweis = document.querySelector("[data-tool-hinweis]");
   const AMPELN = ["gruen", "gelb", "rot"];
 
   const ausParams = (p) => ({
@@ -188,7 +205,7 @@ function initFragen() {
   }
 
   const zeigen = (url = true) => {
-    const woerter = suchwoerter(s.q);
+    const woerter = suchwoerter(s.q).map(fragenWort);
     let n = 0;
     zeilen.forEach((li) => {
       const d = li.dataset;
@@ -197,7 +214,7 @@ function initFragen() {
         && (!s.kat || d.kat === s.kat)
         && (!s.ampel.length || s.ampel.includes(d.a))
         && (!s.eu || d.eu === "1")
-        && woerter.every((w) => d.s.includes(w));
+        && woerter.every((g) => g.some((w) => d.s.includes(w)));
       li.hidden = !ok;
       if (ok) n++;
     });
@@ -220,6 +237,14 @@ function initFragen() {
     keine.hidden = n > 0;
     kopf.querySelector("[data-treffer]").textContent = `${n} ${n === 1 ? "Frage" : "Fragen"}`;
     profilHinweis.hidden = !ausProfil;
+    if (toolHinweis) {
+      const produkt = suchwoerter(s.q).find(istProduktname);
+      toolHinweis.hidden = !produkt;
+      if (produkt) {
+        toolHinweis.querySelector("a").href = toolHinweis.dataset.ziel + "?q=" + encodeURIComponent(produkt);
+        toolHinweis.querySelector("[data-produkt]").textContent = produkt.charAt(0).toUpperCase() + produkt.slice(1);
+      }
+    }
     if (url) {
       const p = new URLSearchParams();
       if (s.q) p.set("q", s.q);

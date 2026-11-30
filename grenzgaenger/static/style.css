@@ -532,8 +532,7 @@ pre.vorlagetext { background: var(--flaeche); border: 1px solid var(--linie); bo
 .schritte-liste li { counter-increment: n; display: grid; grid-template-columns: 2.2rem 1fr; padding: .55rem 0; }
 .schritte-liste li::before { content: counter(n) "."; font-weight: 700; color: var(--blau); }
 .kontakte { display: grid; gap: .6rem; }
-.kontakt { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; font-size: .96rem; }
-.kontakt b { min-width: 10rem; }
+.kontakt { display: grid; gap: .2rem; font-size: .96rem; }
 .anlauf { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
 .anlauf li { display: grid; grid-template-columns: 16rem 1fr; gap: .5rem 2rem; padding: 1.3rem 0; border-bottom: 1px solid var(--linie); }
 .anlauf h3 { font-size: 1.15rem; margin: 0 0 .2rem; }
