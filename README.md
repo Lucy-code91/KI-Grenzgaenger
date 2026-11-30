@@ -114,7 +114,9 @@ Alle Inhalte kommen aus `docs/`:
 (`tool`, `richtlinie`, `notfall`, `fachperson`, `eu-ai-act` oder `vorlage:<id>`). Jede Quelle braucht einen Eintrag in
 `docs/quellen.json`. **Die Adresse (`slug`) einer veröffentlichten Karte nicht mehr ändern** – sie steht in geteilten Links.
 
-- Mit Claude Code: Skill **`/ki-daten-aktualisieren`** (`.claude/skills/ki-daten-aktualisieren/SKILL.md`).
+- Mit Claude Code: Skill **`/inhalt-aktualisieren`** prüft die ganze Website auf Aktualität und erweitert sie
+  (Inventar zuerst: `.venv\Scripts\python .claude\skills\inhalt-aktualisieren\inventar.py`).
+  Nur Tool-Einträge: **`/ki-daten-aktualisieren`** (`.claude/skills/ki-daten-aktualisieren/SKILL.md`).
 - Danach immer prüfen: `.venv\Scripts\python datencheck.py --fix` (prüft auch Karten, Quellen und Wissensdaten:
   unbekannte Quellen, Karten-Verweise, Branchen oder Datenklassen brechen den Build ab)
 

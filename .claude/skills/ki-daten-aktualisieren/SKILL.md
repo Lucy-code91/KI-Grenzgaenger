@@ -5,6 +5,10 @@ description: Aktualisiert die Daten des KI-Tool-Verzeichnisses (docs/ki_tools_ve
 
 # KI-Verzeichnis-Daten aktualisieren
 
+Dieser Skill deckt nur das Tool-Verzeichnis ab. Für eine Aktualitätsprüfung der ganzen Website
+(Karten, Quellen, Rechts-Radar, Wissen, Zahlen, Marktanalyse) gilt `.claude/skills/inhalt-aktualisieren/SKILL.md`,
+der diesen Skill als Teilschritt einbindet.
+
 Die Website ist statisch (GitHub Pages). `build.py` erzeugt sie aus **nur** zwei Quellen:
 `docs/ki_tools_verzeichnis.json` und `docs/Marktanalyse*.md`. Es gibt keine Datenbank und keinen Server.
 Lokale Vorschau mit automatischem Neubau: `.venv\Scripts\python build.py --serve`.
