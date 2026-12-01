@@ -94,7 +94,7 @@ AMPEL_SATZ = {
 
 # ---------------------------------------------------------------------------
 # Leistung (Qualität der verfügbaren KI-Modelle) – grobe Stufen, je nach Datenort
-# Orientierung: Artificial Analysis Intelligence Index, Stand November 2026
+# Orientierung: Artificial Analysis Intelligence Index v5, Stand November 2026
 # ---------------------------------------------------------------------------
 
 LEISTUNG = {

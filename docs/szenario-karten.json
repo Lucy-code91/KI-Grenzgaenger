@@ -1366,7 +1366,8 @@
    ],
    "finger_weg": [
     "Heimliche Aufnahme",
-    "Fremde KI-Notetaker ungeprüft zulassen"
+    "Fremde KI-Notetaker ungeprüft zulassen",
+    "Den Notetaker allein ins Meeting schicken, wenn Sie selbst fehlen"
    ],
    "recht": [
     {
@@ -2465,6 +2466,305 @@
     "text"
    ],
    "weiter": "tool"
+  },
+  {
+   "eu_relevant": false,
+   "id": "A16",
+   "slug": "ki-agent-handelt",
+   "titel": "Darf ich einen KI-Agenten E-Mails senden, bestellen oder buchen lassen?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Ja, mit engen Rechten, menschlicher Freigabe für folgenreiche Schritte und einem Protokoll.",
+   "warum": "Das Bundesamt für Justiz ordnet KI-Anwendungen als technische Hilfsmittel der Partei zu, die sie einsetzt: Was der Agent erklärt oder falsch macht, fällt in den Risikobereich der Firma. Bei einer Vertragsverletzung muss die Firma ihr fehlendes Verschulden beweisen (Art. 97 OR). Das DSG verlangt datenschutzfreundliche Voreinstellungen und angemessene Datensicherheit (Art. 7 und 8 DSG). Internationale Cyberbehörden empfehlen minimale Rechte und eine menschliche Freigabe vor folgenreichen Aktionen.",
+   "so_gehts": [
+    "Nur die Zugänge geben, die der Agent für die Aufgabe braucht – kein Zugriff auf Bank oder Zahlungen",
+    "Senden, Bestellen und Bezahlen erst nach Bestätigung durch einen Menschen; Betragslimit setzen",
+    "Protokoll einschalten und regelmässig prüfen"
+   ],
+   "finger_weg": [
+    "Agent mit Admin-Rechten oder Firmenkreditkarte «einfach machen lassen»",
+    "Agent auf fremde Mails oder Webseiten automatisch reagieren lassen (Prompt Injection)"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 97 Abs. 1 OR",
+     "quelle": "Q59d"
+    },
+    {
+     "norm": "Art. 7 und 8 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q85",
+    "Q86",
+    "Q62",
+    "Q59d"
+   ],
+   "datenklassen": [
+    "personendaten",
+    "geschaeftsgeheimnis"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "kurz_einfach": "Ja. Aber wichtige Schritte gibt ein Mensch frei.",
+   "warum_einfach": "Was der Agent tut, tut Ihre Firma. Bestellt er falsch, haften Sie. Geben Sie ihm nur nötige Zugänge. Zahlungen bestätigt immer ein Mensch.",
+   "beispiel": "Schreiner Marco lässt einen KI-Agenten Offerten vorbereiten und Material in den Warenkorb legen. Bestellen und Senden klickt er selbst.",
+   "stichworte": [
+    "ki-agent",
+    "agent",
+    "agenten",
+    "agentic",
+    "automatisch",
+    "im namen",
+    "mails senden",
+    "bestellen",
+    "einkaufen",
+    "buchen",
+    "operator",
+    "haftung"
+   ],
+   "weiter": "richtlinie"
+  },
+  {
+   "eu_relevant": false,
+   "id": "A17",
+   "slug": "ki-browser-firmenkonten",
+   "titel": "Darf ich einen KI-Browser wie ChatGPT Atlas oder Comet mit meinen Firmenkonten nutzen?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Nur abgemeldet und für einfache Recherchen – nicht eingeloggt in Bank, Mail, Kundendaten oder Buchhaltung.",
+   "warum": "KI-Browser lesen Webseiten, Mails und Dokumente und handeln dann selbst. Versteckte Befehle darin (Prompt Injection) können den Agenten umlenken. OpenAI schreibt selbst, dieses Problem werde sich wohl nie vollständig lösen lassen, und empfiehlt, abgemeldet zu arbeiten, Aufträge eng zu fassen und Käufe oder Nachrichten vor der Bestätigung zu prüfen. Rechtlich gilt die Pflicht zu angemessener Datensicherheit (Art. 8 DSG).",
+   "so_gehts": [
+    "Abgemeldet nutzen oder nur auf ausgewählten Seiten zulassen",
+    "Kurze, klare Aufträge geben",
+    "Jeden Kauf und jede Nachricht vor der Bestätigung lesen"
+   ],
+   "finger_weg": [
+    "Eingeloggt in E-Banking, Firmenmail, Buchhaltung oder Kundendaten",
+    "Passwörter im KI-Browser speichern"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 8 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q87",
+    "Q86",
+    "Q62"
+   ],
+   "datenklassen": [
+    "personendaten",
+    "geschaeftsgeheimnis"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "kurz_einfach": "Nur ohne Anmeldung. Nie mit Bank, Mail oder Kundenkonto.",
+   "warum_einfach": "Ein KI-Browser klickt selbst für Sie. Fremde Webseiten können ihm heimlich Befehle geben. Ganz verhindern lässt sich das nicht. Ist er eingeloggt, handelt er in Ihrem Namen.",
+   "beispiel": "Treuhänderin Petra lässt den KI-Browser Hotelpreise vergleichen. Für E-Banking und Kundenportal nutzt sie den normalen Browser.",
+   "stichworte": [
+    "ki-browser",
+    "browser",
+    "atlas",
+    "comet",
+    "perplexity",
+    "chrome",
+    "edge",
+    "prompt injection",
+    "eingeloggt"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "eu_relevant": false,
+   "id": "A18",
+   "slug": "copilot-zugriff-firmendaten",
+   "titel": "Darf ich Microsoft 365 Copilot oder Gemini auf alle Firmendaten zugreifen lassen?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Ja, aber erst nachdem die Zugriffsrechte aufgeräumt sind.",
+   "warum": "Laut Microsoft zeigt Copilot jeder Person alle Firmendaten, die sie mindestens lesen darf – Mails, Chats, Dokumente, Kalender. Zu weit gesetzte Freigaben (Oversharing) werden so auf einen Schlag sichtbar, etwa Lohnlisten oder Personaldossiers. Die DSV verlangt, dass Berechtigte nur auf die Personendaten zugreifen, die sie für ihre Aufgaben brauchen (Art. 3 DSV). Wer die Mindestanforderungen an die Datensicherheit vorsätzlich missachtet, riskiert eine Busse (Art. 61 lit. c DSG). Prompts und Firmendaten werden laut Microsoft nicht zum Training der Basismodelle verwendet.",
+   "so_gehts": [
+    "Vor dem Start Freigaben prüfen: offene Links, «Jeder»-Gruppen, alte Projektordner",
+    "Heikle Ordner (Personal, Lohn, Gesundheit) mit Vertraulichkeitsstufen schützen",
+    "Mit einer kleinen Pilotgruppe starten"
+   ],
+   "finger_weg": [
+    "Copilot für alle einschalten, ohne die Rechte zu prüfen",
+    "Zusatz-Agenten oder Konnektoren ungeprüft freigeben"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 8 und Art. 61 lit. c DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 3 DSV",
+     "quelle": "Q89"
+    }
+   ],
+   "quellen": [
+    "Q88",
+    "Q89",
+    "Q62"
+   ],
+   "datenklassen": [
+    "personendaten",
+    "mitarbeitende",
+    "geschaeftsgeheimnis"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle"
+   ],
+   "kurz_einfach": "Ja. Räumen Sie aber zuerst die Zugriffsrechte auf.",
+   "warum_einfach": "Copilot findet alles, was eine Person öffnen darf. Steht die Lohnliste offen, zeigt er sie allen. Jeder soll nur sehen, was er braucht. Das verlangt das Gesetz.",
+   "beispiel": "Ein Elektrogeschäft mit 25 Leuten führt Copilot ein. Vorher prüft der IT-Partner die Freigaben. Die Lohnordner sind nur noch fürs Büro offen.",
+   "stichworte": [
+    "copilot",
+    "microsoft 365",
+    "m365",
+    "gemini",
+    "workspace",
+    "sharepoint",
+    "onedrive",
+    "berechtigungen",
+    "zugriff",
+    "oversharing",
+    "lohnliste",
+    "alles sehen"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "eu_relevant": false,
+   "id": "F3",
+   "slug": "neue-iban-lieferant",
+   "titel": "Ein Lieferant meldet per Mail eine neue Kontonummer. Darf ich die neue IBAN einfach übernehmen?",
+   "kategorie": "sicherheit",
+   "ampel": "rot",
+   "kurz": "Nein. Eine neue Bankverbindung nur nach Rückruf über eine bekannte Nummer übernehmen.",
+   "warum": "Beim Business E-Mail Compromise dringen Angreifer in ein Mailkonto ein und verschicken echte Rechnungen mit geänderter IBAN erneut. Das BACS rät, telefonisch oder persönlich nachzufragen – nicht per Antwort auf die Mail. Mit KI werden solche Mails fehlerfrei und glaubwürdig. Das ausbezahlte Geld ist meist verloren.",
+   "so_gehts": [
+    "Neue IBAN nur nach Rückruf über die Nummer aus Vertrag oder Stammdaten",
+    "Änderungen der Stammdaten von einer zweiten Person freigeben lassen",
+    "Bei QR-Rechnungen IBAN und Empfänger mit den Stammdaten vergleichen"
+   ],
+   "finger_weg": [
+    "Auf die Mail antworten, um die IBAN zu bestätigen",
+    "Die Nummer aus der Mail oder Rechnung anrufen"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 146 StGB",
+     "quelle": "Q63"
+    }
+   ],
+   "quellen": [
+    "Q90",
+    "Q92",
+    "Q26",
+    "Q73"
+   ],
+   "datenklassen": [
+    "allgemein"
+   ],
+   "berater_klasse": "allgemein",
+   "branchen": [
+    "alle",
+    "treuhand",
+    "handel",
+    "bau"
+   ],
+   "kurz_einfach": "Nein. Rufen Sie den Lieferanten an – über die Nummer, die Sie kennen.",
+   "warum_einfach": "Betrüger lesen fremde Mails mit. Sie schicken echte Rechnungen mit falscher Kontonummer. Mit KI sind diese Mails fehlerfrei. Eine Antwort-Mail landet beim Betrüger.",
+   "beispiel": "Buchhalter Reto erhält vom Holzlieferanten die Mail «Neue Bankverbindung ab sofort». Er ruft die Nummer aus dem Vertrag an. Der Lieferant weiss von nichts.",
+   "stichworte": [
+    "rechnung",
+    "iban",
+    "neue iban",
+    "kontonummer",
+    "bankverbindung",
+    "lieferant",
+    "rechnungsbetrug",
+    "qr-rechnung",
+    "bec",
+    "falsche iban"
+   ],
+   "weiter": "notfall"
+  },
+  {
+   "eu_relevant": false,
+   "id": "H4",
+   "slug": "ki-brille-filmen",
+   "titel": "Darf ich bei der Arbeit eine KI-Brille wie Ray-Ban Meta tragen und damit filmen?",
+   "kategorie": "ueberwachung",
+   "ampel": "gelb",
+   "kurz": "Ja für Aufnahmen von Sachen. Personen und Gespräche nur mit deren Wissen und Einwilligung.",
+   "warum": "Der EDÖB bezeichnet smarte Brillen als besonders unauffällig: Sie nehmen Bild und Ton auf, ohne dass die Betroffenen es merken. Wer sie nutzt, muss Dritte informieren und ihre Einwilligung einholen; heimliche Aufnahmen lassen sich kaum rechtfertigen. Ein nichtöffentliches Gespräch ohne Einwilligung aufzunehmen ist strafbar (Art. 179ter StGB), ebenso Aufnahmen aus dem Privatbereich (Art. 179quater StGB). Für Mitarbeitende gilt zusätzlich das Verbot der Verhaltensüberwachung (Art. 26 ArGV 3).",
+   "so_gehts": [
+    "Nur Sachen, Anlagen und Baustellen aufnehmen",
+    "Vor Aufnahmen mit Personen fragen und das Aufnahmelicht sichtbar lassen",
+    "Im Betrieb regeln, wann die Brille erlaubt ist"
+   ],
+   "finger_weg": [
+    "Kundengespräche, Patienten oder Mitarbeitende heimlich aufnehmen",
+    "Aufnahmen aus Kundenwohnungen in sozialen Medien zeigen"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 179ter und 179quater StGB",
+     "quelle": "Q63"
+    },
+    {
+     "norm": "Art. 6 DSG",
+     "quelle": "Q62"
+    },
+    {
+     "norm": "Art. 26 ArGV 3",
+     "quelle": "Q19"
+    }
+   ],
+   "quellen": [
+    "Q91",
+    "Q63",
+    "Q62",
+    "Q19"
+   ],
+   "datenklassen": [
+    "bild_stimme",
+    "personendaten"
+   ],
+   "berater_klasse": "personendaten",
+   "branchen": [
+    "alle",
+    "bau",
+    "gesundheit",
+    "pflege",
+    "handel"
+   ],
+   "kurz_einfach": "Ja für Fotos von Sachen. Bei Menschen nur, wenn sie es wissen.",
+   "warum_einfach": "Die Brille filmt fast unsichtbar. Heimlich Gespräche aufnehmen ist strafbar. Fragen Sie Kunden und Kolleginnen vorher. Bei Patienten: Kamera aus.",
+   "beispiel": "Sanitär Luca filmt mit der KI-Brille einen Rohrschaden. Bevor er mit der Kundin im Wohnzimmer spricht, schaltet er die Aufnahme aus.",
+   "stichworte": [
+    "ki-brille",
+    "brille",
+    "smart glasses",
+    "datenbrille",
+    "ray-ban",
+    "meta",
+    "filmen",
+    "aufnahme",
+    "kamera",
+    "wearable"
+   ],
+   "weiter": "richtlinie"
   }
  ]
 }

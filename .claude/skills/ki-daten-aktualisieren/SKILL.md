@@ -85,13 +85,15 @@ Diese Werte erscheinen in der App als «noch offen».
 
 ## Leistungs-Logik (redaktionell, grob)
 
-Massstab: Artificial Analysis Intelligence Index (https://artificialanalysis.ai/leaderboards/models). Stand Nov. 2026:
-Spitze ≈ Index 50+, Stark ≈ 20–46, Basis < 20. Bei neuen Modellgenerationen die Zuordnung prüfen und in
-`grenzgaenger/templates/grundlagen.html` (Abschnitt «Wie wir die Leistung einschätzen») nachführen.
+Massstab: Artificial Analysis Intelligence Index v5 (https://artificialanalysis.ai/leaderboards/models, Werte der
+Max-Stufe). Stand Nov. 2026: Spitze ≈ Index 50+, Stark ≈ 20–49, Basis < 20. Bei neuen Modellgenerationen die Zuordnung
+prüfen und in `grenzgaenger/templates/grundlagen.html` (Abschnitt «Wie wir die Leistung einschätzen») nachführen.
 
-- `Spitze`: aktuelle GPT-, Claude- und Gemini-Modelle (OpenAI, Anthropic, Google).
-- `Stark`: grosse aktuelle offene Modelle – Kimi K2/K3, Qwen 3.5+ (gross), DeepSeek V4, GLM-5.x, MiniMax M3, Mistral Large; ausserdem Grok.
-- `Basis`: kleinere/ältere Modelle – Apertus, Llama 3.3/4, Mistral Small/Medium, Gemma, Granite, gpt-oss, Command A.
+- `Spitze`: die grossen aktuellen Modelle von OpenAI, Anthropic und Google – GPT-6.x, Claude Fable/Opus/Sonnet 5.x, Gemini 4.
+  Kleine Varianten (Claude Haiku, GPT-6 Luna, Gemini Flash-Lite) höchstens `Stark`.
+- `Stark`: grosse aktuelle offene Modelle – Kimi K3.1, Qwen 3.8 (gross), DeepSeek V4.x, GLM-5.3, MiniMax M3.1, Mistral Large 4;
+  ausserdem Grok, Qwen 4 Max (nur API) und Meta Muse.
+- `Basis`: kleinere/ältere Modelle – Apertus 1.5, Llama 3.3/4, Mistral Small 4/Medium 3.5, Gemma 4, Granite, gpt-oss, Command A, MiniMax M3.
 - Hoster, bei denen man beliebige Modelle betreibt (Exoscale, Hugging Face, Pilae …): `Stark (je nach gewähltem Modell)`.
 - **Pro Datenort-Variante** bewerten: Was bekommt man, wenn die Daten in der Schweiz bzw. in Europa bleiben müssen?
   Beispiel DACH-Plattformen: `leistung_eu` = `Spitze` (GPT via Azure EU), `leistung_ch` = `–`.

@@ -106,7 +106,7 @@ def main() -> int:
     for z in sorted(w["zeitleiste"], key=lambda z: z["datum"]):
         zd = d(z["datum"])
         marke = ""
-        if zd <= heute and z["status"] in ("kommt", "in_arbeit"):
+        if zd <= heute and z["status"] == "kommt":
             marke = "← DATUM VORBEI, Status prüfen (eingetreten? verschoben?)"
         elif zd > heute and (zd - heute).days <= 120:
             marke = "← steht bald an – eingetreten, verschoben, geändert?"

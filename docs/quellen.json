@@ -595,6 +595,70 @@
    "typ": "studie",
    "status": "geprueft",
    "url": "https://handelsverband.swiss/news/studie-kmu-digital-pulse-2026-schweizer-kmu-sind-noch-nicht-im-ki-zeitalter-angekommen/"
+  },
+  "Q85": {
+   "titel": "Rechtliche Basisanalyse im Rahmen der Auslegeordnung zu KI (Ziff. 6.4.2.1)",
+   "herausgeber": "Bundesamt für Justiz",
+   "datum": "2024-08-31",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bakom.admin.ch/dam/it/sd-web/4HwAbRI-HeC1/analyse_juritisch.pdf"
+  },
+  "Q86": {
+   "titel": "Careful adoption of agentic AI services (gemeinsamer Leitfaden von CISA, NSA, NCSC-UK u. a.)",
+   "herausgeber": "Canadian Centre for Cyber Security",
+   "datum": "2026-09-10",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://cyber.gc.ca/en/guidance/careful-adoption-agentic-ai"
+  },
+  "Q87": {
+   "titel": "Continuously hardening ChatGPT Atlas against prompt injection",
+   "herausgeber": "OpenAI",
+   "datum": "2025-12-22",
+   "typ": "anbieter",
+   "status": "geprueft",
+   "url": "https://openai.com/index/hardening-atlas-against-prompt-injection"
+  },
+  "Q88": {
+   "titel": "Data, Privacy, and Security for Microsoft 365 Copilot",
+   "herausgeber": "Microsoft",
+   "datum": "2026-11-04",
+   "typ": "anbieter",
+   "status": "geprueft",
+   "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy"
+  },
+  "Q89": {
+   "titel": "Datenschutzverordnung (DSV), SR 235.11, amtliche PDF-Fassung",
+   "herausgeber": "Bundeskanzlei",
+   "datum": "2025-12-01",
+   "typ": "gesetz",
+   "status": "geprueft",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2022/568/20251201/de/pdf-a/fedlex-data-admin-ch-eli-cc-2022-568-20251201-de-pdf-a.pdf"
+  },
+  "Q90": {
+   "titel": "Business E-Mail Compromise",
+   "herausgeber": "BACS",
+   "datum": "o. D.",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.bacs.admin.ch/en/business-email-compromise-en"
+  },
+  "Q91": {
+   "titel": "Smart devices",
+   "herausgeber": "EDÖB",
+   "datum": "o. D.",
+   "typ": "behoerde",
+   "status": "geprueft",
+   "url": "https://www.edoeb.admin.ch/en/smart-devices"
+  },
+  "Q92": {
+   "titel": "Betrugsmasche: So schützen Sie sich vor KI-Stimmklonen",
+   "herausgeber": "SRF",
+   "datum": "2026-10-18",
+   "typ": "medien",
+   "status": "geprueft",
+   "url": "https://www.srf.ch/news/dialog/betrugsmasche-so-schuetzen-sie-sich-vor-ki-stimmklonen"
   }
  }
 }

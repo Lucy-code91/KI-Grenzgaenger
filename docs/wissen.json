@@ -950,6 +950,21 @@
    "quellen": [
     "Q62"
    ]
+  },
+  {
+   "mythos": "Copilot sieht nur, was ich ihm gebe.",
+   "fakt": "Copilot greift auf alle Mails, Dateien und Chats zu, die Sie öffnen dürfen. Offene Ordner werden so für alle durchsuchbar.",
+   "quellen": [
+    "Q88",
+    "Q89"
+   ]
+  },
+  {
+   "mythos": "Was der KI-Agent bestellt, hat ja nicht die Firma bestellt.",
+   "fakt": "Ein KI-Agent ist ein Hilfsmittel Ihrer Firma. Was er tut, wird Ihnen zugerechnet – auch seine Fehler.",
+   "quellen": [
+    "Q85"
+   ]
   }
  ],
  "zahlen": {
@@ -1464,6 +1479,32 @@
     "biometrischer Daten"
    ],
    "quelle": "Q80"
+  },
+  {
+   "begriff": "KI-Agent",
+   "kurz": "KI, die selbst Schritte ausführt: klicken, Mails senden, bestellen. Sie antwortet also nicht nur.",
+   "muster": [
+    "KI-Agenten",
+    "KI-Agent"
+   ],
+   "quelle": "Q86"
+  },
+  {
+   "begriff": "Prompt Injection",
+   "kurz": "Versteckte Befehle in Webseiten, Mails oder Dateien, die eine KI umlenken.",
+   "muster": [
+    "Prompt Injection",
+    "Prompt-Injection"
+   ],
+   "quelle": "Q87"
+  },
+  {
+   "begriff": "KI-Browser",
+   "kurz": "Browser mit eingebauter KI, die Webseiten selbst bedient, etwa ChatGPT Atlas oder Comet.",
+   "muster": [
+    "KI-Browser"
+   ],
+   "quelle": "Q87"
   }
  ],
  "anlaufstellen": {
@@ -1554,11 +1595,11 @@
   {
    "id": "ceo-betrug",
    "titel": "Verdächtige Zahlungsaufforderung",
-   "lage": "Ein Anruf, eine Mail oder eine WhatsApp-Nachricht «vom Chef» verlangt eine dringende Zahlung oder eine neue Kontonummer.",
+   "lage": "Ein Anruf, eine Mail oder eine WhatsApp-Nachricht «vom Chef» verlangt eine dringende Zahlung oder eine neue Kontonummer – oder ein Lieferant meldet per Mail eine neue IBAN.",
    "karte": "F1",
    "schritte": [
     "Nicht zahlen und nichts bestätigen.",
-    "Zurückrufen – über die Nummer, die Sie kennen. Nie über die Nummer in der Nachricht.",
+    "Zurückrufen – über die Nummer, die Sie kennen. Nie über die Nummer in der Nachricht. Nicht per Antwort-Mail nachfragen.",
     "Eine zweite Person beiziehen. Druck und Geheimhaltung sind Warnsignale.",
     "Schon bezahlt? Sofort die Bank anrufen und die Polizei verständigen.",
     "Den Vorfall dem BACS melden."
@@ -1569,16 +1610,18 @@
    ],
    "quellen": [
     "Q26",
-    "Q73"
+    "Q73",
+    "Q90"
    ]
   },
   {
    "id": "cyber",
    "titel": "Hackerangriff oder Phishing",
-   "lage": "Ein Konto wurde übernommen, Daten sind verschlüsselt oder jemand hat auf einen gefälschten Link geklickt.",
+   "lage": "Ein Konto wurde übernommen, Daten sind verschlüsselt oder jemand hat auf einen gefälschten Link geklickt. Oder ein KI-Agent hat ungewollt Mails gesendet, eingekauft oder Daten weitergegeben.",
    "karte": "",
    "schritte": [
     "Ihren IT-Dienstleister sofort informieren.",
+    "War ein KI-Agent oder KI-Browser beteiligt? Stoppen Sie ihn und entziehen Sie ihm alle Zugänge.",
     "Betroffene Passwörter ändern, wenn möglich von einem anderen Gerät aus.",
     "Bei Erpressung oder Betrug: Polizei verständigen.",
     "Den Vorfall dem BACS melden – Sie erhalten eine erste Einschätzung.",
@@ -1592,7 +1635,8 @@
    "quellen": [
     "Q73",
     "Q74",
-    "Q62"
+    "Q62",
+    "Q86"
    ]
   }
  ],

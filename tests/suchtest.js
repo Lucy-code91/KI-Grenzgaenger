@@ -11,6 +11,11 @@ const Suche = require(path.join(__dirname, "..", "grenzgaenger", "static", "such
 const FAELLE = [
   // Ganze Fragen
   { q: "Darf ich Bewerbungen mit ChatGPT sortieren?", erst: ["B1"] },
+  { q: "Darf ein KI-Agent für mich bestellen?", erst: ["A16"] },
+  { q: "Darf ich den Comet-Browser mit meinem Mailkonto nutzen?", unter3: ["A17"] },
+  { q: "Sieht Copilot alle unsere Dateien?", unter3: ["A18"] },
+  { q: "Lieferant hat eine neue IBAN geschickt", erst: ["F3"] },
+  { q: "Darf ich mit der Meta-Brille filmen?", erst: ["H4"] },
   { q: "Kann ich Kundendaten in ChatGPT eingeben?", erst: ["A1", "A3"] },
   { q: "Darf ich unsere Teams-Meetings aufnehmen und protokollieren lassen?", erst: ["D1"] },
   { q: "Darf ich die Lohnabrechnung mit KI machen?", erst: ["T1"] },
