@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot with context %}
+{% block title %}Datenschutzerklärung{% endblock %}
+{% block description %}Welche Daten der KI-Grenzgänger beim Besuch bearbeitet, wozu, wer sie erhält und welche Rechte Sie haben.{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Über uns", "ueber/"), ("Datenschutz", "")]) }}
+    <h1>Datenschutzerklärung</h1>
+    <p class="lead">Diese Website setzt keine Cookies und zeigt keine Werbung. Für eine anonyme Besucherstatistik fallen trotzdem einige Daten an. Hier steht, welche.</p>
+  </div>
+</div>
+<div class="wrap schmal inhalt prosa">
+  <section id="verantwortlich">
+    <h2>Wer ist verantwortlich?</h2>
+    <p>Nicolas Karlen<br>E-Mail: <a href="mailto:info@adapto.ch">info@adapto.ch</a></p>
+    <p>Die Website ist ein privates, nicht kommerzielles Projekt. Es gilt das Schweizer Datenschutzgesetz (DSG).</p>
+  </section>
+
+  <section id="daten">
+    <h2>Welche Daten fallen an?</h2>
+    <h3>Besucherstatistik mit PostHog</h3>
+    <p>Beim Aufruf einer Seite erfasst PostHog:</p>
+    <ul class="liste">
+      <li>die aufgerufene Seite und die Herkunft (Referrer),</li>
+      <li>Browser, Betriebssystem und Gerätetyp,</li>
+      <li>das ungefähre Land.</li>
+    </ul>
+    <p>Ihre IP-Adresse wird nur kurz verwendet. Daraus entsteht ein anonymer Wert, der täglich wechselt. So lassen sich Besuche zählen, ohne Sie wiederzuerkennen. Es gibt keine Cookies, keine Personenprofile und keine Aufzeichnung von Sitzungen.</p>
+    <h3>Server-Protokolle von GitHub</h3>
+    <p>Die Website liegt bei GitHub Pages. GitHub speichert beim Aufruf technische Daten in Server-Protokollen, auch Ihre IP-Adresse. Das dient dem sicheren Betrieb.</p>
+    <h3>Speicher in Ihrem Browser</h3>
+    <p>Ihr Profil («Ihre Sicht») und Ihr Fortschritt im Starter-Plan bleiben im Speicher Ihres Browsers (localStorage). Diese Angaben gehen an keinen Server. Sie können sie jederzeit über «entfernen» oder in den Browser-Einstellungen löschen.</p>
+  </section>
+
+  <section id="zweck">
+    <h2>Wozu?</h2>
+    <p>Wir wollen wissen, wie viele Menschen die Website nutzen und welche Seiten gefragt sind. So können wir das Angebot verbessern. Wir verkaufen keine Daten und nutzen sie nicht für Werbung.</p>
+  </section>
+
+  <section id="empfaenger">
+    <h2>Wer erhält die Daten?</h2>
+    <ul class="liste">
+      <li><b>PostHog Inc.</b> für die Besucherstatistik. Die Daten liegen auf Servern in der EU (Frankfurt).</li>
+      <li><b>GitHub Inc.</b> als Hosting-Anbieter, mit Sitz in den USA.</li>
+    </ul>
+  </section>
+
+  <section id="ausland">
+    <h2>Gehen Daten ins Ausland?</h2>
+    <p>Ja. GitHub ist eine US-Firma und bearbeitet die Server-Protokolle auch in den USA. PostHog ist ebenfalls eine US-Firma, speichert die Daten dieser Website aber in der EU. Ein Zugriff aus den USA lässt sich deshalb nicht ganz ausschliessen.</p>
+  </section>
+
+  <section id="dauer">
+    <h2>Wie lange bleiben die Daten?</h2>
+    <p>PostHog bewahrt die Statistikdaten höchstens ein Jahr auf. Für die Server-Protokolle gelten die Fristen von GitHub.</p>
+  </section>
+
+  <section id="rechte">
+    <h2>Ihre Rechte</h2>
+    <p>Sie können Auskunft verlangen, welche Daten über Sie bearbeitet werden. Sie können auch die Berichtigung oder Löschung verlangen. Schreiben Sie dafür an <a href="mailto:info@adapto.ch">info@adapto.ch</a>.</p>
+    <p>Sind Sie mit unserer Antwort nicht zufrieden, können Sie sich an den <a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB)</a> wenden.</p>
+  </section>
+
+  <p class="muted klein">Stand: 1. Dezember 2026</p>
+</div>
+{% endblock %}

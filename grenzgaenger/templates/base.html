@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Was darf ich mit KI?{% endblock %} · KI-Grenzgänger</title>
-  <meta name="description" content="{% block description %}Was dürfen Betriebe und Mitarbeitende in der Schweiz mit KI, und was nicht? Klare Antworten mit Ampel und Quellen, passende Tools, Vorlagen und ein Starter-Plan. Unabhängig, ohne Tracking.{% endblock %}">
+  <meta name="description" content="{% block description %}Was dürfen Betriebe und Mitarbeitende in der Schweiz mit KI, und was nicht? Klare Antworten mit Ampel und Quellen, passende Tools, Vorlagen und ein Starter-Plan. Unabhängig, ohne Cookies und Werbung.{% endblock %}">
   {# Vorschau beim Teilen (LinkedIn, Teams, Slack …). LinkedIn braucht absolute Adressen: site_url setzt GitHub Actions. #}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_CH">
@@ -34,6 +34,22 @@
   {# Strukturierte Daten (schema.org) – helfen Google und KI-Suchen, Seite, Herausgeber und Inhalt einzuordnen #}
   {{ jsonld_seite(self.title(), self.description()) }}
   {% block jsonld %}{% endblock %}
+  {# Besucherstatistik: PostHog (EU-Server), ohne Cookies, ohne Session-Aufzeichnung, nur auf der Live-Seite aktiv #}
+  {% raw %}
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="Hh Wh Vh Gh Zh Xh init Rd Pd Cd Md Dd Oc Ad Nd Sd Ud Wd Vd Gd Jd Qd capture getExtension Od Rr Id Ed calculateEventProperties Kd Yd register register_once register_for_session unregister unregister_for_session nv $d tv getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync sv identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset rv shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty ev Bd createPersonProfile setInternalOrTestUser iv rd nd opt_in_capturing opt_out_capturing sd has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing jd debug Fc Ds getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    if (location.hostname === 'nickarlen.github.io') {
+        posthog.init('phc_owTYt5FpDwgZQCR9nuSQNNrXwjatLaVkKYYh7kyiGfEH', {
+            api_host: 'https://eu.i.posthog.com',
+            defaults: '2026-05-30',
+            cookieless_mode: 'always',          // no cookies → no banner needed
+            person_profiles: 'identified_only',
+            disable_session_recording: true,
+            disable_surveys: true
+        })
+    }
+  </script>
+  {% endraw %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -93,11 +109,12 @@
           <ul>
             <li><a href="{{ url('ueber/') }}">Wer wir sind</a></li>
             <li><a href="{{ url('ueber/') }}#fehler">Fehler melden</a></li>
+            <li><a href="{{ url('datenschutz/') }}">Datenschutz</a></li>
             {% if repo_url %}<li><a href="{{ repo_url }}" rel="noopener">Quellcode</a></li>{% endif %}
           </ul>
         </div>
       </nav>
-      <p>KI-Grenzgänger · Redaktionelle Einschätzung, keine Rechtsberatung · Stand {{ karten_stand|datum }} · Kein Tracking</p>
+      <p>KI-Grenzgänger · Redaktionelle Einschätzung, keine Rechtsberatung · Stand {{ karten_stand|datum }} · Keine Cookies, anonyme Besucherstatistik</p>
     </div>
   </footer>
   {% endblock %}

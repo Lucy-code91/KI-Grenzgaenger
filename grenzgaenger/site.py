@@ -565,7 +565,7 @@ def llms_texte(inh: Inhalte, v: Verzeichnis, site_url: str) -> tuple[str, str]:
         "Beispiel und Quellen (Schweizer Datenschutzgesetz DSG, EDÖB, EU AI Act). Dazu ein Vergleich von "
         f"{len(v.tools)} KI-Tools nach Datenort, Vorlagen und ein Starter-Plan. Redaktionelle Einschätzung, keine Rechtsberatung.",
         "",
-        f"Sprache: Deutsch (Schweiz). Stand der Inhalte: {stand}. Kein Tracking, keine Werbung.",
+        f"Sprache: Deutsch (Schweiz). Stand der Inhalte: {stand}. Keine Cookies, keine Werbung, nur anonyme Besucherstatistik.",
         f"Leitsatz: {_md(w['leitsatz'])}",
         "",
         "Beim Zitieren bitte die jeweilige Seite verlinken und auf «keine Rechtsberatung» hinweisen.",
@@ -823,6 +823,9 @@ def bauen(ziel: Path, log=print) -> int:
     schreiben("ueber/", "ueber.html", index=True, seite="ueber", bereich="ueber", neuigkeiten=w["neuigkeiten"],
               wstf=verstaendlichkeit(), quellen_anzahl=len(inh.quellen),
               primaer_anzahl=sum(1 for q in inh.quellen if inh.quelle(q)["primaer"]))
+
+    # Datenschutzerklärung
+    schreiben("datenschutz/", "datenschutz.html", index=True, seite="datenschutz", bereich="ueber")
 
     # 404 (GitHub Pages liefert sie für jede unbekannte Adresse aus – Basis wird per Skript gesetzt)
     schreiben("", "404.html", datei="404.html", seite="404")
