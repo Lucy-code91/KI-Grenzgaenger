@@ -1,7 +1,7 @@
 """Erzeugt die statische Website (für GitHub Pages) aus docs/.
 
-Alle Links sind relativ – die Seite funktioniert darum unter
-https://<name>.github.io/<repo>/ genauso wie lokal oder mit eigener Domain.
+Alle Links sind relativ – die Seite funktioniert darum unter der eigenen Domain (https://ki-grenzgänger.ch/)
+genauso wie lokal oder unter https://<name>.github.io/<repo>/.
 """
 from __future__ import annotations
 
@@ -650,12 +650,26 @@ def robots_txt(site_url: str) -> str:
 def adressen() -> tuple[str, str]:
     """Öffentliche Adresse der Website und des GitHub-Repositorys.
 
-    Beide setzt der GitHub-Workflow automatisch (.github/workflows/pages.yml). Bei eigener Domain
-    GRENZGAENGER_SITE_URL dort überschreiben, z.B. https://ki-grenzgaenger.ch/
+    Beide setzt der GitHub-Workflow (.github/workflows/pages.yml); die eigene Domain steht dort fest.
+    Domains mit Umlaut (ki-grenzgänger.ch) werden in die technische Form (xn--…) umgewandelt,
+    damit Canonical-Links, Sitemap und robots.txt überall gelesen werden.
     """
     site = os.environ.get("GRENZGAENGER_SITE_URL", "").strip()
     repo = os.environ.get("GRENZGAENGER_REPO_URL", "").strip().rstrip("/") or _repo_aus_git()
+    if site:
+        m = re.match(r"(https?://)([^/]+)(.*)$", site)
+        if m:
+            site = m.group(1) + m.group(2).encode("idna").decode("ascii") + m.group(3)
     return (site.rstrip("/") + "/" if site else ""), repo
+
+
+def adresse_anzeige(site_url: str) -> str:
+    """Lesbare Form der Adresse für Texte auf der Seite: https://xn--ki-grenzgnger-jfb.ch/ → ki-grenzgänger.ch"""
+    m = re.match(r"https?://([^/]+)(.*)$", site_url)
+    if not m:
+        return site_url
+    host = m.group(1).encode("ascii").decode("idna") if "xn--" in m.group(1) else m.group(1)
+    return (host + m.group(2)).rstrip("/")
 
 
 def _repo_aus_git() -> str:
@@ -686,7 +700,7 @@ def bauen(ziel: Path, log=print) -> int:
         log("Hinweis: GRENZGAENGER_SITE_URL ist nicht gesetzt – die LinkedIn-Vorschau braucht die öffentliche Adresse "
             "(auf GitHub wird sie automatisch gesetzt).")
     basis = {"daten_stand": v.stand, "daten_anzahl": len(v.tools), "daten_hinweis": v.meta.get("hinweis", ""),
-             "site_url": site_url, "repo_url": repo_url,
+             "site_url": site_url, "site_anzeige": adresse_anzeige(site_url), "repo_url": repo_url,
              # Bestätigungscodes für Google Search Console und Bing Webmaster Tools (im Workflow als Repo-Variablen)
              "google_verifizierung": os.environ.get("GRENZGAENGER_GOOGLE_VERIFICATION", "").strip(),
              "bing_verifizierung": os.environ.get("GRENZGAENGER_BING_VERIFICATION", "").strip(),

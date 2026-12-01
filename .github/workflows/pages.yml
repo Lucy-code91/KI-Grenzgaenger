@@ -32,8 +32,8 @@ jobs:
         run: python build.py
         env:
           # Öffentliche Adresse (für die LinkedIn-Vorschau) und Repo (für «Fehler melden» als GitHub-Issue).
-          # Bei eigener Domain hier fest eintragen, z.B. GRENZGAENGER_SITE_URL: https://ki-grenzgaenger.ch/
-          GRENZGAENGER_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Eigene Domain, fest eingetragen. Der Umlaut ist erlaubt: build.py wandelt ihn in die Form xn--… um.
+          GRENZGAENGER_SITE_URL: https://ki-grenzgänger.ch/
           GRENZGAENGER_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
           # Suchmaschinen-Bestätigung: Code aus Google Search Console bzw. Bing Webmaster Tools (Methode «HTML-Tag»,
           # nur der Wert von content="…") unter Settings → Secrets and variables → Actions → Variables eintragen.

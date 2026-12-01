@@ -2,6 +2,8 @@
 
 **Was darf ich mit KI? Klare Antworten für die Arbeit in der Schweiz.**
 
+→ **[ki-grenzgänger.ch](https://ki-grenzgänger.ch/)**
+
 ![KI-Grenzgänger – Was darf ich mit KI?](grenzgaenger/static/og-bild.png)
 
 Der One-Stop-Shop für Betriebe jeder Grösse, Selbständige und ihre Teams, die KI sicher nutzen wollen (mit einer Seite dazu, was privat gilt):
@@ -11,7 +13,7 @@ Der One-Stop-Shop für Betriebe jeder Grösse, Selbständige und ihre Teams, die
 - **Absichern** – Starter-Plan in fünf Schritten, KI-Richtlinie zum Ausfüllen, Vorlagen, Merkblatt, Notfall-Ablauf
 - **Wissen** – Rechtsgebiete, Rechts-Radar, EU-AI-Act-Fragebaum, Mythen, Zahlen, Glossar, Quellen
 
-- Unabhängig: keine Werbung, keine Affiliate-Links, kein Tracking
+- Unabhängig: keine Werbung, keine Affiliate-Links, keine Cookies; nur eine anonyme Besucherstatistik (PostHog, EU-Server)
 - Ampeln für Personendaten und Berufsgeheimnis, mit Quellen in jedem Steckbrief
 - Keine Rechtsberatung – massgeblich ist immer der Vertrag mit dem Anbieter
 
@@ -44,9 +46,11 @@ Dann http://127.0.0.1:8000 öffnen. Änderungen in `docs/` oder `grenzgaenger/` 
 3. Bei jedem Push baut `.github/workflows/pages.yml` die Seite (inkl. Datencheck) und veröffentlicht sie.
    Enthalten die Daten Fehler, bricht der Build ab und die alte Version bleibt online.
 
-Der Workflow setzt zwei Adressen automatisch:
-`GRENZGAENGER_SITE_URL` (öffentliche Adresse – nötig für die LinkedIn-Vorschau) und `GRENZGAENGER_REPO_URL` (für «Fehler melden»).
-Bei eigener Domain `GRENZGAENGER_SITE_URL` im Workflow fest eintragen. Lokal sind beide leer; die Seite funktioniert trotzdem.
+Die Website läuft unter der eigenen Domain **https://ki-grenzgänger.ch/** (technisch `xn--ki-grenzgnger-jfb.ch`;
+so steht sie auch in GitHub unter **Settings → Pages → Custom domain**). Der Workflow setzt zwei Adressen:
+`GRENZGAENGER_SITE_URL` (fest auf die Domain – für Canonical-Links, Sitemap und LinkedIn-Vorschau; `build.py` wandelt
+den Umlaut um) und `GRENZGAENGER_REPO_URL` (für «Fehler melden»). Lokal sind beide leer; die Seite funktioniert trotzdem.
+Bei einem Domainwechsel auch den Hostnamen der Besucherstatistik in `grenzgaenger/templates/base.html` anpassen.
 
 ### Google, Bing und KI-Suchen
 
@@ -65,8 +69,8 @@ Einmalig von Hand:
    Workflow neu laufen lassen, dann bestätigen und unter «Sitemaps» `sitemap.xml` einreichen.
 2. [Bing Webmaster Tools](https://www.bing.com/webmasters): Seite aus der Search Console importieren
    (oder Code als `BING_SITE_VERIFICATION`). Bing speist auch ChatGPT-Suche, Copilot und DuckDuckGo.
-3. Empfohlen: eigene Domain (z.B. `ki-grenzgaenger.ch`). Unter `github.io/<repo>/` lesen Suchmaschinen
-   `robots.txt` und `llms.txt` nicht, weil sie nur im Hauptverzeichnis einer Domain gelten.
+3. Die Eigenschaften für die eigene Domain `ki-grenzgänger.ch` anlegen. Nur dort lesen Suchmaschinen `robots.txt`
+   und `llms.txt`, weil diese Dateien im Hauptverzeichnis einer Domain liegen müssen.
 
 ### Seiten
 
@@ -91,7 +95,7 @@ Beruhigen → Einordnen → Antworten → Handeln → Absichern → Dranbleiben 
 | `/ueber/` | Vertrauensseite: wer, wie geprüft (Quellenhierarchie, Verständlichkeit), was neu ist, Fehler melden, Lizenz |
 
 **Leichtes Profil:** Branche und Datenart lassen sich freiwillig wählen («Ihre Sicht»). Gespeichert wird nur im
-Browser (localStorage) – kein Konto, kein Server, kein Tracking.
+Browser (localStorage) – kein Konto, kein Server.
 
 **Die Berater-Adressen nicht mehr umbenennen** (`PFAD_NAMEN` in `grenzgaenger/site.py`) – sie stehen in geteilten Links. Die Berater-Startseite liegt seit dem Ausbau unter `/berater/`; die Startseite `/` ist neu der Einstieg mit den drei Türen.
 
