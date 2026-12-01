@@ -356,11 +356,32 @@ def pruefen_inhalte(ausgabe=print) -> bool:
         q_pruefen(f"Rechtsgebiet «{x['titel']}»", x["quellen"] + [r["quelle"] for r in x["recht"]])
         karten_pruefen(f"Rechtsgebiet «{x['titel']}»", x["karten"])
     fw = w.get("fuer_wen", {})
-    for x in fw.get("gruppen", []) + fw.get("privat", {}).get("punkte", []):
-        q_pruefen(f"Für wen «{x['titel']}»", [r["quelle"] for r in x["recht"]])
+    gruppen, punkte = fw.get("gruppen", []), fw.get("privat", {}).get("punkte", [])
+    # IDs werden zu Sprungmarken auf /fuer-wen/ und tragen die FAQ (site.py): eindeutig, nicht «arbeit»/«privat»
+    fw_ids = {"arbeit", "privat"}
+    for x in gruppen + punkte:
+        wo = f"Für wen «{x['titel']}»"
+        q_pruefen(wo, [r["quelle"] for r in x["recht"]])
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", x.get("id", "")):
+            fehler.append(f"{wo}: «id» fehlt oder enthält mehr als a–z, 0–9 und Bindestriche")
+        elif x["id"] in fw_ids:
+            fehler.append(f"{wo}: «id» «{x['id']}» doppelt oder reserviert")
+        fw_ids.add(x.get("id", ""))
+    from .ui import ICONS
+    for x in gruppen:
+        if x.get("gilt") not in ("ja", "teils", "nein"):
+            fehler.append(f"Für wen «{x['titel']}»: «gilt» muss ja, teils oder nein sein")
+        if x.get("icon") not in ICONS:
+            fehler.append(f"Für wen «{x['titel']}»: Symbol «{x.get('icon')}» unbekannt")
+        if "karten" in x or "ampel" in x:
+            fehler.append(f"Für wen «{x['titel']}»: «karten» und «ampel» werden bei Gruppen nicht angezeigt")
+    for x in punkte:
         karten_pruefen(f"Für wen «{x['titel']}»", x.get("karten", []))
-        if x.get("ampel", "gruen") not in AMPEL_KARTE or x.get("gilt", "ja") not in ("ja", "teils", "nein"):
-            fehler.append(f"Für wen «{x['titel']}»: Ampel oder «gilt» unbekannt")
+        if x.get("ampel") not in AMPEL_KARTE:
+            fehler.append(f"Für wen «{x['titel']}»: Ampel «{x.get('ampel')}» unbekannt")
+    for i in ("betriebe", "fuer-sich", "bilder-veroeffentlichen", "arbeitsdaten"):  # für die FAQ in site.py
+        if i not in fw_ids:
+            fehler.append(f"Für wen: Eintrag mit «id» «{i}» fehlt (wird für die FAQ gebraucht)")
     q_pruefen("Für wen (privat)", fw.get("privat", {}).get("quellen", []))
     for x in w.get("mythen", []):
         q_pruefen(f"Mythos «{x['mythos'][:30]}…»", x["quellen"])

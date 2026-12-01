@@ -41,7 +41,7 @@
     <div class="dreissig"><b>Kurz gesagt</b><p>{{ fw.privat.kurz }}</p></div>
     <ul class="fw-privat">
       {% for p in fw.privat.punkte %}
-      <li>
+      <li id="{{ p.id }}">
         {{ kampel(p.ampel, text=true) }}
         <div>
           <h3>{{ p.titel }}</h3>

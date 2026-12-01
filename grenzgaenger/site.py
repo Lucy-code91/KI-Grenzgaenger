@@ -737,13 +737,13 @@ def bauen(ziel: Path, log=print) -> int:
         "privat": {**fw["privat"], "punkte": [{**p, "recht_l": _recht(p["recht"]), "karten_k": inh.karten_ids(p["karten"])}
                                                for p in fw["privat"]["punkte"]]},
     }
-    privat = {p["titel"]: p["text"] for p in fw["privat"]["punkte"]}
+    # Über feste IDs, nicht über Titel: Titel dürfen umformuliert werden (pruefen_inhalte stellt sicher, dass es sie gibt)
+    text = {x["id"]: x["text"] for x in fw["gruppen"] + fw["privat"]["punkte"]}
     fw_faq = [
-        ("Gelten die KI-Regeln nur für KMU?", fw["gruppen"][0]["text"]),
-        ("Gilt das Datenschutzgesetz auch für Privatpersonen?", fw["privat"]["kurz"] + " " + privat["Nur für Sie selbst"]),
-        ("Darf ich privat KI-Bilder von anderen Menschen veröffentlichen?",
-         privat["Bilder oder Videos von echten Personen veröffentlichen"]),
-        ("Darf ich Daten von der Arbeit in mein privates ChatGPT kopieren?", privat["Daten von der Arbeit im privaten Konto"]),
+        ("Gelten die KI-Regeln nur für KMU?", text["betriebe"]),
+        ("Gilt das Datenschutzgesetz auch für Privatpersonen?", fw["privat"]["kurz"] + " " + text["fuer-sich"]),
+        ("Darf ich privat KI-Bilder von anderen Menschen veröffentlichen?", text["bilder-veroeffentlichen"]),
+        ("Darf ich Daten von der Arbeit in mein privates ChatGPT kopieren?", text["arbeitsdaten"]),
     ]
     schreiben("fuer-wen/", "fuer_wen.html", index=True, seite="fuer-wen", bereich="fragen", fw=fw_ctx, fw_faq=fw_faq,
               privat_q=inh.quellen_liste(fw["privat"]["quellen"]))

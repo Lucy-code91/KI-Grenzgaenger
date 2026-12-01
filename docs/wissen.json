@@ -107,7 +107,7 @@
    },
    {
     "id": "selbstaendige",
-    "icon": "users",
+    "icon": "tool",
     "gilt": "ja",
     "titel": "Selbständige und Einzelfirmen",
     "text": "Wer beruflich mit Daten von Kunden arbeitet, handelt nicht privat. Für Sie gelten dieselben Regeln wie für jede Firma. Für Ärztinnen, Anwälte oder Therapeuten gilt zusätzlich das Berufsgeheimnis.",
@@ -130,6 +130,10 @@
       "quelle": "Q59d"
      },
      {
+      "norm": "Art. 321d OR",
+      "quelle": "Q59d"
+     },
+     {
       "norm": "Art. 321 StGB",
       "quelle": "Q63"
      }
@@ -137,7 +141,7 @@
    },
    {
     "id": "vereine",
-    "icon": "users",
+    "icon": "flag",
     "gilt": "ja",
     "titel": "Vereine und Stiftungen",
     "text": "Das Datenschutzgesetz gilt auch, wenn alle ehrenamtlich arbeiten. Mitgliederlisten oder Spenderdaten gehören darum nicht in ein Gratis-Konto.",
@@ -149,7 +153,7 @@
     ]
    },
    {
-    "id": "privat",
+    "id": "privatpersonen",
     "icon": "home",
     "gilt": "teils",
     "titel": "Privatpersonen",
@@ -170,7 +174,7 @@
     "icon": "ch",
     "gilt": "nein",
     "titel": "Gemeinden, Kantone, Bund",
-    "text": "Für Behörden gelten eigene, strengere Regeln: für Kantone und Gemeinden das kantonale Datenschutzrecht, für den Bund besondere Regeln im DSG. Diese deckt der KI-Grenzgänger nicht ab. Fragen Sie Ihre Datenschutzstelle.",
+    "text": "Für Behörden gelten eigene Regeln: für Kantone und Gemeinden das kantonale Datenschutzrecht, für den Bund besondere Regeln im DSG. Diese deckt der KI-Grenzgänger nicht ab. Fragen Sie Ihre Datenschutzstelle.",
     "recht": []
    }
   ],
@@ -178,6 +182,7 @@
    "kurz": "Für sich selbst dürfen Sie mit KI fast alles. Sobald Sie etwas über andere Menschen veröffentlichen oder Daten von der Arbeit verwenden, gelten die Regeln wieder.",
    "punkte": [
     {
+     "id": "fuer-sich",
      "ampel": "gruen",
      "titel": "Nur für Sie selbst",
      "text": "Ferien planen, Briefe schreiben, lernen, eigene Fragen stellen: Das Datenschutzgesetz gilt nicht, wenn Sie Daten nur für den persönlichen Gebrauch bearbeiten. Auch der EU AI Act nimmt rein private Nutzung aus.",
@@ -195,6 +200,7 @@
      "karten": []
     },
     {
+     "id": "familie",
      "ampel": "gelb",
      "titel": "Daten von Familie und Freunden",
      "text": "Eine Nachricht der Schwester umformulieren oder ein Familienfoto bearbeiten: Solange es bei Ihnen bleibt, ist das in der Regel erlaubt. Das Persönlichkeitsrecht der anderen gilt aber auch privat.",
@@ -208,6 +214,7 @@
      "karten": []
     },
     {
+     "id": "bilder-veroeffentlichen",
      "ampel": "rot",
      "titel": "Bilder oder Videos von echten Personen veröffentlichen",
      "text": "Ein KI-Bild der Nachbarin posten, ein Deepfake teilen, jemanden lächerlich machen: Das ist nicht mehr privat. Es kann das Persönlichkeitsrecht verletzen und strafbar sein, etwa als Ehrverletzung oder Identitätsmissbrauch.",
@@ -231,6 +238,7 @@
      ]
     },
     {
+     "id": "aufnehmen",
      "ampel": "rot",
      "titel": "Gespräche heimlich aufnehmen",
      "text": "Ein Telefonat von einer KI-App mitschneiden lassen, ohne es zu sagen? Das ist für alle verboten, auch privat.",
@@ -250,6 +258,7 @@
      ]
     },
     {
+     "id": "fremde-werke",
      "ampel": "gelb",
      "titel": "Fremde Bilder, Texte und Musik",
      "text": "Ein Bild im Stil einer bekannten Künstlerin ist erlaubt. Fremde Werke für sich selbst nutzen geht privat meist auch. Veröffentlichen dürfen Sie fremde Werke aber nur mit Erlaubnis.",
@@ -265,6 +274,7 @@
      ]
     },
     {
+     "id": "arbeitsdaten",
      "ampel": "rot",
      "titel": "Daten von der Arbeit im privaten Konto",
      "text": "Wer Kundenmails oder Firmendaten in sein privates ChatGPT kopiert, handelt beruflich. Dann gelten alle Regeln dieser Website. Ihr Arbeitgeber darf das auch verbieten.",
@@ -272,6 +282,10 @@
      "recht": [
       {
        "norm": "Art. 321a OR",
+       "quelle": "Q59d"
+      },
+      {
+       "norm": "Art. 321d OR",
        "quelle": "Q59d"
       }
      ],

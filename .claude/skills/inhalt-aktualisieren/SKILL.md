@@ -98,10 +98,13 @@ mit `git diff --stat` prüfen, dass nur gewollte Zeilen geändert wurden).
   Buchstabenreihe, alle Pflichtfelder (siehe `PFLICHT` in `grenzgaenger/karten.py`), `kategorie`, `datenklassen`,
   `branchen` aus der `taxonomie`, `weiter` = `tool|richtlinie|notfall|fachperson|eu-ai-act|vorlage:<id>`.
 - Zwei Fassungen pflegen: Fachfassung (`kurz`, `warum`, `recht`) und einfache Fassung (`kurz_einfach`,
-  `warum_einfach`, `beispiel`). Keine Gedankenstriche ( – ) im Fliesstext: Punkt, Komma oder Doppelpunkt
-  verwenden (nur bei Bereichen wie «2025–2026» erlaubt). Zielgruppe: Betriebe jeder Grösse, Selbständige,
-  Vereine und Mitarbeitende; «KMU» nur, wo es sachlich stimmt (Studien, EU-Erleichterungen). Einfache Sprache: höchstens 15 Wörter pro Satz, Alltagswort zuerst, «Sie»-Anrede,
+  `warum_einfach`, `beispiel`). Einfache Sprache: höchstens 15 Wörter pro Satz, Alltagswort zuerst, «Sie»-Anrede,
   Wiener Sachtextformel ≤ 7 bzw. ≤ 9 (Build meldet Ausreisser). Beispiel mit Schweizer Alltagssituation.
+- Keine Gedankenstriche ( – ) im Fliesstext (gilt für alle Texte der Website, auch Code und Vorlagen): Punkt,
+  Komma oder Doppelpunkt verwenden. Nur bei Bereichen wie «2025–2026» erlaubt.
+- Zielgruppe: Betriebe jeder Grösse, Selbständige, Vereine und Mitarbeitende. «KMU» nur, wo es sachlich stimmt
+  (Studien, EU-Erleichterungen). Was für wen gilt, steht in `wissen.json` → `fuer_wen` (Seite `/fuer-wen/`);
+  dort braucht jeder Eintrag eine eindeutige `id` (Sprungmarke, nie ändern).
 - `stichworte` so wählen, wie Leute fragen (Produktnamen, Umgangssprache). Für neue Karten 1–2 Fälle in
   `tests/suchtest.js` ergänzen, damit die Suche sie findet.
 - Ändert sich eine Ampel: Branchen-, Fünf-Fragen-, Top- und EU-AI-Act-Verweise auf die Karte gegenlesen.
