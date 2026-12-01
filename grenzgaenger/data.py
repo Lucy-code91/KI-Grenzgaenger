@@ -24,11 +24,11 @@ DATENHALTUNG = {
     "ch": {"label": "Schweiz", "kurz": "Daten können in der Schweiz bleiben", "rang": 0, "ton": "gut",
            "satz": "Ihre Daten können vollständig in der Schweiz gespeichert und verarbeitet werden."},
     "eu": {"label": "Europa", "kurz": "Daten können in Europa bleiben", "rang": 1, "ton": "gut",
-           "satz": "Ihre Daten können in Europa (EU/EWR inkl. Schweiz) bleiben – meist muss dafür die richtige Region oder Einstellung gewählt werden."},
+           "satz": "Ihre Daten können in Europa (EU/EWR inkl. Schweiz) bleiben. Meist muss dafür die richtige Region oder Einstellung gewählt werden."},
     "eub": {"label": "Europa mit Ausnahmen", "kurz": "Grösstenteils in Europa", "rang": 2, "ton": "mittel",
             "satz": "Ihre Daten bleiben grösstenteils in Europa, aber einzelne Funktionen (z.B. Websuche oder bestimmte Modelle) können Daten ausserhalb verarbeiten."},
     "unklar": {"label": "Noch unklar", "kurz": "Datenort noch unklar", "rang": 3, "ton": "offen",
-               "satz": "Wo Ihre Daten verarbeitet werden, ist öffentlich nicht eindeutig dokumentiert – bitte beim Anbieter nachfragen."},
+               "satz": "Wo Ihre Daten verarbeitet werden, ist öffentlich nicht eindeutig dokumentiert. Bitte beim Anbieter nachfragen."},
     "us": {"label": "USA / weltweit", "kurz": "Daten gehen in die USA / weltweit", "rang": 4, "ton": "schlecht",
            "satz": "Ihre Daten werden in den USA oder weltweit verarbeitet. Eine Beschränkung auf die Schweiz oder Europa ist nicht möglich."},
     "cn": {"label": "China", "kurz": "Daten gehen nach China", "rang": 5, "ton": "schlecht",
@@ -84,10 +84,10 @@ AMPEL_SATZ = {
     "bg": {
         "gruen": "Auch für Berufsgeheimnisse (Anwältin, Arzt, Revision) geeignet.",
         "gelb": "Für Berufsgeheimnisse nur mit Zusatzvereinbarung und richtigen Einstellungen.",
-        "orange": "Für Berufsgeheimnisse nur eingeschränkt – Zusatz muss verhandelt werden.",
+        "orange": "Für Berufsgeheimnisse nur eingeschränkt. Ein Zusatz muss verhandelt werden.",
         "rot": "Nicht für Berufsgeheimnisse verwenden.",
         "abh": "Ob Berufsgeheimnisse erlaubt sind, hängt vom Betrieb ab (z.B. eigene Server).",
-        "offen": "Für Berufsgeheimnisse noch nicht beurteilt – vor dem Einsatz klären.",
+        "offen": "Für Berufsgeheimnisse noch nicht beurteilt. Vor dem Einsatz klären.",
     },
 }
 
@@ -99,11 +99,11 @@ AMPEL_SATZ = {
 
 LEISTUNG = {
     "spitze": {"label": "Spitzenmodelle", "kurz": "Spitze", "rang": 0, "punkte": 3, "ton": "gut",
-               "satz": "Bietet Spitzenmodelle (z.B. GPT, Claude, Gemini) – die leistungsfähigsten KI-Modelle."},
+               "satz": "Bietet Spitzenmodelle (z.B. GPT, Claude, Gemini), die leistungsfähigsten KI-Modelle."},
     "stark": {"label": "Starke offene Modelle", "kurz": "Stark", "rang": 1, "punkte": 2, "ton": "gut",
-              "satz": "Nutzt starke offene Modelle (z.B. Qwen, DeepSeek, GLM, Kimi) – sehr gut für Texte und Zusammenfassungen, bei komplexen Aufgaben etwas hinter den Spitzenmodellen."},
+              "satz": "Nutzt starke offene Modelle (z.B. Qwen, DeepSeek, GLM, Kimi). Sehr gut für Texte und Zusammenfassungen, bei komplexen Aufgaben etwas hinter den Spitzenmodellen."},
     "basis": {"label": "Kleinere Modelle", "kurz": "Basis", "rang": 2, "punkte": 1, "ton": "mittel",
-              "satz": "Nutzt kleinere oder ältere Modelle – für einfache Aufgaben geeignet, bei anspruchsvollen Aufgaben deutlich schwächer."},
+              "satz": "Nutzt kleinere oder ältere Modelle. Für einfache Aufgaben geeignet, bei anspruchsvollen Aufgaben deutlich schwächer."},
     "offen": {"label": "Noch nicht beurteilt", "kurz": "Unbekannt", "rang": 3, "punkte": None, "ton": "offen",
               "satz": "Welche KI-Modelle genutzt werden, ist öffentlich nicht bekannt."},
     "keine": {"label": "Nicht möglich", "kurz": "–", "rang": 4, "punkte": None, "ton": "offen", "satz": ""},
@@ -158,17 +158,17 @@ def ampel(raw: str) -> dict:
 
 # Fachkategorie aus der JSON -> Bezeichnung in Alltagssprache
 KATEGORIEN = {
-    "Chat-Assistent": ("KI-Assistent", "chat", "Ein KI-Chat für Mitarbeitende – zum Schreiben, Zusammenfassen und Fragen, ähnlich wie ChatGPT."),
+    "Chat-Assistent": ("KI-Assistent", "chat", "Ein KI-Chat für Mitarbeitende zum Schreiben, Zusammenfassen und Fragen, ähnlich wie ChatGPT."),
     "Enterprise-KI-Plattform": ("KI-Plattform fürs Unternehmen", "layers", "Eine Plattform für das ganze Unternehmen: KI-Chat, eigene Wissensdatenbanken und Assistenten an einem Ort."),
     "Office-Add-in": ("Office-Erweiterung", "office", "Bringt KI direkt in Word, Outlook & Co."),
     "RAG-/Wissensplattform": ("Wissensplattform", "doc", "Lässt eine KI in Ihren eigenen Dokumenten suchen und darauf antworten."),
-    "Inferenz-API": ("KI-Modelle per API", "code", "KI-Modelle zum Einbauen in eigene Software – für Entwickler und IT."),
+    "Inferenz-API": ("KI-Modelle per API", "code", "KI-Modelle zum Einbauen in eigene Software, für Entwickler und IT."),
     "Modell (Open-Weight)": ("Offenes KI-Modell", "model", "Ein frei verfügbares KI-Modell, das Sie selbst oder über einen Hoster betreiben können."),
     "LLM-Gateway": ("Modell-Router", "route", "Leitet Anfragen an verschiedene KI-Modelle weiter und kontrolliert, wohin Daten fliessen."),
-    "Vektordatenbank (RAG)": ("Vektordatenbank", "db", "Speichert Dokumente so, dass eine KI darin suchen kann – ein Baustein für Wissensdatenbanken."),
+    "Vektordatenbank (RAG)": ("Vektordatenbank", "db", "Speichert Dokumente so, dass eine KI darin suchen kann. Ein Baustein für Wissensdatenbanken."),
     "Embeddings/Reranking": ("Such-Baustein (Embeddings)", "search", "Baustein, mit dem eine KI Inhalte in eigenen Dokumenten findet."),
     "Übersetzung": ("Übersetzung", "lang", "Übersetzt Texte und Dokumente mit KI."),
-    "Transkription/Sprache": ("Diktat & Transkription", "mic", "Wandelt Sprache in Text um – zum Diktieren oder für Protokolle."),
+    "Transkription/Sprache": ("Diktat & Transkription", "mic", "Wandelt Sprache in Text um, zum Diktieren oder für Protokolle."),
     "Dokumentenverarbeitung (IDP)": ("Dokumente auslesen", "scan", "Liest Rechnungen, Formulare und Dokumente automatisch aus und ordnet sie zu."),
     "Meeting-Assistent": ("Meeting-Assistent", "users", "Nimmt Besprechungen auf, schreibt sie mit und fasst sie zusammen."),
     "Bild-/Mediengenerierung": ("Bilder & Medien erzeugen", "image", "Erzeugt Bilder, Grafiken oder Videos aus einer Textbeschreibung."),
@@ -261,13 +261,13 @@ DETAIL_GRUPPEN = [
         ("eu_ewr_ch_only_moeglich", "Lässt sich alles auf Europa (inkl. Schweiz) beschränken?"),
         ("hq_land", "Hauptsitz des Anbieters."),
         ("mutter_jurisdiktion", "Welchem Recht der Mutterkonzern untersteht."),
-        ("us_cloud_act", "Können US-Behörden Zugriff verlangen – auch in europäischen Rechenzentren?"),
+        ("us_cloud_act", "Können US-Behörden Zugriff verlangen, auch in europäischen Rechenzentren?"),
     ]},
     {"id": "vertrag", "titel": "Vertrag & Datenschutz", "felder": [
-        ("dpa_avv", "Vertrag zur Auftragsbearbeitung (AVV/DPA) – nötig, wenn der Anbieter Personendaten für Sie bearbeitet."),
+        ("dpa_avv", "Vertrag zur Auftragsbearbeitung (AVV/DPA). Nötig, wenn der Anbieter Personendaten für Sie bearbeitet."),
         ("training_kundendaten", "Werden Ihre Eingaben zum Trainieren der KI genutzt?"),
         ("retention_zdr", "Wie lange Anfragen gespeichert werden und wer sie sehen kann."),
-        ("websuche_hinweis", "Bei der Websuche gehen Fragen oft an Dritte – häufig ohne Datenschutzvertrag."),
+        ("websuche_hinweis", "Bei der Websuche gehen Fragen oft an Dritte, häufig ohne Datenschutzvertrag."),
         ("berufsgeheimnis", "Eignung für Berufs- oder Amtsgeheimnisse (Art. 320/321 StGB)."),
         ("zertifizierungen", "Sicherheits-Zertifikate wie ISO 27001."),
     ]},
@@ -482,9 +482,9 @@ class Tool:
             punkte.append({"ton": "offen", "text": "Ob Eingaben zum Training verwendet werden, ist noch offen."})
         c = self.cloud_act
         if c == "ja":
-            punkte.append({"ton": "mittel", "text": "Der Anbieter untersteht US-Recht (CLOUD Act): US-Behörden könnten Zugriff verlangen – auch auf Daten in Europa."})
+            punkte.append({"ton": "mittel", "text": "Der Anbieter untersteht US-Recht (CLOUD Act): US-Behörden könnten Zugriff verlangen, auch auf Daten in Europa."})
         elif c == "nein":
-            punkte.append({"ton": "gut", "text": "Kein US-Konzern im Hintergrund – kein Zugriff über den US CLOUD Act."})
+            punkte.append({"ton": "gut", "text": "Kein US-Konzern im Hintergrund, also kein Zugriff über den US CLOUD Act."})
         return punkte
 
     @property
@@ -710,8 +710,8 @@ def empfehlen(liste: list[Tool], sens: str = "", ort: str = "", leistung: bool =
         else:
             grund = ""
         mit = "einem weiteren Tool" if len(gleiche) == 1 else f"{len(gleiche)} weiteren Tools"
-        rollen[0]["gleichstand"] = (f"Gleichauf mit {mit} – steht vorne, weil {grund}." if grund
-                                    else f"Gleichauf mit {mit} – die Reihenfolge sagt nichts über die Qualität aus.")
+        rollen[0]["gleichstand"] = (f"Gleichauf mit {mit}. Steht vorne, weil {grund}." if grund
+                                    else f"Gleichauf mit {mit}. Die Reihenfolge sagt nichts über die Qualität aus.")
     rest = sorted((t for t in liste if not any(t is x for _, x in gewaehlt)), key=gesamt_key)
     return rollen, rest
 

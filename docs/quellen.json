@@ -659,6 +659,14 @@
    "typ": "medien",
    "status": "geprueft",
    "url": "https://www.srf.ch/news/dialog/betrugsmasche-so-schuetzen-sie-sich-vor-ki-stimmklonen"
+  },
+  "Q93": {
+   "titel": "Schweizerisches Zivilgesetzbuch (ZGB), SR 210",
+   "herausgeber": "Fedlex (Bundeskanzlei)",
+   "datum": "laufend",
+   "typ": "gesetz",
+   "status": "js",
+   "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de"
   }
  }
 }

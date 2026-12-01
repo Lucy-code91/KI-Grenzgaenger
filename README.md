@@ -1,10 +1,10 @@
 # KI-Grenzgänger
 
-**Was darf ich mit KI? Klare Antworten für Schweizer KMU.**
+**Was darf ich mit KI? Klare Antworten für die Arbeit in der Schweiz.**
 
 ![KI-Grenzgänger – Was darf ich mit KI?](grenzgaenger/static/og-bild.png)
 
-Der One-Stop-Shop für KMU, die KI sicher nutzen wollen:
+Der One-Stop-Shop für Betriebe jeder Grösse, Selbständige und ihre Teams, die KI sicher nutzen wollen (mit einer Seite dazu, was privat gilt):
 
 - **Darf ich das?** – über 50 Alltagsfragen mit Ampel, Antwort in einem Satz, Beispiel, «So geht's / Finger weg» und Quellen
 - **Tools** – über 100 KI-Tools, eingeordnet nach Datenort und Datenschutz; Berater in drei Fragen

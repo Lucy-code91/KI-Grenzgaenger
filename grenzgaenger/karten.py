@@ -19,11 +19,16 @@ KARTEN_DATEI = DOCS_DIR / "szenario-karten.json"
 QUELLEN_DATEI = DOCS_DIR / "quellen.json"
 WISSEN_DATEI = DOCS_DIR / "wissen.json"
 
-# Ampel der Karten – immer mit Text und Symbol, nie nur Farbe
+# Ampel der Karten: immer mit Text und Symbol, nie nur Farbe.
+# Die Bezeichnung sagt, wie heikel die Lage ist, nicht «Ja» oder «Nein»: Die eigentliche Antwort steht
+# gleich daneben (kurz_einfach). So passt sie auch zu Fragen wie «Was tun?» oder «Muss ich …?».
 AMPEL_KARTE = {
-    "gruen": {"key": "gruen", "label": "Ja", "lang": "Ja – mit gesundem Menschenverstand", "zeichen": "✓", "rang": 0},
-    "gelb": {"key": "gelb", "label": "Ja, wenn …", "lang": "Ja, wenn die Bedingungen stimmen", "zeichen": "!", "rang": 1},
-    "rot": {"key": "rot", "label": "Grundsätzlich nein", "lang": "Nein – oder nur in engen Ausnahmen", "zeichen": "✕", "rang": 2},
+    "gruen": {"key": "gruen", "label": "Kein Problem", "lang": "Kein Problem: erlaubt, mit gesundem Menschenverstand",
+              "zeichen": "✓", "rang": 0},
+    "gelb": {"key": "gelb", "label": "Achtung", "lang": "Achtung: geht nur, wenn die Bedingungen stimmen",
+             "zeichen": "!", "rang": 1},
+    "rot": {"key": "rot", "label": "Stopp", "lang": "Stopp: verboten, riskant oder nur in engen Ausnahmen",
+            "zeichen": "✕", "rang": 2},
 }
 
 KATEGORIE_ICON = {
@@ -186,13 +191,13 @@ class Inhalte:
                     "hilfe": f"Tools mit Ampel für {BERATER_LABEL[stufe]}", "icon": "search"}
         if art == "richtlinie":
             return {"art": art, "text": "KI-Richtlinie zusammenstellen", "ziel": "absichern/ki-richtlinie/",
-                    "hilfe": "Eine Seite mit klaren Regeln für Ihr Team – in fünf Minuten.", "icon": "doc"}
+                    "hilfe": "Eine Seite mit klaren Regeln für Ihr Team, in fünf Minuten.", "icon": "doc"}
         if art == "notfall":
             return {"art": art, "text": "Notfall-Ablauf öffnen", "ziel": "absichern/notfall/",
                     "hilfe": "Schritt für Schritt, mit Telefonnummern. Auch zum Ausdrucken.", "icon": "lock"}
         if art == "fachperson":
             return {"art": art, "text": "Wann brauche ich eine Fachperson?", "ziel": "absichern/fachperson/",
-                    "hilfe": "Faustregeln und Anlaufstellen – ohne Werbung für einzelne Kanzleien.", "icon": "users"}
+                    "hilfe": "Faustregeln und Anlaufstellen, ohne Werbung für einzelne Kanzleien.", "icon": "users"}
         if art == "eu-ai-act":
             return {"art": art, "text": "Betrifft mich der EU AI Act?", "ziel": "wissen/eu-ai-act/",
                     "hilfe": "Vier Fragen, eine klare Einschätzung.", "icon": "eu"}
@@ -350,6 +355,13 @@ def pruefen_inhalte(ausgabe=print) -> bool:
     for x in w.get("rechtsgebiete", []):
         q_pruefen(f"Rechtsgebiet «{x['titel']}»", x["quellen"] + [r["quelle"] for r in x["recht"]])
         karten_pruefen(f"Rechtsgebiet «{x['titel']}»", x["karten"])
+    fw = w.get("fuer_wen", {})
+    for x in fw.get("gruppen", []) + fw.get("privat", {}).get("punkte", []):
+        q_pruefen(f"Für wen «{x['titel']}»", [r["quelle"] for r in x["recht"]])
+        karten_pruefen(f"Für wen «{x['titel']}»", x.get("karten", []))
+        if x.get("ampel", "gruen") not in AMPEL_KARTE or x.get("gilt", "ja") not in ("ja", "teils", "nein"):
+            fehler.append(f"Für wen «{x['titel']}»: Ampel oder «gilt» unbekannt")
+    q_pruefen("Für wen (privat)", fw.get("privat", {}).get("quellen", []))
     for x in w.get("mythen", []):
         q_pruefen(f"Mythos «{x['mythos'][:30]}…»", x["quellen"])
     for x in w.get("glossar", []):

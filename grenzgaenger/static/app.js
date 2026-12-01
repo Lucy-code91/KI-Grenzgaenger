@@ -23,7 +23,7 @@ const suchwoerter = (q) => q.trim().toLowerCase().split(/\s+/).filter(Boolean);
 const PRODUKTE = ["chatgpt", "claude", "gemini", "copilot", "mistral", "perplexity", "deepseek", "grok", "llama",
   "openai", "anthropic"];
 const istProduktname = (w) => PRODUKTE.some((s) => w.includes(s));
-const AMPEL_MINI = { gruen: ["✓", "Ja"], gelb: ["!", "Ja, wenn …"], rot: ["✕", "Grundsätzlich nein"] };
+const AMPEL_MINI = { gruen: ["✓", "Kein Problem"], gelb: ["!", "Achtung"], rot: ["✕", "Stopp"] };
 const ampelMini = (a) => `<span class="ka ka-${a} ka-mini" title="${AMPEL_MINI[a][1]}"><i aria-hidden="true">${AMPEL_MINI[a][0]}</i><span class="sr">${AMPEL_MINI[a][1]}:</span></span>`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -139,7 +139,7 @@ function initProfil() {
     else if (t.matches("[data-profil-daten]")) { setzen({ ...profilLesen(), daten: t.dataset.profilDaten }); bestaetigen(t); }
     else oeffnen();
   });
-  const bestaetigen = (t) => { t.textContent = "✓ Gemerkt – oben können Sie es jederzeit ändern"; t.disabled = true; };
+  const bestaetigen = (t) => { t.textContent = "✓ Gemerkt. Oben können Sie es jederzeit ändern."; t.disabled = true; };
   anzeigen();
 }
 
@@ -459,7 +459,7 @@ function initEuBaum() {
     } else {
       const titel = ja.length ? `<span class="ka ka-gelb"><i aria-hidden="true">!</i>Sie sind betroffen</span>`
         : `<span class="ka ka-gelb"><i aria-hidden="true">?</i>Klären Sie das</span>`;
-      textEl.innerHTML = `<p>${titel}</p><p>${ja.length ? `Bei ${ja.length} von ${fragen.length} Fragen gelten Pflichten. Die Hinweise stehen jeweils unter der Frage.` : ""}${weiss.length ? ` Bei ${weiss.length} ${weiss.length === 1 ? "Frage" : "Fragen"} sind Sie unsicher – klären Sie das mit Ihrem Team oder einer Fachperson.` : ""}</p><p><a href="${ROOT}absichern/fachperson/">Wann brauche ich eine Fachperson?</a></p>`;
+      textEl.innerHTML = `<p>${titel}</p><p>${ja.length ? `Bei ${ja.length} von ${fragen.length} Fragen gelten Pflichten. Die Hinweise stehen jeweils unter der Frage.` : ""}${weiss.length ? ` Bei ${weiss.length} ${weiss.length === 1 ? "Frage" : "Fragen"} sind Sie unsicher. Klären Sie das mit Ihrem Team oder einer Fachperson.` : ""}</p><p><a href="${ROOT}absichern/fachperson/">Wann brauche ich eine Fachperson?</a></p>`;
     }
   };
   form.addEventListener("change", auswerten);
@@ -759,7 +759,7 @@ function initVerzeichnis() {
     $("[data-aktiv]").hidden = !aktiv;
     $$("[data-reset]").forEach((a) => (a.hidden = !aktiv));
     $("[data-anzahl]").textContent = `${liste.length} ${liste.length === 1 ? "Tool" : "Tools"}`;
-    $("[data-anzahl-info]").textContent = aktiv ? `von ${total}` : "– alle Einträge";
+    $("[data-anzahl-info]").textContent = aktiv ? `von ${total}` : "· alle Einträge";
     $("[data-sort-info]").textContent = "Sortiert nach " + (!s.sort && s.q.trim() ? "Relevanz" : SORT_TEXT[s.sort]);
     $("[data-sort-select]").value = s.sort;
     $$("[data-sort]").forEach((a) => {

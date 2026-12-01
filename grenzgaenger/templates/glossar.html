@@ -9,7 +9,7 @@
   <div class="wrap schmal">
     {{ brot([("Wissen", "wissen/"), ("Glossar", "")]) }}
     <h1>Glossar</h1>
-    <p class="lead">Fachbegriffe in einem Satz erklärt. Auf allen Seiten sind sie gepunktet unterstrichen – antippen genügt.</p>
+    <p class="lead">Fachbegriffe in einem Satz erklärt. Auf allen Seiten sind sie gepunktet unterstrichen. Antippen genügt.</p>
     {% set buchstaben = [] %}{% for g in glossar %}{% set b = g.begriff[0]|upper %}{% if b not in buchstaben %}{% set _ = buchstaben.append(b) %}{% endif %}{% endfor %}
     <nav class="alphabet" aria-label="Nach Anfangsbuchstabe">{% for b in buchstaben %}<a href="#b-{{ b }}">{{ b }}</a>{% endfor %}</nav>
     {{ stand() }}

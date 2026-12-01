@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% from "_makros.html" import kampel, kzeile, brot with context %}
 {% block title %}Darf ich das? {{ anzahl }} Fragen zu KI im Betrieb{% endblock %}
-{% block description %}{{ anzahl }} Alltagsfragen von Schweizer KMU zu KI – mit Ampel, Antwort in einem Satz, Beispiel und Quellen. Filter nach Branche und Daten.{% endblock %}
+{% block description %}{{ anzahl }} Alltagsfragen zu KI bei der Arbeit in der Schweiz. Mit Ampel, Antwort in einem Satz, Beispiel und Quellen. Filter nach Branche und Daten.{% endblock %}
 {% block content %}
 <div class="seitenkopf">
   <div class="wrap schmal">
     {{ brot([("Darf ich das?", "")]) }}
     <h1>Darf ich das?</h1>
-    <p class="lead">{{ anzahl }} Fragen aus dem Alltag. Tippen Sie auf eine Frage für die Antwort.</p>
+    <p class="lead">{{ anzahl }} Fragen aus dem Arbeitsalltag. Tippen Sie auf eine Frage für die Antwort.</p>
+    <p class="fragen-fuer">Gilt für Betriebe jeder Grösse und ihre Mitarbeitenden. <a href="{{ url('fuer-wen/') }}#privat">Privat unterwegs? Das gilt für Sie.</a></p>
 
     <form class="filterleiste" id="kfilter" action="./" method="get" role="search">
       <div class="suche-gross" id="suche">
@@ -18,9 +19,9 @@
       </div>
       <div class="filter-reihe">
         <fieldset class="schalter" aria-label="Ampel">
-          <label><input type="checkbox" name="ampel" value="gruen"><span class="dot dot-gruen"></span>Ja</label>
-          <label><input type="checkbox" name="ampel" value="gelb"><span class="dot dot-gelb"></span>Ja, wenn …</label>
-          <label><input type="checkbox" name="ampel" value="rot"><span class="dot dot-rot"></span>Nein</label>
+          <label><input type="checkbox" name="ampel" value="gruen"><span class="dot dot-gruen"></span>Kein Problem</label>
+          <label><input type="checkbox" name="ampel" value="gelb"><span class="dot dot-gelb"></span>Achtung</label>
+          <label><input type="checkbox" name="ampel" value="rot"><span class="dot dot-rot"></span>Stopp</label>
         </fieldset>
         <details class="mehr-filter" data-mehr-filter>
           <summary>{{ icon("chev", 16) }} Mehr Filter</summary>

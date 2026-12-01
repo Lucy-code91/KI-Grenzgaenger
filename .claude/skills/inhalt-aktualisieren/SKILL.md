@@ -6,7 +6,7 @@ description: Prüft den gesamten Inhalt der Website KI-Grenzgänger auf Aktualit
 # Gesamten Inhalt aktualisieren
 
 Ziel: Jede Aussage der Website stimmt am heutigen Tag, ist mit einer aktuellen Quelle belegt und deckt die
-Fragen ab, die Schweizer KMU heute zu KI stellen. **Prüfen und erweitern**: nicht nur Veraltetes korrigieren,
+Fragen ab, die Betriebe in der Schweiz heute zu KI stellen. **Prüfen und erweitern**: nicht nur Veraltetes korrigieren,
 sondern auch Neues aufnehmen (neue Rechtslage, neue Tools, neue typische Fragen, neue Begriffe, neue Zahlen).
 
 Die Seite ist statisch; alle Inhalte stehen in `docs/` (plus wenige fest eingebaute Angaben in Templates/Code).
@@ -98,7 +98,9 @@ mit `git diff --stat` prüfen, dass nur gewollte Zeilen geändert wurden).
   Buchstabenreihe, alle Pflichtfelder (siehe `PFLICHT` in `grenzgaenger/karten.py`), `kategorie`, `datenklassen`,
   `branchen` aus der `taxonomie`, `weiter` = `tool|richtlinie|notfall|fachperson|eu-ai-act|vorlage:<id>`.
 - Zwei Fassungen pflegen: Fachfassung (`kurz`, `warum`, `recht`) und einfache Fassung (`kurz_einfach`,
-  `warum_einfach`, `beispiel`). Einfache Sprache: höchstens 15 Wörter pro Satz, Alltagswort zuerst, «Sie»-Anrede,
+  `warum_einfach`, `beispiel`). Keine Gedankenstriche ( – ) im Fliesstext: Punkt, Komma oder Doppelpunkt
+  verwenden (nur bei Bereichen wie «2025–2026» erlaubt). Zielgruppe: Betriebe jeder Grösse, Selbständige,
+  Vereine und Mitarbeitende; «KMU» nur, wo es sachlich stimmt (Studien, EU-Erleichterungen). Einfache Sprache: höchstens 15 Wörter pro Satz, Alltagswort zuerst, «Sie»-Anrede,
   Wiener Sachtextformel ≤ 7 bzw. ≤ 9 (Build meldet Ausreisser). Beispiel mit Schweizer Alltagssituation.
 - `stichworte` so wählen, wie Leute fragen (Produktnamen, Umgangssprache). Für neue Karten 1–2 Fälle in
   `tests/suchtest.js` ergänzen, damit die Suche sie findet.

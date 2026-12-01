@@ -1037,6 +1037,7 @@ fieldset.radar-filter { margin-bottom: 2.5rem; }
 .s-held .wrap { padding-top: 7rem; padding-bottom: 6.5rem; max-width: calc(760px + 2 * var(--rand)); }
 .s-held h1 { font-size: clamp(2.6rem, 6.5vw, 4.4rem); letter-spacing: -0.035em; margin-bottom: .3em; }
 .s-unter { font-size: 1.25rem; color: var(--muted); margin: 0 auto 2.5rem; }
+.s-unter strong { font-weight: 700; color: var(--navy); }
 .s-suche { display: flex; align-items: center; gap: .6rem; background: var(--flaeche); border: 1px solid var(--linie-2); border-radius: 14px;
   padding: .45rem .45rem .45rem 1.2rem; box-shadow: var(--schatten); text-align: left; transition: border-color .15s; }
 .s-suche:focus-within { border-color: var(--blau); }
@@ -1225,3 +1226,36 @@ html:not(.js) .hat-unter:focus-within .nav-panel { opacity: 1; visibility: visib
   .js .nu-t small { display: none; }
   html:not(.js) .nav-panel { display: none; }
 }
+
+/* ---------- Für wen gilt das? ---------- */
+.fw-teil { scroll-margin-top: calc(var(--topbar) + 20px); }
+.fw-teil + .fw-teil { margin-top: 4.5rem; }
+.fw-teil > h2 { font-size: clamp(1.5rem, 2.8vw, 1.9rem); margin-bottom: 1.3rem; }
+.fw-liste, .fw-privat { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
+.fw-liste > li, .fw-privat > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .4rem 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--linie); scroll-margin-top: calc(var(--topbar) + 20px); }
+.fw-liste h3, .fw-privat h3 { font-size: 1.12rem; margin: 0 0 .35rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; }
+.fw-liste p, .fw-privat p { margin: 0 0 .5rem; }
+.fw-liste p:last-child, .fw-privat p:last-child { margin-bottom: 0; }
+.fw-ic { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 10px; background: var(--tint); color: var(--blau); }
+.fw-gilt { font: 700 .76rem/1.3 var(--sans); padding: .14rem .5rem; border-radius: 5px; }
+.fw-gilt-ja { background: var(--gruen-soft); color: var(--gruen); }
+.fw-gilt-teils { background: var(--gelb-soft); color: var(--gelb); }
+.fw-gilt-nein { background: var(--grau-soft); color: var(--muted); }
+.fw-privat > li { grid-template-columns: 9.5rem minmax(0, 1fr); }
+.fw-privat .ka { justify-self: start; align-self: start; margin-top: .1rem; }
+.fw-tipp { color: var(--muted); font-size: .96rem; }
+.fw-tipp b { color: var(--navy); }
+.fw-normen { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; margin-top: .7rem !important; }
+.fw-karte { font-size: .92rem; font-weight: 600; color: var(--blau-text); }
+.fw-weiter { display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin-top: 1.4rem; }
+.fw-privat + .muster-hinweis { margin-top: 1.4rem; }
+@media (max-width: 640px) {
+  .fw-privat > li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Startseite: Für wen? */
+.s-fuer { margin-top: 1.6rem; font-size: .95rem; color: var(--muted); }
+.s-fuer a { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--linie-2); }
+.s-fuer a:hover { text-decoration-color: var(--blau); }
+.fragen-fuer { margin: .6rem 0 0; color: var(--muted); font-size: .98rem; }
+.fragen-fuer a { font-weight: 600; }

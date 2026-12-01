@@ -1,6 +1,6 @@
 {
  "meta": {
-  "titel": "KI-Grenzgänger – Szenario-Karten «Darf ich das?»",
+  "titel": "KI-Grenzgänger: Szenario-Karten «Darf ich das?»",
   "stand": "2026-11-30",
   "lizenz": "CC BY 4.0 (Texte); Quellen gehören den jeweiligen Herausgebern",
   "hinweis": "Redaktionelle Einschätzung, keine Rechtsberatung. Alle Quellen am 30.11.2026 aufgerufen.",
@@ -127,7 +127,7 @@
    "eu_relevant": false,
    "kurz_einfach": "Nein. Namen von Kunden gehören nicht in ein Gratis-Konto.",
    "warum_einfach": "Eine Mail enthält Namen und Adressen. Gratis-Anbieter dürfen Ihre Eingaben oft für sich nutzen. Was einmal drin ist, holen Sie kaum zurück.",
-   "beispiel": "Malerin Sandra will die Mail von Familie Meier umformulieren lassen. Sie ersetzt den Namen durch «Kunde» – oder nutzt das Firmenkonto mit Vertrag.",
+   "beispiel": "Malerin Sandra will die Mail von Familie Meier umformulieren lassen. Sie ersetzt den Namen durch «Kunde». Oder sie nutzt das Firmenkonto mit Vertrag.",
    "stichworte": [
     "chatgpt",
     "gemini",
@@ -279,7 +279,7 @@
    "eu_relevant": false,
    "kurz_einfach": "Grundsätzlich nein. Nur mit einer Lösung, die genau dafür gemacht ist.",
    "warum_einfach": "Gesundheitsdaten sind besonders heikel. Dazu kommt Ihre Schweigepflicht. Wer sie bricht, macht sich strafbar.",
-   "beispiel": "Eine Physiotherapeutin will einen Bericht kürzen. Sie entfernt alles, was auf die Person hinweist – oder nutzt ein Tool mit Vertrag zur Schweigepflicht.",
+   "beispiel": "Eine Physiotherapeutin will einen Bericht kürzen. Sie entfernt alles, was auf die Person hinweist. Oder sie nutzt ein Tool mit Vertrag zur Schweigepflicht.",
    "stichworte": [
     "patient",
     "patientin",
@@ -337,7 +337,7 @@
    "eu_relevant": false,
    "kurz_einfach": "Ja, wenn der Anbieter sich zum Schweigen verpflichtet. Sonst nicht.",
    "warum_einfach": "Ein Anbieter darf mithelfen, wenn er schweigen muss. Kaum ein grosser Anbieter erfüllt heute alles. Viele Kanzleien nutzen darum eigene Server oder eine Schweizer Cloud.",
-   "beispiel": "Eine Anwältin lässt Akten zusammenfassen. Sie nutzt ein Tool mit Zusatz zum Berufsgeheimnis – und schaltet die Websuche aus.",
+   "beispiel": "Eine Anwältin lässt Akten zusammenfassen. Sie nutzt ein Tool mit Zusatz zum Berufsgeheimnis und schaltet die Websuche aus.",
    "stichworte": [
     "anwalt",
     "anwältin",
@@ -586,7 +586,7 @@
    "kategorie": "daten_tools",
    "ampel": "gelb",
    "kurz": "Vorfall dokumentieren und prüfen, ob ein hohes Risiko besteht; dann muss der EDÖB so rasch wie möglich informiert werden.",
-   "warum": "Verletzungen der Datensicherheit mit voraussichtlich hohem Risiko sind meldepflichtig. Der BAKOM-Kodexleitfaden empfiehlt einfache Meldewege ohne Nachteile für meldende Mitarbeitende. Laut Bundesverwaltungsgericht sind Betroffene zu informieren, wenn es ihrem Schutz dient – auch wenn die Lücke behoben ist.",
+   "warum": "Verletzungen der Datensicherheit mit voraussichtlich hohem Risiko sind meldepflichtig. Der BAKOM-Kodexleitfaden empfiehlt einfache Meldewege ohne Nachteile für meldende Mitarbeitende. Laut Bundesverwaltungsgericht sind Betroffene zu informieren, wenn es ihrem Schutz dient, auch wenn die Lücke behoben ist.",
    "so_gehts": [
     "Löschung beim Anbieter beantragen",
     "Risiko beurteilen und dokumentieren",
@@ -698,7 +698,7 @@
    "kategorie": "personal",
    "ampel": "gelb",
    "kurz": "Zulässig nur mit Information der Bewerbenden und Überprüfung durch eine Person auf Antrag; empfohlen ist eine echte menschliche Prüfung jeder Absage.",
-   "warum": "Eine automatische Absage ist ein typischer automatisierter Einzelentscheid. Das DSG verbietet ihn nicht, verlangt aber: Betroffene werden informiert, können ihren Standpunkt darlegen und eine Überprüfung durch eine natürliche Person verlangen. Wer eine menschliche Prüfung vorsieht, muss sie ernst nehmen – reines Abnicken macht den Entscheid nicht zu einem menschlichen. Bei EU-Bezug gilt Personalauswahl zudem als Hochrisiko-KI.",
+   "warum": "Eine automatische Absage ist ein typischer automatisierter Einzelentscheid. Das DSG verbietet ihn nicht, verlangt aber: Betroffene werden informiert, können ihren Standpunkt darlegen und eine Überprüfung durch eine natürliche Person verlangen. Wer eine menschliche Prüfung vorsieht, muss sie ernst nehmen: Reines Abnicken macht den Entscheid nicht zu einem menschlichen. Bei EU-Bezug gilt Personalauswahl zudem als Hochrisiko-KI.",
    "so_gehts": [
     "Bewerbende vorab über den automatischen Entscheid informieren",
     "Auf Wunsch eine Prüfung durch eine Person anbieten",
@@ -1172,7 +1172,7 @@
    "kategorie": "kommunikation",
    "ampel": "gruen",
    "kurz": "In der Schweiz keine allgemeine Pflicht; bei Täuschungsgefahr und für EU-Publikum teils schon.",
-   "warum": "Eine Kennzeichnung kann sich aus UWG und DSG ergeben, wo Täuschungsgefahr besteht. Die EU verlangt seit August 2026 die Kennzeichnung von KI-Texten, die die Öffentlichkeit über Themen von öffentlichem Interesse informieren – ausser ein Mensch hat sie redaktionell geprüft und trägt die Verantwortung. Freiwillige EU-Icons stehen zur Verfügung; sie ersetzen den gesetzlich verlangten Hinweis aber nicht.",
+   "warum": "Eine Kennzeichnung kann sich aus UWG und DSG ergeben, wo Täuschungsgefahr besteht. Die EU verlangt seit August 2026 die Kennzeichnung von KI-Texten, die die Öffentlichkeit über Themen von öffentlichem Interesse informieren, ausser ein Mensch hat sie redaktionell geprüft und trägt die Verantwortung. Freiwillige EU-Icons stehen zur Verfügung; sie ersetzen den gesetzlich verlangten Hinweis aber nicht.",
    "so_gehts": [
     "Im Zweifel kennzeichnen, z. B. «mit KI-Unterstützung erstellt und geprüft»"
    ],
@@ -1422,7 +1422,7 @@
    "kategorie": "meetings_telefon",
    "ampel": "rot",
    "kurz": "Ohne Einwilligung nur zum Beweis von Bestellungen, Aufträgen oder Reservationen, nicht für Reklamationen oder Qualitätsoptimierung.",
-   "warum": "Straflos ist ohne Einwilligung nur die Aufzeichnung von Telefongesprächen im Geschäftsverkehr über Bestellungen, Aufträge, Reservationen und ähnliche Geschäftsvorfälle – und solche Aufnahmen dürfen ausschliesslich als Beweis verwendet werden. Aufnahmen zur Qualitätskontrolle, Schulung oder KI-Auswertung brauchen die Einwilligung.",
+   "warum": "Straflos ist ohne Einwilligung nur die Aufzeichnung von Telefongesprächen im Geschäftsverkehr über Bestellungen, Aufträge, Reservationen und ähnliche Geschäftsvorfälle. Und solche Aufnahmen dürfen ausschliesslich als Beweis verwendet werden. Aufnahmen zur Qualitätskontrolle, Schulung oder KI-Auswertung brauchen die Einwilligung.",
    "so_gehts": [
     "Ansage mit Wahlmöglichkeit vor der Aufnahme",
     "Zweck eng halten, Aufnahmen rasch löschen"
@@ -1451,7 +1451,7 @@
     "finanz"
    ],
    "eu_relevant": false,
-   "kurz_einfach": "Nur mit Ja des Kunden – oder als Beweis für eine Bestellung.",
+   "kurz_einfach": "Nur mit Ja des Kunden oder als Beweis für eine Bestellung.",
    "warum_einfach": "Wer ein Gespräch ohne Ja aufnimmt, macht sich meist strafbar. Ohne Ja erlaubt ist es nur als Beweis für Bestellungen. Für Beschwerden, Schulung oder eine KI-Auswertung braucht es das Ja.",
    "beispiel": "Ein Versandhaus nimmt nur auf, wenn der Kunde nach der Ansage einverstanden ist.",
    "stichworte": [
@@ -1579,7 +1579,7 @@
    "kurz": "Ja, sobald die Ergebnisse in der EU genutzt werden.",
    "warum": "Laut KMU-Portal können auch Anbieter und Betreiber aus Drittländern betroffen sein, wenn Ergebnisse ihrer KI-Systeme in der EU genutzt werden. Personen müssen informiert werden, wenn sie mit einem Chatbot interagieren. Laut Leitlinien der Kommission muss der Hinweis spätestens bei der ersten Interaktion kommen; ein Satz in den AGB genügt nicht.",
    "so_gehts": [
-    "Chatbot-Hinweis gleich zu Beginn – nicht nur in den AGB",
+    "Chatbot-Hinweis gleich zu Beginn, nicht nur in den AGB",
     "Prüfen, ob auch die DSGVO gilt"
    ],
    "finger_weg": [],
@@ -1915,7 +1915,7 @@
    "kategorie": "gesundheit",
    "ampel": "rot",
    "kurz": "Nur, wenn die Software als Medizinprodukt in Verkehr gebracht ist (Konformitätsbewertung, Kennzeichen); allgemeine Chatbots sind es nicht.",
-   "warum": "Differenzialdiagnosen-Vorschläge sind eindeutig medizinische Entscheidungsunterstützung und voraussichtlich Risikoklasse IIa oder höher. Ob Software ein Medizinprodukt ist, richtet sich nach der Zweckbestimmung des Herstellers. Medizinprodukte brauchen keine Zulassung durch Swissmedic, aber eine Konformitätsbewertung – ab Klasse IIa durch eine benannte Stelle.",
+   "warum": "Differenzialdiagnosen-Vorschläge sind eindeutig medizinische Entscheidungsunterstützung und voraussichtlich Risikoklasse IIa oder höher. Ob Software ein Medizinprodukt ist, richtet sich nach der Zweckbestimmung des Herstellers. Medizinprodukte brauchen keine Zulassung durch Swissmedic, aber eine Konformitätsbewertung, ab Klasse IIa durch eine benannte Stelle.",
    "so_gehts": [
     "Auf Medizinprodukt-Kennzeichnung und Zweckbestimmung achten",
     "Ergebnis immer ärztlich verantworten"
@@ -2136,7 +2136,7 @@
     "finanz"
    ],
    "eu_relevant": false,
-   "kurz_einfach": "Nie sofort zahlen. Rufen Sie zurück – über die Nummer, die Sie kennen.",
+   "kurz_einfach": "Nie sofort zahlen. Rufen Sie zurück, und zwar über die Nummer, die Sie kennen.",
    "warum_einfach": "Betrüger fälschen heute Stimmen und Mails mit KI. Die Fälle nehmen zu. Eine Firma im Kanton Schwyz verlor Millionen.",
    "beispiel": "Die Buchhalterin bekommt einen Anruf «vom Chef». Sie legt auf und ruft ihn auf seiner bekannten Nummer zurück.",
    "stichworte": [
@@ -2477,7 +2477,7 @@
    "kurz": "Ja, mit engen Rechten, menschlicher Freigabe für folgenreiche Schritte und einem Protokoll.",
    "warum": "Das Bundesamt für Justiz ordnet KI-Anwendungen als technische Hilfsmittel der Partei zu, die sie einsetzt: Was der Agent erklärt oder falsch macht, fällt in den Risikobereich der Firma. Bei einer Vertragsverletzung muss die Firma ihr fehlendes Verschulden beweisen (Art. 97 OR). Das DSG verlangt datenschutzfreundliche Voreinstellungen und angemessene Datensicherheit (Art. 7 und 8 DSG). Internationale Cyberbehörden empfehlen minimale Rechte und eine menschliche Freigabe vor folgenreichen Aktionen.",
    "so_gehts": [
-    "Nur die Zugänge geben, die der Agent für die Aufgabe braucht – kein Zugriff auf Bank oder Zahlungen",
+    "Nur die Zugänge geben, die der Agent für die Aufgabe braucht. Kein Zugriff auf Bank oder Zahlungen",
     "Senden, Bestellen und Bezahlen erst nach Bestätigung durch einen Menschen; Betragslimit setzen",
     "Protokoll einschalten und regelmässig prüfen"
    ],
@@ -2535,7 +2535,7 @@
    "titel": "Darf ich einen KI-Browser wie ChatGPT Atlas oder Comet mit meinen Firmenkonten nutzen?",
    "kategorie": "daten_tools",
    "ampel": "gelb",
-   "kurz": "Nur abgemeldet und für einfache Recherchen – nicht eingeloggt in Bank, Mail, Kundendaten oder Buchhaltung.",
+   "kurz": "Nur abgemeldet und für einfache Recherchen, nicht eingeloggt in Bank, Mail, Kundendaten oder Buchhaltung.",
    "warum": "KI-Browser lesen Webseiten, Mails und Dokumente und handeln dann selbst. Versteckte Befehle darin (Prompt Injection) können den Agenten umlenken. OpenAI schreibt selbst, dieses Problem werde sich wohl nie vollständig lösen lassen, und empfiehlt, abgemeldet zu arbeiten, Aufträge eng zu fassen und Käufe oder Nachrichten vor der Bestätigung zu prüfen. Rechtlich gilt die Pflicht zu angemessener Datensicherheit (Art. 8 DSG).",
    "so_gehts": [
     "Abgemeldet nutzen oder nur auf ausgewählten Seiten zulassen",
@@ -2589,7 +2589,7 @@
    "kategorie": "daten_tools",
    "ampel": "gelb",
    "kurz": "Ja, aber erst nachdem die Zugriffsrechte aufgeräumt sind.",
-   "warum": "Laut Microsoft zeigt Copilot jeder Person alle Firmendaten, die sie mindestens lesen darf – Mails, Chats, Dokumente, Kalender. Zu weit gesetzte Freigaben (Oversharing) werden so auf einen Schlag sichtbar, etwa Lohnlisten oder Personaldossiers. Die DSV verlangt, dass Berechtigte nur auf die Personendaten zugreifen, die sie für ihre Aufgaben brauchen (Art. 3 DSV). Wer die Mindestanforderungen an die Datensicherheit vorsätzlich missachtet, riskiert eine Busse (Art. 61 lit. c DSG). Prompts und Firmendaten werden laut Microsoft nicht zum Training der Basismodelle verwendet.",
+   "warum": "Laut Microsoft zeigt Copilot jeder Person alle Firmendaten, die sie mindestens lesen darf: Mails, Chats, Dokumente, Kalender. Zu weit gesetzte Freigaben (Oversharing) werden so auf einen Schlag sichtbar, etwa Lohnlisten oder Personaldossiers. Die DSV verlangt, dass Berechtigte nur auf die Personendaten zugreifen, die sie für ihre Aufgaben brauchen (Art. 3 DSV). Wer die Mindestanforderungen an die Datensicherheit vorsätzlich missachtet, riskiert eine Busse (Art. 61 lit. c DSG). Prompts und Firmendaten werden laut Microsoft nicht zum Training der Basismodelle verwendet.",
    "so_gehts": [
     "Vor dem Start Freigaben prüfen: offene Links, «Jeder»-Gruppen, alte Projektordner",
     "Heikle Ordner (Personal, Lohn, Gesundheit) mit Vertraulichkeitsstufen schützen",
@@ -2650,7 +2650,7 @@
    "kategorie": "sicherheit",
    "ampel": "rot",
    "kurz": "Nein. Eine neue Bankverbindung nur nach Rückruf über eine bekannte Nummer übernehmen.",
-   "warum": "Beim Business E-Mail Compromise dringen Angreifer in ein Mailkonto ein und verschicken echte Rechnungen mit geänderter IBAN erneut. Das BACS rät, telefonisch oder persönlich nachzufragen – nicht per Antwort auf die Mail. Mit KI werden solche Mails fehlerfrei und glaubwürdig. Das ausbezahlte Geld ist meist verloren.",
+   "warum": "Beim Business E-Mail Compromise dringen Angreifer in ein Mailkonto ein und verschicken echte Rechnungen mit geänderter IBAN erneut. Das BACS rät, telefonisch oder persönlich nachzufragen, nicht per Antwort auf die Mail. Mit KI werden solche Mails fehlerfrei und glaubwürdig. Das ausbezahlte Geld ist meist verloren.",
    "so_gehts": [
     "Neue IBAN nur nach Rückruf über die Nummer aus Vertrag oder Stammdaten",
     "Änderungen der Stammdaten von einer zweiten Person freigeben lassen",
@@ -2682,7 +2682,7 @@
     "handel",
     "bau"
    ],
-   "kurz_einfach": "Nein. Rufen Sie den Lieferanten an – über die Nummer, die Sie kennen.",
+   "kurz_einfach": "Nein. Rufen Sie den Lieferanten an, und zwar über die Nummer, die Sie kennen.",
    "warum_einfach": "Betrüger lesen fremde Mails mit. Sie schicken echte Rechnungen mit falscher Kontonummer. Mit KI sind diese Mails fehlerfrei. Eine Antwort-Mail landet beim Betrüger.",
    "beispiel": "Buchhalter Reto erhält vom Holzlieferanten die Mail «Neue Bankverbindung ab sofort». Er ruft die Nummer aus dem Vertrag an. Der Lieferant weiss von nichts.",
    "stichworte": [

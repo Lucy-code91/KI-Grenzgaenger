@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_makros.html" import kampel, brot with context %}
 {% block title %}{% if art == "frage" %}Welche Daten habe ich?{% else %}Ihre Daten: {{ label }}{% endif %}{% endblock %}
-{% block description %}In drei Fragen herausfinden, welche Art von Daten Sie mit KI bearbeiten – und was dafür gilt.{% endblock %}
+{% block description %}In drei Fragen herausfinden, welche Art von Daten Sie mit KI bearbeiten und was dafür gilt.{% endblock %}
 {% block head %}{% if pfad != "daten-einordnen/" %}<meta name="robots" content="noindex, follow">{% endif %}{% endblock %}
 {% block content %}
 <div class="seitenkopf">

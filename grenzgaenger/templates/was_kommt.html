@@ -7,7 +7,7 @@
   <div class="wrap schmal">
     {{ brot([("Wissen", "wissen/"), ("Was kommt", "")]) }}
     <h1>Rechts-Radar: Was kommt?</h1>
-    <p class="lead">Die Regeln für KI ändern sich gerade. Hier sehen Sie, was schon gilt, was beschlossen ist und was noch kommt – in der Schweiz und in der EU.</p>
+    <p class="lead">Die Regeln für KI ändern sich gerade. Hier sehen Sie, was schon gilt, was beschlossen ist und was noch kommt, in der Schweiz und in der EU.</p>
     {{ stand() }}
   </div>
 </div>
@@ -21,7 +21,7 @@
     {% set heute_gezeigt = namespace(ja=false) %}
     {% for e in zeitleiste %}
     {% if not e.vergangen and not heute_gezeigt.ja %}{% set heute_gezeigt.ja = true %}
-    <li class="heute" data-spur="alle"><time datetime="{{ karten_stand }}">{{ karten_stand|dkurz }}</time><span class="punkt" aria-hidden="true"></span><div><h3>Heute – Stand dieser Seite</h3></div></li>
+    <li class="heute" data-spur="alle"><time datetime="{{ karten_stand }}">{{ karten_stand|dkurz }}</time><span class="punkt" aria-hidden="true"></span><div><h3>Heute: Stand dieser Seite</h3></div></li>
     {% endif %}
     {% set q = quellen_d[e.quelle] %}
     <li class="{{ 'vergangen' if e.vergangen else 'zukunft' }}" data-spur="{{ e.spur }}">

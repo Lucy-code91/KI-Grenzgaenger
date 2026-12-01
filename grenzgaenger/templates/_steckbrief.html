@@ -68,7 +68,7 @@
       <p class="muted klein acc-fuss">Geprüft am {{ tool.raw.stand|datum }} · {{ tool.pruefpunkte }} offene{% if tool.pruefpunkte == 1 %}r{% endif %} Prüfpunkt{% if tool.pruefpunkte != 1 %}e{% endif %}. Angaben mit «noch offen» sind öffentlich nicht belegt und sollten vor einem Einsatz beim Anbieter bestätigt werden.</p>
     </details>
     {% if repo_url %}
-    <p class="muted klein det-melden">Angabe falsch oder veraltet? <a href="{{ repo_url }}/issues/new?template=fehler-melden.yml&amp;tool={{ tool.id|urlencode }}&amp;title={{ ('Fehler: ' ~ tool.name)|urlencode }}" target="_blank" rel="noopener">Fehler melden</a> – auch Anbieter sind willkommen.</p>
+    <p class="muted klein det-melden">Angabe falsch oder veraltet? <a href="{{ repo_url }}/issues/new?template=fehler-melden.yml&amp;tool={{ tool.id|urlencode }}&amp;title={{ ('Fehler: ' ~ tool.name)|urlencode }}" target="_blank" rel="noopener">Fehler melden</a>. Auch Anbieter sind willkommen.</p>
     {% endif %}
   </section>
 </article>

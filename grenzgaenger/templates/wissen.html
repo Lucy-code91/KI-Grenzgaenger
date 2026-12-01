@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% from "_makros.html" import brot, stand, qrefs with context %}
 {% block title %}Wissen: KI und Recht in der Schweiz{% endblock %}
-{% block description %}Das Wichtigste in Kürze: was heute für KI gilt, was kommt, wann der EU AI Act Schweizer KMU trifft, Mythen, Zahlen, Glossar und alle Quellen.{% endblock %}
+{% block description %}Das Wichtigste in Kürze: was heute für KI gilt, was kommt, wann der EU AI Act Schweizer Firmen trifft, Mythen, Zahlen, Glossar und alle Quellen.{% endblock %}
 {% block content %}
 <div class="seitenkopf">
   <div class="wrap schmal">
     {{ brot([("Wissen", "")]) }}
-    <h1>KI und Recht – das Wichtigste in Kürze</h1>
+    <h1>KI und Recht: das Wichtigste in Kürze</h1>
     <p class="lead">Zehn Sätze, die Sie kennen sollten.</p>
   </div>
 </div>
@@ -18,6 +18,7 @@
   <section class="abschnitt">
     <h2>Zum Nachlesen</h2>
     <ul class="s-fragen">
+      <li><a href="{{ url('fuer-wen/') }}"><span>Für wen gilt das? Und was gilt privat?</span>{{ icon("arrow", 18) }}</a></li>
       <li><a href="{{ url('wissen/was-gilt/') }}"><span>Was gilt heute?</span>{{ icon("arrow", 18) }}</a></li>
       <li><a href="{{ url('wissen/was-kommt/') }}"><span>Was kommt? Der Rechts-Radar</span>{{ icon("arrow", 18) }}</a></li>
       <li><a href="{{ url('wissen/eu-ai-act/') }}"><span>Betrifft mich der EU AI Act?</span>{{ icon("arrow", 18) }}</a></li>

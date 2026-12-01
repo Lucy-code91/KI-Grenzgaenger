@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% from "_makros.html" import brot, qrefs with context %}
 {% block title %}KI-Richtlinie für Mitarbeitende zusammenstellen{% endblock %}
-{% block description %}Eine Seite mit klaren KI-Regeln für Ihr Team – in fünf Minuten zusammengestellt, zum Kopieren, Herunterladen oder Drucken. Kostenlos, ohne Anmeldung.{% endblock %}
+{% block description %}Eine Seite mit klaren KI-Regeln für Ihr Team, in fünf Minuten zusammengestellt, zum Kopieren, Herunterladen oder Drucken. Kostenlos, ohne Anmeldung.{% endblock %}
 {% block content %}
 <div class="seitenkopf">
   <div class="wrap">
     {{ brot([("Absichern", "absichern/"), ("KI-Richtlinie", "")]) }}
     <h1>Ihre KI-Richtlinie in fünf Minuten</h1>
     <p class="lead">{{ r.intro }}</p>
-    <p class="stand">Grundlage: {{ qrefs(basis_q) }} · Muster ohne Gewähr – an Ihren Betrieb anpassen.</p>
+    <p class="stand">Grundlage: {{ qrefs(basis_q) }} · Muster ohne Gewähr, an Ihren Betrieb anpassen.</p>
   </div>
 </div>
 
@@ -49,7 +49,7 @@
 {{ loop.index }}. {{ a.titel }}
 {{ a.text|replace('{tools}', '[Liste]')|replace('{kontakt}', '[Ansprechperson]')|replace('{geheimnis_tool}', '[Spezialtool]') }}
 {% endfor %}</pre>
-    <p class="muster-hinweis">Muster nach dem BAKOM-Leitfaden für einen KI-Kodex und den Empfehlungen von BACS und EDÖB. Interne Regeln gelten als Weisungen des Arbeitgebers – sie müssen dem Team aber bekannt sein. <a href="{{ url('absichern/merkblatt/') }}">Merkblatt fürs Team</a></p>
+    <p class="muster-hinweis">Muster nach dem BAKOM-Leitfaden für einen KI-Kodex und den Empfehlungen von BACS und EDÖB. Interne Regeln gelten als Weisungen des Arbeitgebers. Sie müssen dem Team aber bekannt sein. <a href="{{ url('absichern/merkblatt/') }}">Merkblatt fürs Team</a></p>
   </div>
 </div>
 {% endblock %}

@@ -7,7 +7,7 @@
   <div class="wrap">
     {{ brot([("Absichern", "absichern/"), ("Vorlagen", "")]) }}
     <h1>Vorlagen zum Kopieren</h1>
-    <p class="lead">Muster für die häufigsten Fälle – ohne Gewähr. Passen Sie die Texte in [eckigen Klammern] an Ihren Betrieb an.</p>
+    <p class="lead">Muster für die häufigsten Fälle, ohne Gewähr. Passen Sie die Texte in [eckigen Klammern] an Ihren Betrieb an.</p>
     <div class="chips" style="margin-top:1.4rem">{% for v in vorlagen %}<a class="chip chip-f" href="#{{ v.id }}">{{ v.titel }}</a>{% endfor %}</div>
     {{ stand() }}
   </div>

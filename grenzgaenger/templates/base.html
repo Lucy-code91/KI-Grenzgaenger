@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Was darf ich mit KI?{% endblock %} · KI-Grenzgänger</title>
-  <meta name="description" content="{% block description %}Was dürfen Schweizer KMU mit KI – und was nicht? Klare Antworten mit Ampel und Quellen, passende Tools, Vorlagen und ein Starter-Plan. Unabhängig, ohne Tracking.{% endblock %}">
+  <meta name="description" content="{% block description %}Was dürfen Betriebe und Mitarbeitende in der Schweiz mit KI, und was nicht? Klare Antworten mit Ampel und Quellen, passende Tools, Vorlagen und ein Starter-Plan. Unabhängig, ohne Tracking.{% endblock %}">
   {# Vorschau beim Teilen (LinkedIn, Teams, Slack …). LinkedIn braucht absolute Adressen: site_url setzt GitHub Actions. #}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_CH">
@@ -14,7 +14,7 @@
   <meta property="og:image" content="{{ site_url or root }}static/og-bild.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="KI-Grenzgänger – Was darf ich mit KI? Klare Antworten für Schweizer KMU">
+  <meta property="og:image:alt" content="KI-Grenzgänger: Was darf ich mit KI? Klare Antworten für die Arbeit in der Schweiz">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0f1c2e">
   <meta name="robots" content="max-image-preview:large, max-snippet:-1">
@@ -106,7 +106,7 @@
   <dialog class="profil-dialog flaeche" id="profil-dialog" aria-labelledby="profil-titel">
     <form method="dialog" class="profil-inhalt">
       <h2 id="profil-titel">Ihre Sicht einstellen</h2>
-      <p class="muted">Beide Fragen sind freiwillig. Wir zeigen dann zuerst, was für Sie zählt. Gespeichert wird nur in diesem Browser – kein Konto, kein Server.</p>
+      <p class="muted">Beide Fragen sind freiwillig. Wir zeigen dann zuerst, was für Sie zählt. Gespeichert wird nur in diesem Browser. Kein Konto, kein Server.</p>
       <label class="feld">Ihre Branche
         <select name="branche"><option value="">Keine Angabe</option>{% for b, l in branchen_alle %}<option value="{{ b }}">{{ l }}</option>{% endfor %}</select>
       </label>

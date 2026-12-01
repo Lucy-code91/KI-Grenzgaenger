@@ -1,6 +1,6 @@
 # KI-Tools in der Schweiz und Europa 2026: Wo bleiben Ihre Daten?
 
-Diese Analyse ordnet den Markt für KI-Werkzeuge aus Sicht von Schweizer KMU ein: Welche Angebote gibt es, wo werden die Daten gespeichert und verarbeitet, und worauf müssen Sie bei Verträgen und Einstellungen achten? Sie ergänzt das [Verzeichnis](seite:verzeichnis) mit seinen {{ anzahl }} Einträgen um den Überblick. Die einzelnen Tools sind jeweils im Steckbrief verlinkt.
+Diese Analyse ordnet den Markt für KI-Werkzeuge aus Sicht von Schweizer Betrieben ein: Welche Angebote gibt es, wo werden die Daten gespeichert und verarbeitet, und worauf müssen Sie bei Verträgen und Einstellungen achten? Sie ergänzt das [Verzeichnis](seite:verzeichnis) mit seinen {{ anzahl }} Einträgen um den Überblick. Die einzelnen Tools sind jeweils im Steckbrief verlinkt.
 
 Stand der Daten: {{ stand }}. Dies ist eine redaktionelle Einschätzung auf Basis öffentlicher Quellen, keine Rechtsberatung.
 
@@ -64,7 +64,7 @@ Der Schweizer Markt bietet 2026 Verarbeitung ausschliesslich in der Schweiz, abe
 
 **Preisbeispiel Apertus 70B** (CHF pro Million Tokens, Eingabe/Ausgabe): CSCS 0.06/0.40, Phoeniqs 0.62/2.22, Infomaniak 0.78/2.80 ([Keera-Preisliste](https://keera.ch/en/models)). Der Unterschied um den Faktor 10 zeigt, wie jung dieser Markt noch ist.
 
-### Assistenten und Plattformen für KMU
+### Assistenten und Plattformen für Betriebe
 
 - **Firmen-Chat mit Schweizer Datenhaltung:** [Euria](tool:ch-infomaniak-euria) von Infomaniak (gratis), [Swiss AI Assistant](tool:ch-swisscom-swiss-ai-assistant) von Swisscom (Pauschalpreis), [Sunrise Business AI Assistant](tool:ch-sunrise-business-ai-assistant) (neu seit September 2026, ab CHF 7.90 pro Person und Monat), [SwissGPT](tool:ch-alpineai-swissgpt) von AlpineAI, [Nectos](tool:ch-nectos) sowie PAI Chat, MATE Business und EagleGPT.
 - **Mit Vorsicht «Swiss hosted»:** Beim [Swiss AI Desk](tool:ch-kuble-swiss-ai-desk) von Kuble läuft die Plattform in der Schweiz, wählbar sind aber auch ChatGPT, Claude und Gemini. Damit gehen die Anfragen an US-Anbieter.
@@ -158,7 +158,7 @@ Die bekannten US-Modelle lassen sich 2026 mit Verarbeitung in Europa nutzen, abe
 
 ## Spezialwerkzeuge: Meetings, Programmieren, Bilder
 
-Neben Chat-Assistenten verbreiten sich in KMU vor allem drei Arten von KI-Werkzeugen, oft ohne dass die IT davon weiss:
+Neben Chat-Assistenten verbreiten sich in Betrieben vor allem drei Arten von KI-Werkzeugen, oft ohne dass die IT davon weiss:
 
 - **Meeting-Assistenten** nehmen Besprechungen auf, schreiben mit und fassen zusammen. [Fireflies](tool:us-fireflies) verarbeitet alles in den USA und tritt Meetings selbständig bei, auch bei Kunden. [tl;dv](tool:eu-tldv) speichert in der EU, die Zusammenfassung kann aber über US-Modelle laufen. [Zoom AI Companion](tool:us-zoom-ai-companion) lässt sich auf Europa beschränken. In allen Fällen gilt: Teilnehmende vorher informieren und um Einwilligung bitten.
 - **Programmier-Assistenten** wie [GitHub Copilot](tool:us-github-copilot) sehen den ganzen Code, oft samt Zugangsdaten und Kundendaten aus Testsystemen. Nur Business- und Enterprise-Lizenzen schliessen das Training mit Ihren Daten aus.
@@ -173,7 +173,7 @@ Die Zürcher Kanzlei VISCHER (David Rosenthal) veröffentlicht regelmässig eine
 - **Konsumentenangebote** aller Anbieter sind für Unternehmen nicht geeignet.
 - **OpenAI und Anthropic:** Die Geschäftsangebote sind grundsätzlich nutzbar, die Verträge schliessen aber besonders schützenswerte Personendaten (z.B. Gesundheitsdaten) aus. Für Berufs- und Amtsgeheimnisse kommen beide direkt nicht in Frage. Für sensible Fälle empfiehlt VISCHER, die Modelle über die grossen Cloud-Anbieter zu nutzen.
 - **Microsoft:** Copilot und Azure OpenAI sind mit Zusatzvereinbarungen auch für Berufsgeheimnisse nutzbar, allerdings nur ohne Bing-Websuche, ohne Claude-Modelle und (bei Azure) mit abgeschalteter Missbrauchskontrolle.
-- **Google:** Geeignet sind nur Angebote unter dem Google-Cloud-Vertrag, «Gemini Enterprise – Business Edition» trotz des Namens nicht. Googles «Web Grounding for Enterprise» ist laut VISCHER die einzige Websuche am Markt, die auch für Berufsgeheimnisse taugt.
+- **Google:** Geeignet sind nur Angebote unter dem Google-Cloud-Vertrag, «Gemini Enterprise: Business Edition» trotz des Namens nicht. Googles «Web Grounding for Enterprise» ist laut VISCHER die einzige Websuche am Markt, die auch für Berufsgeheimnisse taugt.
 - **DeepL Pro:** nutzbar für Personendaten, für Berufsgeheimnisse nur mit verhandeltem Zusatz.
 - **Schweizer Anbieter:** [MTF](tool:ch-mtf-private-cloud-ai) und [AlpineAI](tool:ch-alpineai-swissgpt) sind mit passendem Zusatz auch für Berufsgeheimnisse möglich. VISCHER stellt dafür eine [Musterklausel](https://www.rosenthal.ch/downloads/VISCHER_Musterklausel_Berufsgeheimnis_KI.docx) bereit.
 
@@ -192,7 +192,7 @@ VISCHER bietet mit [Red Ink](tool:ch-redink) selbst ein Produkt an. Das schmäle
 ## So gehen Sie vor
 
 1. **Daten einordnen.** Geht es um allgemeine Informationen, um Personendaten oder um Berufsgeheimnisse? Davon hängt alles Weitere ab. Der [Berater](seite:berater) führt Sie in drei Fragen dorthin.
-2. **Datenort festlegen.** Für die meisten KMU genügt Europa inklusive Schweiz. Nur Schweiz schränkt die Auswahl auf offene Modelle ein.
+2. **Datenort festlegen.** Für die meisten Betriebe genügt Europa inklusive Schweiz. Nur Schweiz schränkt die Auswahl auf offene Modelle ein.
 3. **Geschäftsversion wählen und Vertrag abschliessen.** Ohne Auftragsverarbeitungsvertrag (AVV) keine Personendaten. Den AVV muss man oft aktiv abschliessen.
 4. **Richtig einstellen.** Region wählen, Websuche bei sensiblen Daten ausschalten und Training mit Ihren Daten ausschliessen.
 5. **Beim Anbieter nachfragen**, wenn im Verzeichnis «noch offen» steht. Bewährte Fragen:

@@ -9,7 +9,7 @@
   <section class="vb-welcome{% if pfad != "berater/" %} kompakt{% endif %}">
     <ol class="brot"><li><a href="{{ url() }}">Start</a></li><li>{% if pfad != "berater/" %}<a href="{{ url('berater/') }}">Tool-Berater</a>{% else %}<span aria-current="page">Tool-Berater</span>{% endif %}</li></ol>
     <h1>Welche KI passt zu Ihren Daten?</h1>
-    {% if pfad == "berater/" %}<p>Drei Fragen – dann zeigen wir passende Tools mit Begründung. Unsicher bei Ihren Daten? <a href="{{ url('daten-einordnen/') }}">Zuerst einordnen</a>.</p>{% endif %}
+    {% if pfad == "berater/" %}<p>Drei Fragen, dann zeigen wir passende Tools mit Begründung. Unsicher bei Ihren Daten? <a href="{{ url('daten-einordnen/') }}">Zuerst einordnen</a>.</p>{% endif %}
     <p class="vb-meta">{{ daten_anzahl }} Tools · unabhängig · Stand {{ daten_stand|datum }}</p>
   </section>
 
@@ -42,10 +42,10 @@
     {{ avatar() }}
     <div class="bd">
       {% if not liste %}
-      <p class="tx">Für diese Kombination habe ich leider kein passendes Tool gefunden. Versuchen Sie, Ihre Daten in Europa statt nur in der Schweiz zu halten – dort ist die Auswahl deutlich grösser.</p>
+      <p class="tx">Für diese Kombination habe ich leider kein passendes Tool gefunden. Versuchen Sie, Ihre Daten in Europa statt nur in der Schweiz zu halten. Dort ist die Auswahl deutlich grösser.</p>
       {% else %}
       <p class="tx">Für {{ sens_text }}{% if ort_text %}, mit Daten {{ ort_text }},{% endif %} erfüllen <b>{{ liste|length }} {% if liste|length == 1 %}Tool{% else %}Tools{% endif %}</b> Ihre Vorgaben.
-        {% if rollen[0].gleichstand %}Hier liegen mehrere Tools bei Leistung und Datenschutz gleichauf – die Wahl ist vor allem eine Frage von Preis und Bedienung:{% elif rollen[0].rolle == "beide" %}Ein Tool bietet hier die stärkste KI <em>und</em> den besten Datenschutz zugleich – das ist meine erste Wahl:{% elif mit_leistung and rollen|length > 1 %}Statt einer Rangliste zeige ich Ihnen, wo Sie wählen müssen – zwischen der stärksten KI und dem besten Datenschutz:{% elif rollen|length == 1 %}Das ist meine Empfehlung:{% else %}Das sind meine Empfehlungen:{% endif %}</p>
+        {% if rollen[0].gleichstand %}Hier liegen mehrere Tools bei Leistung und Datenschutz gleichauf. Die Wahl ist vor allem eine Frage von Preis und Bedienung:{% elif rollen[0].rolle == "beide" %}Ein Tool bietet hier die stärkste KI <em>und</em> den besten Datenschutz zugleich. Das ist meine erste Wahl:{% elif mit_leistung and rollen|length > 1 %}Statt einer Rangliste zeige ich Ihnen, wo Sie wählen müssen: zwischen der stärksten KI und dem besten Datenschutz:{% elif rollen|length == 1 %}Das ist meine Empfehlung:{% else %}Das sind meine Empfehlungen:{% endif %}</p>
 
       <div class="vb-recs">
         {% for r in rollen %}

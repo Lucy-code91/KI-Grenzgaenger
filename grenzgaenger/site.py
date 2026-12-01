@@ -43,11 +43,11 @@ class BuildFehler(Exception):
 FRAGEN = [
     {"key": "sens", "titel": "Mit welchen Daten möchten Sie die KI nutzen?", "hilfe": "Davon hängt am meisten ab.", "breit": False,
      "optionen": [
-         ("", "doc", "Allgemeine Infos", "Texte, Ideen, Recherche – keine Kunden- oder Personendaten"),
+         ("", "doc", "Allgemeine Infos", "Texte, Ideen, Recherche, keine Kunden- oder Personendaten"),
          ("pd", "users", "Kunden- & Personendaten", "Namen, Adressen, Kundenakten, Mitarbeiterdaten"),
          ("bg", "lock", "Berufsgeheimnis", "Anwältin, Arzt, Therapie, Revision, Behörde"),
      ]},
-    {"key": "ort", "titel": "Wo sollen Ihre Daten bleiben?", "hilfe": "Für die meisten KMU reicht Europa inkl. Schweiz.", "breit": False,
+    {"key": "ort", "titel": "Wo sollen Ihre Daten bleiben?", "hilfe": "Für die meisten Betriebe reicht Europa inkl. Schweiz.", "breit": False,
      "optionen": [
          ("ch", "ch", "Nur in der Schweiz", "Höchste Kontrolle, etwas kleinere Auswahl"),
          ("eu", "eu", "In Europa inkl. Schweiz", "Grösste Auswahl mit europäischem Datenschutz"),
@@ -130,7 +130,7 @@ def berater_kontext(v: Verzeichnis, antworten: dict) -> dict:
             ctx["seiten_text"] = (f"Für {ctx['sens_text']}{ort_satz}: {len(liste)} passende KI-Tools. "
                                   f"Empfehlungen: {namen}. Unabhängig, mit Ampeln für Datenschutz.")
         else:
-            ctx["seiten_text"] = "Für diese Kombination gibt es kein passendes KI-Tool – mit Europa statt Schweiz ist die Auswahl grösser."
+            ctx["seiten_text"] = "Für diese Kombination gibt es kein passendes KI-Tool. Mit Europa statt Schweiz ist die Auswahl grösser."
     return ctx
 
 
@@ -291,7 +291,7 @@ def json_script(wert, element_id: str) -> Markup:
 # ---------------------------------------------------------------------------
 
 SITE_NAME = "KI-Grenzgänger"
-SITE_THEMA = "Was darf ich mit KI? Klare Antworten für Schweizer KMU zu KI, Datenschutz und Recht."
+SITE_THEMA = "Was darf ich mit KI? Klare Antworten für die Arbeit in der Schweiz: KI, Datenschutz und Recht."
 
 
 def _klartext(wert) -> str:
@@ -409,13 +409,14 @@ def _np(label, ziel, icon, text, auch=()):
 
 
 NAV = [
-    {"key": "fragen", "label": "Fragen", "ziel": "darf-ich/", "intro": "Was ist erlaubt – mit Ampel und Quellen.",
+    {"key": "fragen", "label": "Fragen", "ziel": "darf-ich/", "intro": "Was ist erlaubt? Mit Ampel und Quellen.",
      "unter": [
          _np("Darf ich das?", "darf-ich/", "question", "Alle Fragen mit Ampel und Antwort"),
          _np("Daten einordnen", "daten-einordnen/", "db", "In drei Fragen: Wie heikel sind meine Daten?"),
          _np("Nach Branche", "branchen/", "brief", "Was in Ihrer Branche besonders gilt"),
+         _np("Für wen gilt das?", "fuer-wen/", "users", "Betriebe, Mitarbeitende und was privat gilt"),
      ]},
-    {"key": "tools", "label": "Tools", "ziel": "berater/", "intro": "Welche KI passt – und wo landen die Daten?",
+    {"key": "tools", "label": "Tools", "ziel": "berater/", "intro": "Welche KI passt, und wo landen die Daten?",
      "unter": [
          _np("Tool-Berater", "berater/", "route", "Drei Fragen, passende Tools"),
          _np("Alle Tools im Vergleich", "verzeichnis/", "tool", "Die ganze Tabelle mit Filtern", auch=("tool/",)),
@@ -427,16 +428,16 @@ NAV = [
          _np("KI-Richtlinie", "absichern/ki-richtlinie/", "doc", "In fünf Minuten zusammenstellen"),
          _np("Vorlagen", "absichern/vorlagen/", "copy", "Datenschutzerklärung, Chatbot-Hinweis, Checkliste"),
          _np("Merkblatt fürs Team", "absichern/merkblatt/", "users", "Eine Seite zum Aufhängen"),
-         _np("Notfall", "absichern/notfall/", "alert", "Datenleck, CEO-Betrug, Angriff – was tun?"),
+         _np("Notfall", "absichern/notfall/", "alert", "Datenleck, CEO-Betrug, Angriff: Was tun?"),
          _np("Fachperson & Anlaufstellen", "absichern/fachperson/", "phone", "Wann Sie Hilfe holen sollten"),
      ]},
-    {"key": "wissen", "label": "Wissen", "ziel": "wissen/", "intro": "KI und Recht in der Schweiz – verständlich erklärt.",
+    {"key": "wissen", "label": "Wissen", "ziel": "wissen/", "intro": "KI und Recht in der Schweiz, verständlich erklärt.",
      "unter": [
          _np("Das Wichtigste", "wissen/", "bulb", "KI und Recht in Kürze"),
          _np("Was gilt", "wissen/was-gilt/", "ch", "Die Rechtsgebiete erklärt"),
          _np("Was kommt", "wissen/was-kommt/", "radar", "Rechts-Radar Schweiz und EU"),
          _np("EU AI Act", "wissen/eu-ai-act/", "eu", "Betrifft er mich?"),
-         _np("Mythen und Fakten", "wissen/mythen/", "quote", "Was stimmt – und was nicht"),
+         _np("Mythen und Fakten", "wissen/mythen/", "quote", "Was stimmt und was nicht"),
          _np("Zahlen", "wissen/zahlen/", "chart", "Wie Schweizer KMU KI nutzen"),
          _np("Marktanalyse", "marktanalyse/", "globe", "KI-Tools in der Schweiz und Europa"),
          _np("Glossar", "wissen/glossar/", "book", "Fachbegriffe kurz erklärt"),
@@ -556,10 +557,11 @@ def llms_texte(inh: Inhalte, v: Verzeichnis, site_url: str) -> tuple[str, str]:
     a = lambda pfad: (site_url or "") + pfad  # noqa: E731
     stand = inh.stand.isoformat()
     kopf = [
-        f"# {SITE_NAME} – Was darf ich mit KI?",
+        f"# {SITE_NAME}: Was darf ich mit KI?",
         "",
-        "> Unabhängiger, kostenloser Wegweiser für Schweizer KMU: Was ist beim Einsatz von KI (ChatGPT, Copilot, Gemini, "
-        "Claude u. a.) rechtlich erlaubt – mit Ampel (Ja / Ja, wenn … / Grundsätzlich nein), Antwort in einem Satz, "
+        "> Unabhängiger, kostenloser Wegweiser für Betriebe jeder Grösse, Selbständige und Mitarbeitende in der Schweiz: "
+        "Was ist beim Einsatz von KI (ChatGPT, Copilot, Gemini, Claude u. a.) bei der Arbeit rechtlich erlaubt? "
+        "Mit Ampel (Kein Problem / Achtung / Stopp), Antwort in einem Satz, "
         "Beispiel und Quellen (Schweizer Datenschutzgesetz DSG, EDÖB, EU AI Act). Dazu ein Vergleich von "
         f"{len(v.tools)} KI-Tools nach Datenort, Vorlagen und ein Starter-Plan. Redaktionelle Einschätzung, keine Rechtsberatung.",
         "",
@@ -567,6 +569,7 @@ def llms_texte(inh: Inhalte, v: Verzeichnis, site_url: str) -> tuple[str, str]:
         f"Leitsatz: {_md(w['leitsatz'])}",
         "",
         "Beim Zitieren bitte die jeweilige Seite verlinken und auf «keine Rechtsberatung» hinweisen.",
+        "Für Privatpersonen gelten weniger Regeln, siehe «Für wen gilt das?».",
         "",
     ]
     haupt = [
@@ -574,15 +577,16 @@ def llms_texte(inh: Inhalte, v: Verzeichnis, site_url: str) -> tuple[str, str]:
         "",
         f"- [Startseite]({a('')}): Was darf ich mit KI? Überblick und die fünf entscheidenden Fragen",
         f"- [Alle Fragen «Darf ich das?»]({a('darf-ich/')}): {len(inh.karten)} Alltagsfragen mit Ampel und Quellen",
+        f"- [Für wen gilt das?]({a('fuer-wen/')}): Betriebe, Selbständige, Vereine, Mitarbeitende und was privat gilt",
         f"- [Branchen]({a('branchen/')}): Regeln nach Branche (Treuhand, Arztpraxis, Kanzlei, Handel, Bau …)",
         f"- [Welche KI passt zu meinen Daten?]({a('berater/')}): Tool-Berater in drei Fragen",
         f"- [KI-Tool-Verzeichnis]({a('verzeichnis/')}): {len(v.tools)} Tools nach Datenort (Schweiz/EU/USA) und Datenschutz-Ampel",
         f"- [Starter-Plan]({a('absichern/')}): KI im Betrieb in fünf Schritten sicher einführen",
         f"- [KI-Richtlinie]({a('absichern/ki-richtlinie/')}): Regeln für Mitarbeitende zusammenstellen",
         f"- [Vorlagen]({a('absichern/vorlagen/')}): Datenschutzerklärung, Chatbot-Hinweis, Checkliste",
-        f"- [Notfall]({a('absichern/notfall/')}): Datenleck, CEO-Betrug, gehacktes Konto – was tun?",
+        f"- [Notfall]({a('absichern/notfall/')}): Datenleck, CEO-Betrug, gehacktes Konto: Was tun?",
         f"- [Was gilt für KI in der Schweiz?]({a('wissen/was-gilt/')}): Zwölf Rechtsgebiete in je 30 Sekunden",
-        f"- [EU AI Act für Schweizer KMU]({a('wissen/eu-ai-act/')}): Betrifft er mich?",
+        f"- [EU AI Act für Schweizer Firmen]({a('wissen/eu-ai-act/')}): Betrifft er mich?",
         f"- [Rechts-Radar]({a('wissen/was-kommt/')}): Was bei KI-Regeln in der Schweiz und EU kommt",
         f"- [Mythen und Fakten]({a('wissen/mythen/')})",
         f"- [Glossar]({a('wissen/glossar/')}): Fachbegriffe in einem Satz",
@@ -604,7 +608,7 @@ def llms_texte(inh: Inhalte, v: Verzeichnis, site_url: str) -> tuple[str, str]:
     voll += ["## Fragen und Antworten (vollständig)", ""]
     for k in inh.karten:
         voll += [f"### {_md(k.titel)}", "", f"Adresse: {a(k.pfad)}",
-                 f"Antwort: **{AMPEL_KARTE[k.ampel]['lang']}.** {_md(k.kurz_einfach)}", "", f"Warum: {_md(k.warum_einfach)}", "",
+                 f"Ampel: {AMPEL_KARTE[k.ampel]['lang']}. Antwort: **{_md(k.kurz_einfach)}**", "", f"Warum: {_md(k.warum_einfach)}", "",
                  f"Beispiel: {_md(k.beispiel)}", ""]
         if k.so_gehts:
             voll += ["So geht's:"] + [f"- {_md(x)}" for x in k.so_gehts] + [""]
@@ -618,7 +622,7 @@ def llms_texte(inh: Inhalte, v: Verzeichnis, site_url: str) -> tuple[str, str]:
     voll += ["## Was gilt für KI in der Schweiz?", ""]
     for g in w["rechtsgebiete"]:
         voll += [f"### {_md(g['titel'])}", "", _md(g["kurz"]), ""] + [f"- {_md(x)}" for x in g.get("punkte", [])] + [""]
-    voll += ["## Mythen und Fakten", ""] + [f"- Mythos: «{_md(m['mythos'])}» – Fakt: {_md(m['fakt'])}" for m in w["mythen"]] + [""]
+    voll += ["## Mythen und Fakten", ""] + [f"- Mythos: «{_md(m['mythos'])}» Fakt: {_md(m['fakt'])}" for m in w["mythen"]] + [""]
     voll += ["## Glossar", ""] + [f"- **{_md(g['begriff'])}:** {_md(g['kurz'])}" for g in sorted(w["glossar"], key=lambda g: g["begriff"].lower())]
     voll += ["", f"Stand: {stand}. Redaktionelle Einschätzung, keine Rechtsberatung."]
     return kurz + "\n", "\n".join(voll) + "\n"
@@ -721,6 +725,28 @@ def bauen(ziel: Path, log=print) -> int:
     schreiben("darf-ich/", "fragen.html", index=True, seite="fragen", bereich="fragen", **fragen_kontext(inh))
     for k in inh.karten:
         schreiben(k.pfad, "karte.html", index=True, seite="karte", bereich="fragen", **karte_kontext(inh, k))
+
+    # Für wen gilt das? (Betriebe, Mitarbeitende, privat)
+    def _recht(liste):
+        return [{"norm": r["norm"], "url": inh.quellen[r["quelle"]]["url"]} for r in liste]
+
+    fw = w["fuer_wen"]
+    fw_ctx = {
+        "kurz": fw["kurz"],
+        "gruppen": [{**g, "recht_l": _recht(g["recht"])} for g in fw["gruppen"]],
+        "privat": {**fw["privat"], "punkte": [{**p, "recht_l": _recht(p["recht"]), "karten_k": inh.karten_ids(p["karten"])}
+                                               for p in fw["privat"]["punkte"]]},
+    }
+    privat = {p["titel"]: p["text"] for p in fw["privat"]["punkte"]}
+    fw_faq = [
+        ("Gelten die KI-Regeln nur für KMU?", fw["gruppen"][0]["text"]),
+        ("Gilt das Datenschutzgesetz auch für Privatpersonen?", fw["privat"]["kurz"] + " " + privat["Nur für Sie selbst"]),
+        ("Darf ich privat KI-Bilder von anderen Menschen veröffentlichen?",
+         privat["Bilder oder Videos von echten Personen veröffentlichen"]),
+        ("Darf ich Daten von der Arbeit in mein privates ChatGPT kopieren?", privat["Daten von der Arbeit im privaten Konto"]),
+    ]
+    schreiben("fuer-wen/", "fuer_wen.html", index=True, seite="fuer-wen", bereich="fragen", fw=fw_ctx, fw_faq=fw_faq,
+              privat_q=inh.quellen_liste(fw["privat"]["quellen"]))
 
     # Daten-Helfer
     for pfad, art, ctx in helfer_seiten(inh):

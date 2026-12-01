@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_makros.html" import brot, stand, qrefs, kampel with context %}
+{% block title %}Für wen gilt das? KI-Regeln für Betriebe, Mitarbeitende und Privatpersonen{% endblock %}
+{% block description %}Gelten die KI-Regeln nur für Firmen? Was gilt für Selbständige, Vereine und Mitarbeitende, und was darf ich mit KI als Privatperson? Kurz erklärt, mit Gesetzesartikeln.{% endblock %}
+{% block jsonld %}{{ jsonld_faq(fw_faq) }}{% endblock %}
+{% block content %}
+<div class="seitenkopf">
+  <div class="wrap schmal">
+    {{ brot([("Darf ich das?", "darf-ich/"), ("Für wen gilt das?", "")]) }}
+    <h1>Für wen gilt das?</h1>
+    <p class="lead">{{ fw.kurz }}</p>
+    <nav class="rg-index chips" aria-label="Abschnitte">
+      <a class="chip chip-f" href="#arbeit">{{ icon("brief", 13) }}Bei der Arbeit</a>
+      <a class="chip chip-f" href="#privat">{{ icon("home", 13) }}Privat</a>
+    </nav>
+    {{ stand() }}
+  </div>
+</div>
+
+<div class="wrap schmal inhalt">
+  <section class="fw-teil" id="arbeit" aria-labelledby="arbeit-titel">
+    <h2 id="arbeit-titel">Bei der Arbeit</h2>
+    <ul class="fw-liste">
+      {% for g in fw.gruppen %}
+      <li id="{{ g.id }}">
+        <span class="fw-ic" aria-hidden="true">{{ icon(g.icon, 22) }}</span>
+        <div>
+          <h3>{{ g.titel }} <span class="fw-gilt fw-gilt-{{ g.gilt }}">{{ {"ja": "Gilt voll", "teils": "Gilt teilweise", "nein": "Nicht abgedeckt"}[g.gilt] }}</span></h3>
+          <p>{{ g.text|gl }}</p>
+          {% if g.recht_l %}<p class="fw-normen">{% for r in g.recht_l %}<a class="norm" href="{{ r.url }}" target="_blank" rel="noopener">{{ r.norm }}</a> {% endfor %}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="fw-weiter"><a class="pfeil-link" href="{{ url('darf-ich/') }}">Zu den {{ karten_anzahl }} Fragen «Darf ich das?» {{ icon("arrow", 16) }}</a>
+      <a class="pfeil-link" href="{{ url('absichern/') }}">Für Verantwortliche: KI im Betrieb absichern {{ icon("arrow", 16) }}</a></p>
+  </section>
+
+  <section class="fw-teil" id="privat" aria-labelledby="privat-titel">
+    <h2 id="privat-titel">Und privat?</h2>
+    <div class="dreissig"><b>Kurz gesagt</b><p>{{ fw.privat.kurz }}</p></div>
+    <ul class="fw-privat">
+      {% for p in fw.privat.punkte %}
+      <li>
+        {{ kampel(p.ampel, text=true) }}
+        <div>
+          <h3>{{ p.titel }}</h3>
+          <p>{{ p.text|gl }}</p>
+          {% if p.tipp %}<p class="fw-tipp"><b>Tipp:</b> {{ p.tipp }}</p>{% endif %}
+          {% if p.recht_l or p.karten_k %}
+          <p class="fw-normen">
+            {% for r in p.recht_l %}<a class="norm" href="{{ r.url }}" target="_blank" rel="noopener">{{ r.norm }}</a> {% endfor %}
+            {% for k in p.karten_k %}<a class="fw-karte" href="{{ url(k.pfad) }}">{{ k.titel }}</a>{% endfor %}
+          </p>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="muster-hinweis">Quellen: {{ qrefs(privat_q) }}<br>Redaktionelle Einschätzung, keine Rechtsberatung.</p>
+  </section>
+</div>
+{% endblock %}

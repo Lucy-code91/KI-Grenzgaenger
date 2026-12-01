@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_makros.html" import brot, druck with context %}
-{% block title %}Merkblatt: KI am Arbeitsplatz – was darf ich?{% endblock %}
+{% block title %}Merkblatt: KI am Arbeitsplatz. Was darf ich?{% endblock %}
 {% block description %}Sieben Regeln für Mitarbeitende, auf einer Seite zum Ausdrucken: Was beim Arbeiten mit KI erlaubt ist und was nicht.{% endblock %}
 {% block content %}
 <div class="seitenkopf">
@@ -25,6 +25,6 @@
   <div class="kasten kasten-gelb" style="margin-top:2.5rem">
     <p><b>{{ icon("phone", 18) }} Achtung Betrug:</b> {{ m.betrug }}</p>
   </div>
-  <p class="muted klein" style="margin-top:2rem">Fragen? Unsicher? Lieber einmal zu viel fragen. Quelle: KI-Grenzgänger, Stand {{ karten_stand|datum }} – frei verwendbar (CC BY 4.0).</p>
+  <p class="muted klein" style="margin-top:2rem">Fragen? Unsicher? Lieber einmal zu viel fragen. Quelle: KI-Grenzgänger, Stand {{ karten_stand|datum }}, frei verwendbar (CC BY 4.0).</p>
 </div>
 {% endblock %}

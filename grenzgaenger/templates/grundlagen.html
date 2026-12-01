@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% from "_makros.html" import brot with context %}
 {% block title %}So bewerten wir KI-Tools: Ampeln, Datenort, Leistung{% endblock %}
-{% block description %}Wie der KI-Grenzgänger KI-Tools einordnet: zwei Ampeln für Personendaten und Berufsgeheimnis, Datenort und Leistungsstufe – plus fünf Faustregeln für die Tool-Wahl.{% endblock %}
+{% block description %}Wie der KI-Grenzgänger KI-Tools einordnet: zwei Ampeln für Personendaten und Berufsgeheimnis, Datenort und Leistungsstufe. Dazu fünf Faustregeln für die Tool-Wahl.{% endblock %}
 {% block content %}
 <div class="seitenkopf">
   <div class="wrap schmal">
     {{ brot([("Tools", "berater/"), ("So bewerten wir Tools", "")]) }}
     <h1>So bewerten wir KI-Tools</h1>
-    <p class="lead">Jedes Tool im Verzeichnis hat zwei Ampeln, einen Datenort und eine Leistungsstufe. Hier steht, was dahintersteckt – und worauf Sie bei der Wahl achten sollten.</p>
+    <p class="lead">Jedes Tool im Verzeichnis hat zwei Ampeln, einen Datenort und eine Leistungsstufe. Hier steht, was dahintersteckt und worauf Sie bei der Wahl achten sollten.</p>
     <div class="btns"><a class="btn btn-p" href="{{ url('berater/') }}">Passendes Tool finden {{ icon("arrow", 18) }}</a><a class="btn btn-s" href="{{ url('verzeichnis/') }}">Zum Verzeichnis</a></div>
   </div>
 </div>
@@ -18,11 +18,11 @@
       <li><h3>Gratis- und Privatversionen nie für Firmendaten</h3>
         <p>ChatGPT Free/Plus, Claude Free/Pro, Copilot für Privatkunden oder Gemini-Apps sind für Unternehmensdaten ungeeignet. Ihre Eingaben können zum Training verwendet werden, und es gibt keinen Datenschutzvertrag.</p></li>
       <li><h3>Ohne Vertrag (AVV) keine Personendaten</h3>
-        <p>Sobald Namen, Adressen oder Kundenakten in die KI gelangen, brauchen Sie einen {{ "Auftragsbearbeitungsvertrag"|gl }} mit dem Anbieter. Geschäftsversionen bieten das meistens an – oft muss man ihn aber aktiv abschliessen.</p></li>
+        <p>Sobald Namen, Adressen oder Kundenakten in die KI gelangen, brauchen Sie einen {{ "Auftragsbearbeitungsvertrag"|gl }} mit dem Anbieter. Geschäftsversionen bieten das meistens an. Oft muss man ihn aber aktiv abschliessen.</p></li>
       <li><h3>«Hosting in der Schweiz» heisst nicht immer «Verarbeitung in der Schweiz»</h3>
         <p>Viele Anbieter speichern Ihre Chats in der Schweiz oder in Deutschland, schicken die Anfragen aber an ein KI-Modell in den USA. Prüfen Sie darum immer beides: <em>Speicherort</em> und {{ "Verarbeitungsort"|gl }}.</p></li>
       <li><h3>Websuche ist die grösste Lücke</h3>
-        <p>Wenn die KI im Internet sucht, gehen Ihre Fragen oft an Suchmaschinen – meist ohne Datenschutzvertrag. Bei sensiblen Daten die Websuche ausschalten.</p></li>
+        <p>Wenn die KI im Internet sucht, gehen Ihre Fragen oft an Suchmaschinen, meist ohne Datenschutzvertrag. Bei sensiblen Daten die Websuche ausschalten.</p></li>
       <li id="berufsgeheimnis"><h3>Berufsgeheimnis braucht eine Zusatzvereinbarung</h3>
         <p>Anwältinnen, Ärzte, Revisoren und Behörden dürfen geschützte Daten nur einsetzen, wenn sich der Anbieter zusätzlich zur Geheimhaltung verpflichtet (Art. 320/321 StGB). Die Kanzlei VISCHER stellt dafür eine <a href="https://www.rosenthal.ch/downloads/VISCHER_Musterklausel_Berufsgeheimnis_KI.docx" target="_blank" rel="noopener">Musterklausel</a> bereit. Treuhandbüros fallen nur mit Revisionsmandaten unter das strafrechtliche Berufsgeheimnis.</p></li>
     </ol>
@@ -37,14 +37,14 @@
       <li><span class="amp amp-orange"><i></i> {{ ampel.orange.label }}</span> Nur mit verhandeltem Zusatz oder für Teilbereiche.</li>
       <li><span class="amp amp-rot"><i></i> {{ ampel.rot.label }}</span> Keine Firmendaten eingeben.</li>
       <li><span class="amp amp-abh"><i></i> {{ ampel.abh.label }}</span> Z. B. offene Modelle: sicher, wenn Sie sie auf eigenen Servern betreiben.</li>
-      <li><span class="amp amp-offen"><i></i> {{ ampel.offen.label }}</span> Öffentliche Angaben reichen nicht – beim Anbieter nachfragen.</li>
+      <li><span class="amp amp-offen"><i></i> {{ ampel.offen.label }}</span> Öffentliche Angaben reichen nicht. Beim Anbieter nachfragen.</li>
     </ul>
     <p class="muted">Angaben mit dem Vermerk <span class="chip chip-o">noch offen</span> sind öffentlich nicht belegt. Verträge und Einstellungen ändern sich laufend; massgeblich ist der Vertrag am Tag der Unterzeichnung.</p>
   </section>
 
   <section id="leistung">
     <h2>Wie wir die Leistung einschätzen</h2>
-    <p>Datenschutz allein macht noch keine gute Wahl: Ein Tool muss auch gute Antworten liefern. Wir ordnen jedes KI-Tool grob einer von drei Stufen zu – je nachdem, welche KI-Modelle Sie dort bekommen. Massstab sind öffentliche Vergleichsranglisten (Artificial Analysis Intelligence Index v5, Stand November 2026).</p>
+    <p>Datenschutz allein macht noch keine gute Wahl: Ein Tool muss auch gute Antworten liefern. Wir ordnen jedes KI-Tool grob einer von drei Stufen zu, je nachdem, welche KI-Modelle Sie dort bekommen. Massstab sind öffentliche Vergleichsranglisten (Artificial Analysis Intelligence Index v5, Stand November 2026).</p>
     <ul class="ampel-erklaerung">
       <li><span class="lst lst-spitze">{{ icon("spark", 13) }}Spitzenmodelle</span> Die grossen aktuellen Modelle von OpenAI (GPT), Anthropic (Claude) und Google (Gemini). Kleine Varianten dieser Anbieter zählen zu den starken Modellen. Am besten für komplexe Aufgaben, Analysen und Programmieren.</li>
       <li><span class="lst lst-stark">{{ icon("spark", 13) }}Starke offene Modelle</span> Grosse, frei verfügbare Modelle wie Qwen, DeepSeek, GLM, Kimi oder Mistral Large. Sehr gut für Texte, Zusammenfassungen und Fragen an eigene Dokumente.</li>
