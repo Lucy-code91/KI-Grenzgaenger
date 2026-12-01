@@ -1,6 +1,6 @@
 {
  "meta": {
-  "stand": "2026-11-30",
+  "stand": "2026-12-01",
   "naechste_pruefung": "2027-01-15",
   "hinweis": "Inhalte der Wissens-, Absichern- und Branchenseiten. Einfache Sprache: Sätze mit höchstens 15 Wörtern, Alltagswort zuerst. Quellen-IDs verweisen auf docs/quellen.json, Karten-IDs auf docs/szenario-karten.json."
  },
@@ -2585,8 +2585,8 @@
  },
  "neuigkeiten": [
   {
-   "datum": "2026-11-30",
-   "text": "Inhalte geprüft: neue Gerichtsurteile zu Stimmerkennung und Datenlecks, EU-Leitlinien zu KI-Hinweisen, aktuelle Gesetzesfassungen und neue Zahlen zu KI im Marketing."
+   "datum": "2026-12-01",
+   "text": "Inhalte geprüft und erweitert: fünf neue Fragen zu KI-Agenten, KI-Browsern, Copilot, gefälschten IBANs und KI-Brillen; neue Gerichtsurteile, EU-Leitlinien zu KI-Hinweisen, zwei neue Tools und nachgeführte Ampeln."
   },
   {
    "datum": "2026-11-30",

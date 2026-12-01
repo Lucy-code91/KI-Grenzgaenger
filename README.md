@@ -6,7 +6,7 @@
 
 Der One-Stop-Shop für KMU, die KI sicher nutzen wollen:
 
-- **Darf ich das?** – 49 Alltagsfragen mit Ampel, Antwort in einem Satz, Beispiel, «So geht's / Finger weg» und Quellen
+- **Darf ich das?** – über 50 Alltagsfragen mit Ampel, Antwort in einem Satz, Beispiel, «So geht's / Finger weg» und Quellen
 - **Tools** – über 100 KI-Tools, eingeordnet nach Datenort und Datenschutz; Berater in drei Fragen
 - **Absichern** – Starter-Plan in fünf Schritten, KI-Richtlinie zum Ausfüllen, Vorlagen, Merkblatt, Notfall-Ablauf
 - **Wissen** – Rechtsgebiete, Rechts-Radar, EU-AI-Act-Fragebaum, Mythen, Zahlen, Glossar, Quellen

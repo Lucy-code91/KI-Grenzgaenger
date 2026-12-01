@@ -11,7 +11,7 @@ Stand der Daten: {{ stand }}. Dies ist eine redaktionelle Einschätzung auf Basi
 - **ChatGPT, Claude und Gemini laufen bestenfalls in Europa, kaum je nur in der Schweiz.** Für die bekannten US-Modelle ist die «EU-Datenzone» meist die beste verfügbare Option, und die Schweiz ist darin oft eingeschlossen.
 - **Die Websuche ist die grösste Lücke.** Sobald ein KI-Assistent im Internet sucht, gehen Ihre Fragen häufig an eine Suchmaschine, für die der Datenschutzvertrag nicht gilt. Für sensible Daten sollte die Websuche ausgeschaltet sein.
 - **Gratis- und Privatversionen sind für Firmendaten ungeeignet.** Das gilt für alle Anbieter ohne Ausnahme.
-- **Der Markt bewegt sich schnell.** 2026 hat Cohere Aleph Alpha übernommen, DeepL arbeitet neu mit AWS, Sunrise und Kuble sind mit Schweizer KI-Plattformen gestartet, und GitHub Copilot bietet eine EU-Datenhaltung an. Prüfen Sie Verträge darum regelmässig.
+- **Der Markt bewegt sich schnell.** 2026 haben Cohere und Aleph Alpha ihre Fusion vereinbart, DeepL arbeitet neu mit AWS, Sunrise und Kuble sind mit Schweizer KI-Plattformen gestartet, GitHub Copilot bietet eine EU-Datenhaltung an, und Microsoft holt die Claude-Modelle in Copilot ab Dezember 2026 in die EU Data Boundary. Prüfen Sie Verträge und Einstellungen darum regelmässig.
 
 **Das Verzeichnis in Zahlen:** {{ anzahl }} Tools, davon {{ anzahl_schweiz }} von Schweizer, {{ anzahl_europa }} von europäischen und {{ anzahl_usa }} von US-Anbietern. Bei {{ anzahl_ch_moeglich }} Tools können die Daten vollständig in der Schweiz bleiben, bei weiteren {{ anzahl_eu_moeglich }} in Europa (inkl. Schweiz). {{ anzahl_vischer }} Einträge hat die Kanzlei VISCHER rechtlich bewertet.
 
@@ -121,7 +121,10 @@ Beide Vergleichsquellen ([WZ-IT](https://wz-it.com/blog/ki-plattformen-vergleich
 
 ### Was sich 2026 verändert hat
 
-- **Cohere übernimmt Aleph Alpha.** Ein Aushängeschild der deutschen KI-Souveränität gehört damit einem kanadischen Unternehmen ([Futurum](https://futurumgroup.com/insights/cohere-acquires-aleph-alpha-a-deal-born-of-sovereignty-necessity/)).
+- **Cohere und Aleph Alpha fusionieren.** Der Vertrag ist seit September 2026 unterzeichnet, die Genehmigungen stehen noch aus. Ein Aushängeschild der deutschen KI-Souveränität tritt damit künftig als «Cohere» auf, ein kanadisches Unternehmen ([Cohere](https://cohere.com/blog/cohere-and-aleph-alpha-sign-agreement)).
+- **Microsoft 365 Copilot und Claude.** Microsoft verarbeitet die Claude-Modelle in Copilot ab Dezember 2026 schrittweise in der EU Data Boundary (inkl. EFTA). Gleichzeitig schaltet Microsoft Claude ab dem 9. Dezember für alle Nutzer ein, wenn die Administration nicht aktiv «No users» wählt ([Microsoft](https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor)).
+- **ChatGPT Business mit Speicherregion.** Neue Business-Arbeitsbereiche können eine Speicherregion wählen. Die Verarbeitung bleibt aber global, und eine Kopie der Eingaben liegt für die Missbrauchskontrolle in den USA. Europa als Daten- und Verarbeitungsort gibt es weiterhin nur bei [ChatGPT Enterprise](tool:us-openai-chatgpt-enterprise) ([OpenAI](https://help.openai.com/en/articles/20001418-where-your-chatgpt-business-content-is-stored)).
+- **Neue europäische Alternativen im Verzeichnis:** [jamie](tool:eu-jamie) für Meeting-Notizen ohne Bot (Daten in Deutschland) und der [Nextcloud Assistant](tool:eu-nextcloud-assistant) für KI auf eigenen Servern.
 - **DeepL arbeitet mit AWS.** Seit Mai/Juni 2026 ist Amazon Web Services Dienstleister von [DeepL](tool:eu-deepl-pro). Eine reine EU-Verarbeitung gibt es nur noch per Vertrag ([heise](https://heise.de/-11297583)). Eine Schweizer Alternative ist [Supertext](tool:ch-supertext).
 - **AWS European Sovereign Cloud:** Seit Januar 2026 in Brandenburg verfügbar, inklusive [KI-Modellen über Bedrock](tool:eu-aws-esc-bedrock) ([AWS](https://aws.amazon.com/blogs/aws/opening-the-aws-european-sovereign-cloud)).
 - **Mistral** hat seinen Assistenten Le Chat in [Vibe](tool:eu-mistral-vibe) umbenannt und betreibt eigene Rechenzentren bei Paris.
@@ -134,7 +137,7 @@ Die bekannten US-Modelle lassen sich 2026 mit Verarbeitung in Europa nutzen, abe
 | Produkt | Nur Schweiz? | Nur Europa? | Wichtigste Falle |
 | --- | --- | --- | --- |
 | [Azure OpenAI](tool:us-azure-openai) | kaum (aktuelle Modelle selten in der Region Schweiz) | Ja, EU-Datenzone inkl. CH | Websuche über Bing ist nicht vom Datenschutzvertrag gedeckt |
-| [Microsoft 365 Copilot](tool:us-ms-m365-copilot) | Speicherung ja, Verarbeitung angekündigt | bedingt (EU Data Boundary) | Claude-Modelle und Websuche laufen ausserhalb |
+| [Microsoft 365 Copilot](tool:us-ms-m365-copilot) | Speicherung ja, Verarbeitung angekündigt | bedingt (EU Data Boundary) | Websuche läuft ausserhalb; Claude ab Dezember 2026 schrittweise in der EU Data Boundary |
 | [OpenAI API](tool:us-openai-api) | Nein | Ja, mit Projekt-Region Europa | ohne Freigabe 30 Tage Speicherung zur Missbrauchskontrolle |
 | [ChatGPT Enterprise](tool:us-openai-chatgpt-enterprise) | Nein | Ja, seit Januar 2026 | nur für neu eingerichtete Workspaces |
 | [Claude (direkt)](tool:us-anthropic-claude-team-ent) | Nein | Nein | Anthropic kennt nur «USA» und «global» |

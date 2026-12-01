@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_makros.html" import brot, stand, qrefs with context %}
-{% block title %}KI im Betrieb: 12 Mythen und Fakten{% endblock %}
+{% block title %}KI im Betrieb: {{ mythen|length }} Mythen und Fakten{% endblock %}
 {% block description %}«Die Schweiz hat kein KI-Gesetz, also ist alles erlaubt»? Zwölf verbreitete Irrtümer zu KI und Datenschutz – und was wirklich stimmt.{% endblock %}
 {% block jsonld %}{{ jsonld_faq(mythen_faq) }}{% endblock %}
 {% block content %}
