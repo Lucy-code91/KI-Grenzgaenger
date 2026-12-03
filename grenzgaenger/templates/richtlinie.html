@@ -29,7 +29,7 @@
         {% for m in r.module %}<label><input type="checkbox" name="modul" value="{{ m.id }}"{% if m.id in ('kunden', 'meetings', 'zahlungen') %} checked{% endif %}><span>{{ m.label }}</span></label>{% endfor %}
       </div>
     </fieldset>
-    <label class="feld" data-geheimnis-feld hidden>Freigegebenes Spezialtool für Berufsgeheimnisse
+    <label class="feld" data-geheimnis-feld hidden>Freigegebenes Spezialtool für Berufs- oder Bankgeheimnisse
       <input name="geheimnis_tool" placeholder="z. B. Tool mit Zusatz zur Verschwiegenheit">
     </label>
     <p class="klein muted">Nichts davon wird gesendet oder gespeichert.</p>

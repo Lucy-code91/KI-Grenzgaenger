@@ -42,12 +42,12 @@ KATEGORIE_REIHE = ["daten_tools", "organisation", "personal", "kommunikation", "
 
 DATEN_ICON = {
     "allgemein": "doc", "geschaeftsgeheimnis": "brief", "personendaten": "users", "mitarbeitende": "users",
-    "besonders_schuetzenswert": "lock", "bild_stimme": "mic", "berufsgeheimnis": "lock",
+    "besonders_schuetzenswert": "lock", "bild_stimme": "mic", "berufsgeheimnis": "lock", "bankgeheimnis": "lock",
 }
 # Datenklasse -> Berater-Stufe (Pfad /berater/<stufe>/)
 BERATER_STUFE = {"allgemein": "allgemein", "personendaten": "personendaten", "berufsgeheimnis": "berufsgeheimnis"}
 BERATER_LABEL = {"allgemein": "allgemeine Infos", "personendaten": "Kunden- und Personendaten",
-                 "berufsgeheimnis": "Berufsgeheimnisse"}
+                 "berufsgeheimnis": "Berufs- und Bankgeheimnisse"}
 
 WEITER_ARTEN = {"tool", "richtlinie", "notfall", "fachperson", "eu-ai-act"}
 

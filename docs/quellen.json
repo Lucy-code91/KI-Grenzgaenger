@@ -667,6 +667,46 @@
    "typ": "gesetz",
    "status": "js",
    "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de"
+  },
+  "Q94": {
+   "titel": "Bankengesetz (BankG), SR 952.0, amtliche PDF-Fassung",
+   "herausgeber": "Fedlex / Bundeskanzlei",
+   "datum": "2026-10-01",
+   "typ": "gesetz",
+   "status": "geprueft",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/51/117_121_129/20261001/de/pdf-a/fedlex-data-admin-ch-eli-cc-51-117_121_129-20261001-de-pdf-a.pdf"
+  },
+  "Q95": {
+   "titel": "Finanzinstitutsgesetz (FINIG), SR 954.1, amtliche PDF-Fassung",
+   "herausgeber": "Fedlex / Bundeskanzlei",
+   "datum": "2026-10-01",
+   "typ": "gesetz",
+   "status": "geprueft",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2018/801/20261001/de/pdf-a/fedlex-data-admin-ch-eli-cc-2018-801-20261001-de-pdf-a.pdf"
+  },
+  "Q96": {
+   "titel": "Cloud-Leitfaden (3. Auflage): Bankkundengeheimnis und Auslagerung in die Cloud",
+   "herausgeber": "Schweizerische Bankiervereinigung (SBVg)",
+   "datum": "2025-11-04",
+   "typ": "verband",
+   "status": "geprueft",
+   "url": "https://www.swissbanking.ch/_Resources/Persistent/9/9/b/9/99b97943cfc84ab5be04cce20e795b14b5c5239c/Cloud-Leitfaden%20%282025%29.pdf"
+  },
+  "Q97": {
+   "titel": "Generative AI in Banking – A Comprehensive Overview (Bankgeheimnis: keine Kundendaten in Prompts)",
+   "herausgeber": "Schweizerische Bankiervereinigung (SBVg)",
+   "datum": "2025-04",
+   "typ": "verband",
+   "status": "geprueft",
+   "url": "https://www.swissbanking.ch/_Resources/Persistent/2/0/3/b/203b937e175f25819ea271c883a095fe1dfa1ee0/SBA_Generative-AI-in-Banking_EN.pdf"
+  },
+  "Q98": {
+   "titel": "Bundesgesetz über den Allgemeinen Teil des Sozialversicherungsrechts (ATSG), SR 830.1, amtliche PDF-Fassung",
+   "herausgeber": "Fedlex / Bundeskanzlei",
+   "datum": "2024-01-01",
+   "typ": "gesetz",
+   "status": "geprueft",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2002/510/20240101/de/pdf-a/fedlex-data-admin-ch-eli-cc-2002-510-20240101-de-pdf-a-1.pdf"
   }
  }
 }

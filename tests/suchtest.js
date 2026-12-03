@@ -42,6 +42,9 @@ const FAELLE = [
   { q: "Darf ich Arztberichte diktieren und von KI schreiben lassen?", erst: ["M3"] },
   { q: "Darf ich in der Sprechstunde eine KI mitschreiben lassen?", erst: ["M1"] },
   { q: "Ich bin Anwalt, darf ich Mandantendaten in KI eingeben?", erst: ["A5"] },
+  { q: "Ich arbeite bei einer Bank, darf ich ChatGPT nutzen?", erst: ["A19"] },
+  { q: "Gilt das Bankgeheimnis auch bei ChatGPT?", erst: ["A19"] },
+  { q: "Ich bin Vermögensverwalter, darf ich Kundendossiers mit Copilot bearbeiten?", erst: ["A20"] },
   { q: "Darf ich die Stimme meines Chefs mit KI klonen?", erst: ["C4"] },
   { q: "Darf ich Mietbewerbungen automatisch prüfen lassen?", unter3: ["E3"] },  // zweideutig: B2 nennt «automatisch» und «prüfen» wörtlich
   // Stichworte, Tippfehler, andere Produkte
@@ -55,6 +58,9 @@ const FAELLE = [
   { q: "Sturzerkennung", erst: ["H3"] },
   { q: "Baustelle Kamera", erst: ["H2"] },
   { q: "Treuhand", erst: ["T1"] },
+  { q: "Bankgeheimnis", erst: ["A19"] },
+  { q: "Vermögensverwaltung", erst: ["A20"] },
+  { q: "Kundenberater Bank", erst: ["A19"] },
   // Umgangssprache, Schweizer Ausdrücke, Englisch
   { q: "kann ich chatgpt für kundenmails brauchen", erst: ["A1"] },
   { q: "Mail an Kunden mit ChatGPT beantworten", erst: ["A1"] },

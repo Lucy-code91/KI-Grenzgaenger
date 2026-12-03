@@ -81,7 +81,7 @@ Der Schweizer Markt bietet 2026 Verarbeitung ausschliesslich in der Schweiz, abe
 ### Weitere Beobachtungen
 
 - **Proton** betreibt seinen KI-Assistenten [Lumo](tool:ch-proton-lumo) bewusst aus Deutschland und Norwegen, nicht aus der Schweiz.
-- **Regulierung:** Die Schweiz hat kein eigenes KI-Gesetz. Es gelten das Datenschutzgesetz (DSG), das Berufsgeheimnis und Branchenregeln wie jene der FINMA. Die Vernehmlassung zu einem Schweizer KI-Gesetz ist laut Bundesrat für Frühling 2027 geplant ([Bundesamt für Justiz](https://www.bj.admin.ch/de/kuenstliche-intelligenz)).
+- **Regulierung:** Die Schweiz hat kein eigenes KI-Gesetz. Es gelten das Datenschutzgesetz (DSG), das Berufs- und das Bankgeheimnis und Branchenregeln wie jene der FINMA. Die Vernehmlassung zu einem Schweizer KI-Gesetz ist laut Bundesrat für Frühling 2027 geplant ([Bundesamt für Justiz](https://www.bj.admin.ch/de/kuenstliche-intelligenz)).
 
 ## Europa: grosse Auswahl, aber den Datenpfad prüfen
 
@@ -177,6 +177,8 @@ Die Zürcher Kanzlei VISCHER (David Rosenthal) veröffentlicht regelmässig eine
 - **DeepL Pro:** nutzbar für Personendaten, für Berufsgeheimnisse nur mit verhandeltem Zusatz.
 - **Schweizer Anbieter:** [MTF](tool:ch-mtf-private-cloud-ai) und [AlpineAI](tool:ch-alpineai-swissgpt) sind mit passendem Zusatz auch für Berufsgeheimnisse möglich. VISCHER stellt dafür eine [Musterklausel](https://www.rosenthal.ch/downloads/VISCHER_Musterklausel_Berufsgeheimnis_KI.docx) bereit.
 
+**Banken und Vermögensverwalter:** VISCHER bewertet das Berufsgeheimnis nach Art. 321 StGB, nicht das Bankgeheimnis (Art. 47 BankG, Art. 69 FINIG). Laut [Cloud-Leitfaden der Bankiervereinigung](https://www.swissbanking.ch/de/themen/digitalisierung-innovation-cyber-security/cloud-computing) (November 2025) dürfen Cloud-Anbieter als Beauftragte mithelfen, wenn Vertrag und technische Massnahmen ihren Zugriff eng begrenzen. Für das Bankgeheimnis ist die Ampel im Verzeichnis darum ein Anhaltspunkt. Massgeblich sind die Freigabe durch das Institut und die Regeln der FINMA zur Auslagerung.
+
 ### Was das Verzeichnis ergänzt
 
 | Thema | VISCHER-Tabelle | Verzeichnis |
@@ -191,7 +193,7 @@ VISCHER bietet mit [Red Ink](tool:ch-redink) selbst ein Produkt an. Das schmäle
 
 ## So gehen Sie vor
 
-1. **Daten einordnen.** Geht es um allgemeine Informationen, um Personendaten oder um Berufsgeheimnisse? Davon hängt alles Weitere ab. Der [Berater](seite:berater) führt Sie in drei Fragen dorthin.
+1. **Daten einordnen.** Geht es um allgemeine Informationen, um Personendaten oder um ein Berufs- oder Bankgeheimnis? Davon hängt alles Weitere ab. Der [Berater](seite:berater) führt Sie in drei Fragen dorthin.
 2. **Datenort festlegen.** Für die meisten Betriebe genügt Europa inklusive Schweiz. Nur Schweiz schränkt die Auswahl auf offene Modelle ein.
 3. **Geschäftsversion wählen und Vertrag abschliessen.** Ohne Auftragsverarbeitungsvertrag (AVV) keine Personendaten. Den AVV muss man oft aktiv abschliessen.
 4. **Richtig einstellen.** Region wählen, Websuche bei sensiblen Daten ausschalten und Training mit Ihren Daten ausschliessen.
@@ -200,7 +202,7 @@ VISCHER bietet mit [Red Ink](tool:ch-redink) selbst ein Produkt an. Das schmäle
    - Welche Dienstleister (Sub-Prozessoren) sind beteiligt, und wie werden Sie über Änderungen informiert?
    - Werden Eingaben gespeichert oder von Mitarbeitenden eingesehen (Missbrauchskontrolle)? Lässt sich das abschalten?
    - Über welchen Anbieter läuft die Websuche, und gilt dafür der Datenschutzvertrag?
-   - Gibt es einen Zusatz zum Berufsgeheimnis, zum Beispiel nach der VISCHER-Musterklausel?
+   - Gibt es einen Zusatz zum Berufs- oder Bankgeheimnis, zum Beispiel nach der VISCHER-Musterklausel?
 6. **Regelmässig prüfen.** Anbieter ändern Regionen und Dienstleister laufend. Das Verzeichnis prüft jeden Eintrag spätestens alle 45 Tage.
 
 ## Was wir beobachten
@@ -209,7 +211,7 @@ VISCHER bietet mit [Red Ink](tool:ch-redink) selbst ein Produkt an. Das schmäle
 - **Anthropic** hat Rechenzentren in Europa in Aussicht gestellt. Bis zum {{ stand }} ist das öffentlich nicht bestätigt.
 - **Apertus 2.0** befindet sich im Training, die Veröffentlichung ist für 2027 geplant.
 - **Websuche bei Schweizer Assistenten:** Bei Swisscom und Sunrise ist noch offen, über welchen Dienst die Websuche läuft.
-- **Berufsgeheimnis bei Schweizer Hostern:** Ob die Anbieter einen Zusatz nach der VISCHER-Musterklausel unterzeichnen, ist bei den meisten noch offen. Die Antwort auf diese Frage hätte für Kanzleien, Arztpraxen und Treuhänder den grössten Nutzen.
+- **Berufsgeheimnis bei Schweizer Hostern:** Ob die Anbieter einen Zusatz nach der VISCHER-Musterklausel unterzeichnen, ist bei den meisten noch offen. Die Antwort auf diese Frage hätte für Kanzleien, Arztpraxen, Treuhänder und Vermögensverwalter den grössten Nutzen.
 
 ## Methodik und Grenzen
 

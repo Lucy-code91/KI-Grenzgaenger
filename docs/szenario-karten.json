@@ -57,6 +57,11 @@
     "label": "Berufsgeheimnis",
     "beschreibung": "Geheimnisse, die Berufsleuten nach Art. 321 StGB anvertraut wurden (u. a. Anwältinnen, Notare, Ärzte, Apothekerinnen, Psychologen, Pflegefachpersonen, Therapeutinnen, zur Verschwiegenheit verpflichtete Revisoren und deren Hilfspersonen)",
     "berater_klasse": "berufsgeheimnis"
+   },
+   "bankgeheimnis": {
+    "label": "Bankgeheimnis",
+    "beschreibung": "Angaben über Kundinnen und Kunden, die Organen, Angestellten oder Beauftragten einer Bank (Art. 47 BankG) oder eines Finanzinstituts anvertraut wurden: Vermögensverwalter, Trustees, Verwalter von Kollektivvermögen, Fondsleitungen und Wertpapierhäuser (Art. 69 FINIG). Erfasst sind auch Firmenkunden. Versicherungen kennen kein Bankgeheimnis.",
+    "berater_klasse": "berufsgeheimnis"
    }
   },
   "branchen": {
@@ -118,7 +123,8 @@
     "Q62"
    ],
    "datenklassen": [
-    "personendaten"
+    "personendaten",
+    "bankgeheimnis"
    ],
    "berater_klasse": "personendaten",
    "branchen": [
@@ -413,7 +419,7 @@
     "Vertrag auf Websuche prüfen"
    ],
    "finger_weg": [
-    "Mandats-, Patienten- oder Kundendaten mit aktivierter Websuche"
+    "Mandats-, Patienten-, Bank- oder Kundendaten mit aktivierter Websuche"
    ],
    "recht": [],
    "quellen": [
@@ -422,7 +428,8 @@
    "datenklassen": [
     "geschaeftsgeheimnis",
     "personendaten",
-    "berufsgeheimnis"
+    "berufsgeheimnis",
+    "bankgeheimnis"
    ],
    "berater_klasse": "personendaten",
    "branchen": [
@@ -589,6 +596,7 @@
    "warum": "Verletzungen der Datensicherheit mit voraussichtlich hohem Risiko sind meldepflichtig. Der BAKOM-Kodexleitfaden empfiehlt einfache Meldewege ohne Nachteile für meldende Mitarbeitende. Laut Bundesverwaltungsgericht sind Betroffene zu informieren, wenn es ihrem Schutz dient, auch wenn die Lücke behoben ist.",
    "so_gehts": [
     "Löschung beim Anbieter beantragen",
+    "Bei Berufs- oder Bankgeheimnis sofort intern melden (Compliance, Geschäftsleitung) und rechtlich prüfen lassen",
     "Risiko beurteilen und dokumentieren",
     "Bei hohem Risiko EDÖB melden; Betroffene informieren, wenn sie sich schützen müssen (etwa vor Phishing)",
     "Ursache beheben (Schulung, freigegebene Tools)"
@@ -610,7 +618,9 @@
    ],
    "datenklassen": [
     "personendaten",
-    "besonders_schuetzenswert"
+    "besonders_schuetzenswert",
+    "berufsgeheimnis",
+    "bankgeheimnis"
    ],
    "berater_klasse": "personendaten",
    "branchen": [
@@ -2007,11 +2017,11 @@
    "kategorie": "daten_tools",
    "ampel": "gelb",
    "kurz": "Ja, mit Auftragsbearbeitungsvertrag, Werkzeug-Inventar und internen Regeln.",
-   "warum": "TREUHAND|SUISSE nennt Datenschutz als Hauptrisiko und empfiehlt ein Inventar der Tools, eine KI-Richtlinie, regelmässige Prüfung der Nutzungsbedingungen und einen AVV mit jedem Anbieter. Das strafrechtliche Berufsgeheimnis nach Art. 321 StGB erfasst zur Verschwiegenheit verpflichtete Revisoren; für die übrige Treuhandtätigkeit gelten vertragliche Geheimhaltung, Art. 62 DSG und der Schutz von Geschäftsgeheimnissen.",
+   "warum": "TREUHAND|SUISSE nennt Datenschutz als Hauptrisiko und empfiehlt ein Inventar der Tools, eine KI-Richtlinie, regelmässige Prüfung der Nutzungsbedingungen und einen AVV mit jedem Anbieter. Das strafrechtliche Berufsgeheimnis nach Art. 321 StGB erfasst zur Verschwiegenheit verpflichtete Revisoren; wer als Treuhänder auch Vermögen verwaltet, untersteht als Vermögensverwalter dem Berufsgeheimnis nach Art. 69 FINIG. Für die übrige Treuhandtätigkeit gelten vertragliche Geheimhaltung, Art. 62 DSG und der Schutz von Geschäftsgeheimnissen.",
    "so_gehts": [
     "AVV mit jedem KI-Anbieter",
     "Tool-Inventar inkl. KI-Funktionen in bestehender Software",
-    "Revisionsmandate wie Berufsgeheimnis behandeln"
+    "Revisions- und Vermögensverwaltungsmandate wie Berufsgeheimnis behandeln"
    ],
    "finger_weg": [
     "KI-Funktionen in Buchhaltungssoftware ungeprüft aktivieren",
@@ -2025,18 +2035,24 @@
     {
      "norm": "Art. 162 und 321 StGB",
      "quelle": "Q63"
+    },
+    {
+     "norm": "Art. 69 FINIG",
+     "quelle": "Q95"
     }
    ],
    "quellen": [
     "Q70",
     "Q62",
     "Q63",
-    "Q39"
+    "Q39",
+    "Q95"
    ],
    "datenklassen": [
     "personendaten",
     "geschaeftsgeheimnis",
-    "berufsgeheimnis"
+    "berufsgeheimnis",
+    "bankgeheimnis"
    ],
    "berater_klasse": "berufsgeheimnis",
    "branchen": [
@@ -2044,7 +2060,7 @@
    ],
    "eu_relevant": false,
    "kurz_einfach": "Ja, mit Vertrag, einer Liste Ihrer Tools und klaren Regeln.",
-   "warum_einfach": "Ihre Kunden geben Ihnen heikle Zahlen. Mit jedem KI-Anbieter braucht es einen Vertrag. Bei Revisionen gilt zudem das Berufsgeheimnis.",
+   "warum_einfach": "Ihre Kunden geben Ihnen heikle Zahlen. Mit jedem KI-Anbieter braucht es einen Vertrag. Bei Revisionen und Vermögensverwaltung gilt zudem ein Berufsgeheimnis.",
    "beispiel": "Ein Treuhandbüro führt eine Liste aller Programme mit KI-Funktion. Neue Funktionen schaltet es erst nach einer Prüfung ein.",
    "stichworte": [
     "treuhand",
@@ -2057,6 +2073,126 @@
     "abacus"
    ],
    "weiter": "vorlage:checkliste-tool"
+  },
+  {
+   "id": "A19",
+   "slug": "bank-kundendaten-ki",
+   "titel": "Ich bin bei einer Bank angestellt. Darf ich KI mit Daten unserer Kunden nutzen?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Nur in KI-Tools, die die Bank für Kundendaten freigegeben hat: mit Geheimhaltungspflicht des Anbieters, eng begrenztem Zugriff und geregeltem Vorgehen bei Anfragen ausländischer Behörden.",
+   "warum": "Art. 47 BankG bestraft, wer ein Geheimnis offenbart, das ihm als Organ, Angestellter oder Beauftragter einer Bank anvertraut wurde; schon Fahrlässigkeit wird mit Busse bis 250 000 Franken bestraft, und die Pflicht gilt nach dem Austritt weiter. Laut Cloud-Leitfaden der Bankiervereinigung (November 2025) können Cloud-Anbieter als Beauftragte in den Kreis der Geheimnisträger einbezogen werden, wenn technische, organisatorische und vertragliche Massnahmen den Zugriff angemessen begrenzen; heikel bleibt der Zugriff ausländischer Behörden. Nach dem GenAI-Bericht der Bankiervereinigung (April 2025) sollen Mitarbeitende Daten, die Kunden identifizieren, nicht in Prompts verwenden; externe Anbieter brauchen besondere Verträge und Schutzmassnahmen. Dazu kommen die FINMA-Erwartungen an Governance und Risikomanagement beim Einsatz von KI.",
+   "so_gehts": [
+    "Nur KI-Tools nutzen, die die Bank für Kundendaten freigegeben hat",
+    "Namen, Kontonummern und andere Kundenmerkmale weglassen oder durch Platzhalter ersetzen",
+    "Websuche bei Kundendaten ausschalten",
+    "Im Zweifel Compliance oder Rechtsdienst fragen"
+   ],
+   "finger_weg": [
+    "Kundendaten in Gratis- oder Privatkonten (ChatGPT, Gemini, Copilot)",
+    "KI-Funktionen in Browser, Mail-App oder Handy ohne Freigabe der Bank"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 47 BankG",
+     "quelle": "Q94"
+    },
+    {
+     "norm": "Art. 9 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q94",
+    "Q96",
+    "Q97",
+    "Q21"
+   ],
+   "datenklassen": [
+    "bankgeheimnis",
+    "personendaten"
+   ],
+   "berater_klasse": "berufsgeheimnis",
+   "branchen": [
+    "finanz"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Nur in Tools, die Ihre Bank dafür freigegeben hat.",
+   "warum_einfach": "Kundendaten einer Bank sind geheim. Wer sie verrät, macht sich strafbar, auch aus Versehen. Ein KI-Anbieter darf nur helfen, wenn ein Vertrag ihn zum Schweigen verpflichtet. Das klärt Ihre Bank, nicht Sie.",
+   "beispiel": "Kundenberater Marco lässt eine Antwort an eine Kundin kürzen. Er nutzt den KI-Assistenten der Bank und lässt den Namen weg.",
+   "stichworte": [
+    "bank",
+    "bankgeheimnis",
+    "bankkundengeheimnis",
+    "kundenberater",
+    "kundenberaterin",
+    "bankkunden",
+    "kontonummer",
+    "finma",
+    "kantonalbank",
+    "privatbank"
+   ],
+   "weiter": "tool"
+  },
+  {
+   "id": "A20",
+   "slug": "vermoegensverwalter-kundendaten-ki",
+   "titel": "Darf ich als Vermögensverwalter Kundendaten mit ChatGPT, Copilot oder Gemini bearbeiten?",
+   "kategorie": "daten_tools",
+   "ampel": "gelb",
+   "kurz": "Nur mit Geschäftsvertrag, Zusatz zur Geheimhaltung und ohne Websuche. Gratis- und Standardkonten genügen nicht.",
+   "warum": "Vermögensverwalter, Trustees, Verwalter von Kollektivvermögen, Fondsleitungen und Wertpapierhäuser unterstehen dem Berufsgeheimnis nach Art. 69 FINIG. Es ist gleich ausgestaltet wie Art. 47 BankG: Auch Fahrlässigkeit ist strafbar, und Angestellte sowie Beauftragte sind erfasst. Der Cloud-Leitfaden der Bankiervereinigung wendet seine Ausführungen zum Bankkundengeheimnis ausdrücklich analog auf Art. 69 FINIG an. Für Daten unter Berufsgeheimnis genügen laut VISCHER Standard-Geschäftsverträge nicht; nötig sind ein Zusatz zur Geheimhaltung, der Ausschluss menschlicher Kontrollen durch den Anbieter (Abuse Monitoring) und eine Websuche, die vom Vertrag gedeckt ist (Stand Juli 2026). Wir empfehlen, Daten unter Art. 69 FINIG gleich zu behandeln. Als FINMA-Bewilligte gelten zudem die Erwartungen der FINMA an den Umgang mit KI-Risiken.",
+   "so_gehts": [
+    "Geschäftskonto mit Vertrag (AVV) und Zusatz zur Geheimhaltung",
+    "Kontrollen durch Mitarbeitende des Anbieters ausschliessen lassen",
+    "Websuche ausschalten",
+    "Kundennamen und Kontonummern durch Platzhalter ersetzen"
+   ],
+   "finger_weg": [
+    "Gratis- und Privatkonten für Kundendaten",
+    "Kundendossiers mit Namen in Tools ohne Zusatz zur Geheimhaltung"
+   ],
+   "recht": [
+    {
+     "norm": "Art. 69 FINIG",
+     "quelle": "Q95"
+    },
+    {
+     "norm": "Art. 9 DSG",
+     "quelle": "Q62"
+    }
+   ],
+   "quellen": [
+    "Q95",
+    "Q96",
+    "Q39",
+    "Q21"
+   ],
+   "datenklassen": [
+    "bankgeheimnis",
+    "personendaten"
+   ],
+   "berater_klasse": "berufsgeheimnis",
+   "branchen": [
+    "finanz",
+    "treuhand"
+   ],
+   "eu_relevant": false,
+   "kurz_einfach": "Ja, wenn ein Vertrag den Anbieter zum Schweigen zwingt. Gratis-Konten nie.",
+   "warum_einfach": "Sie haben ein Berufsgeheimnis wie eine Bank. Wer Kundendaten verrät, macht sich strafbar, auch aus Versehen. Darum braucht es einen Vertrag, der den Anbieter zum Schweigen verpflichtet.",
+   "beispiel": "Vermögensverwalterin Sandra lässt einen Anlagebericht entwerfen. Statt des Kundennamens schreibt sie «Kunde A».",
+   "stichworte": [
+    "vermögensverwalter",
+    "vermögensverwalterin",
+    "vermögensverwaltung",
+    "trustee",
+    "wertpapierhaus",
+    "fondsleitung",
+    "finig",
+    "portfolio",
+    "anlagebericht"
+   ],
+   "weiter": "tool"
   },
   {
    "id": "P1",

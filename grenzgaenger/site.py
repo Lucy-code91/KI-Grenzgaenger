@@ -45,7 +45,7 @@ FRAGEN = [
      "optionen": [
          ("", "doc", "Allgemeine Infos", "Texte, Ideen, Recherche, keine Kunden- oder Personendaten"),
          ("pd", "users", "Kunden- & Personendaten", "Namen, Adressen, Kundenakten, Mitarbeiterdaten"),
-         ("bg", "lock", "Berufsgeheimnis", "Anwältin, Arzt, Therapie, Revision, Behörde"),
+         ("bg", "lock", "Berufs- oder Bankgeheimnis", "Anwältin, Arzt, Therapie, Revision, Bank, Vermögensverwaltung, Behörde"),
      ]},
     {"key": "ort", "titel": "Wo sollen Ihre Daten bleiben?", "hilfe": "Für die meisten Betriebe reicht Europa inkl. Schweiz.", "breit": False,
      "optionen": [
@@ -71,11 +71,11 @@ PFAD_NAMEN = {
     "bed": {"chat": "chat", "wissen": "dokumente", "spezial": "spezialwerkzeuge", "api": "api",
             "onprem": "eigene-server", "alle": "alle"},
 }
-SENS_TEXT = {"": "allgemeine Infos", "pd": "Kunden- und Personendaten", "bg": "Daten unter Berufsgeheimnis"}
+SENS_TEXT = {"": "allgemeine Infos", "pd": "Kunden- und Personendaten", "bg": "Daten unter Berufs- oder Bankgeheimnis"}
 ORT_TEXT = {"ch": "in der Schweiz", "eu": "in Europa"}
 # Kurzform für Seitentitel und LinkedIn-Vorschau eines Ergebnisses
 TITEL_TEILE = {
-    "sens": {"": "Allgemeine Infos", "pd": "Kundendaten", "bg": "Berufsgeheimnis"},
+    "sens": {"": "Allgemeine Infos", "pd": "Kundendaten", "bg": "Berufs- & Bankgeheimnis"},
     "ort": {"ch": "Schweiz", "eu": "Europa", "": "Datenort egal"},
     "bed": {"chat": "Chat & Texte", "wissen": "Eigene Dokumente", "spezial": "Spezialwerkzeuge", "api": "API",
             "onprem": "Eigene Server", "alle": "Alle Tools"},
@@ -168,7 +168,7 @@ def verzeichnis_kontext(v: Verzeichnis) -> dict:
                            "prozent": round(n / total * 100, 2) if total else 0})
     return {
         "tools": filtern(v.tools), "total": total, "ort_leiste": ort_leiste,
-        "sens_optionen": [("", "Alle Daten"), ("pd", "Personendaten"), ("bg", "Berufsgeheimnis")],
+        "sens_optionen": [("", "Alle Daten"), ("pd", "Personendaten"), ("bg", "Berufs- & Bankgeheimnis")],
         "art_optionen": [("", "Alle Arten", "spark")] + [(g["id"], g["label"], g["icon"]) for g in GRUPPEN],
         "funk_optionen": [FUNKTION_INFO[k] for k, *_ in FUNKTIONEN],
         "ampel_legende": [(k, AMPEL[k]["label"]) for k in ("gruen", "gelb", "orange", "rot", "offen")],
@@ -578,7 +578,7 @@ def llms_texte(inh: Inhalte, v: Verzeichnis, site_url: str) -> tuple[str, str]:
         f"- [Startseite]({a('')}): Was darf ich mit KI? Überblick und die fünf entscheidenden Fragen",
         f"- [Alle Fragen «Darf ich das?»]({a('darf-ich/')}): {len(inh.karten)} Alltagsfragen mit Ampel und Quellen",
         f"- [Für wen gilt das?]({a('fuer-wen/')}): Betriebe, Selbständige, Vereine, Mitarbeitende und was privat gilt",
-        f"- [Branchen]({a('branchen/')}): Regeln nach Branche (Treuhand, Arztpraxis, Kanzlei, Handel, Bau …)",
+        f"- [Branchen]({a('branchen/')}): Regeln nach Branche (Treuhand, Arztpraxis, Kanzlei, Bank, Handel, Bau …)",
         f"- [Welche KI passt zu meinen Daten?]({a('berater/')}): Tool-Berater in drei Fragen",
         f"- [KI-Tool-Verzeichnis]({a('verzeichnis/')}): {len(v.tools)} Tools nach Datenort (Schweiz/EU/USA) und Datenschutz-Ampel",
         f"- [Starter-Plan]({a('absichern/')}): KI im Betrieb in fünf Schritten sicher einführen",

@@ -268,7 +268,7 @@ DETAIL_GRUPPEN = [
         ("training_kundendaten", "Werden Ihre Eingaben zum Trainieren der KI genutzt?"),
         ("retention_zdr", "Wie lange Anfragen gespeichert werden und wer sie sehen kann."),
         ("websuche_hinweis", "Bei der Websuche gehen Fragen oft an Dritte, häufig ohne Datenschutzvertrag."),
-        ("berufsgeheimnis", "Eignung für Berufs- oder Amtsgeheimnisse (Art. 320/321 StGB)."),
+        ("berufsgeheimnis", "Eignung für Berufs- oder Amtsgeheimnisse (Art. 320/321 StGB). Für das Bankgeheimnis ein Anhaltspunkt; massgeblich ist die Freigabe Ihres Instituts."),
         ("zertifizierungen", "Sicherheits-Zertifikate wie ISO 27001."),
     ]},
     {"id": "technik", "titel": "Technik & Modelle", "felder": [
