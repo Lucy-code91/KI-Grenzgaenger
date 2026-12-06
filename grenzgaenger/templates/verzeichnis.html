@@ -73,6 +73,8 @@
           <a class="btn btn-t" href="./" data-reset hidden>Alle Filter zurücksetzen</a>
         </div>
       </details>
+      {# Auf dem Handy sofort einklappen, nicht erst in app.js – sonst springt die Liste beim Laden nach unten weg #}
+      <script>if (matchMedia("(max-width: 1000px)").matches) document.currentScript.previousElementSibling.open = false</script>
 
       <div class="vz-legende">
         <b>So lesen Sie die Ampeln</b>
