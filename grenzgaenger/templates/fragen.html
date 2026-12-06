@@ -71,4 +71,4 @@
   <p class="leise">Ihre Frage fehlt? {% if repo_url %}<a href="{{ repo_url }}/issues/new?template=fehler-melden.yml&amp;title={{ 'Neue Frage: '|urlencode }}" target="_blank" rel="noopener">Schlagen Sie sie vor.</a>{% else %}<a href="{{ url('ueber/') }}#fehler">Schlagen Sie sie vor.</a>{% endif %}</p>
 </div>
 {% endblock %}
-{% block scripts %}<script src="{{ root }}static/suche.js" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}{{ static_url("suche.js") }}" defer></script>{% endblock %}

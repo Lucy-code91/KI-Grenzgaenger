@@ -5,6 +5,7 @@ genauso wie lokal oder unter https://<name>.github.io/<repo>/.
 """
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import os
@@ -388,11 +389,26 @@ def glossar(ctx, text: str) -> Markup:
     return get_inhalte().glossar_markup(text, gesehen)
 
 
+def static_url(name: str) -> str:
+    """Pfad einer Datei in static/ mit Inhalts-Prüfsumme (…/style.css?v=1a2b3c4d).
+
+    GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Ohne Prüfsumme sehen Besucher nach einer
+    Veröffentlichung kurz neues HTML mit altem CSS/JS (verschobenes Layout, Skriptfehler). Ändert sich die Datei,
+    ändert sich die Adresse, und der Browser lädt sie sofort neu."""
+    if name not in _STATIC_V:
+        _STATIC_V[name] = hashlib.sha256((HIER / "static" / name).read_bytes()).hexdigest()[:8]
+    return f"static/{name}?v={_STATIC_V[name]}"
+
+
+_STATIC_V: dict[str, str] = {}
+
+
 def umgebung() -> Environment:
+    _STATIC_V.clear()  # Vorschau baut im selben Prozess neu
     env = Environment(loader=FileSystemLoader(HIER / "templates"), autoescape=select_autoescape(["html"]),
                       undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
     env.globals.update(icon=icon, kann_auch=kann_auch, url=url, AMPEL_KARTE=AMPEL_KARTE, DATEN_ICON=DATEN_ICON,
-                       jsonld_seite=jsonld_seite, jsonld_brot=jsonld_brot, jsonld_faq=jsonld_faq, ld_script=ld_script,
+                       static_url=static_url, jsonld_seite=jsonld_seite, jsonld_brot=jsonld_brot, jsonld_faq=jsonld_faq, ld_script=ld_script,
                        KATEGORIE_ICON=KATEGORIE_ICON, NAV=NAV, nav_aktuell=nav_aktuell)
     env.filters.update(datum=datum_lang, domain=domain, ton_icon=ton_icon, json_script=json_script, gl=glossar,
                        monat=monat_jahr, dkurz=datum_kurz, glossar_begriff=glossar_begriff)

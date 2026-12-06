@@ -27,7 +27,7 @@
   <link rel="canonical" href="{{ site_url }}{{ pfad }}">
   {% endif %}
   {% block head %}{% endblock %}
-  <link rel="stylesheet" href="{{ root }}static/style.css">
+  <link rel="stylesheet" href="{{ root }}{{ static_url("style.css") }}">
   <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{{ root }}static/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="{{ root }}static/apple-touch-icon.png">
@@ -145,6 +145,6 @@
     <div class="dr-bd" id="drawer-body"></div>
   </aside>
   {% block scripts %}{% endblock %}
-  <script src="{{ root }}static/app.js" defer></script>
+  <script src="{{ root }}{{ static_url("app.js") }}" defer></script>
 </body>
 </html>
