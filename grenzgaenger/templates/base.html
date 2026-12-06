@@ -31,7 +31,7 @@
      ohne JavaScript, und beim Laden von app.js springt die ganze Seite nach oben. Lädt app.js nicht, fällt die
      Seite per onerror auf die Fassung ohne JavaScript zurück. #}
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="{{ root }}static/style.css">
+  <link rel="stylesheet" href="{{ root }}{{ static_url("style.css") }}">
   <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="{{ root }}static/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="{{ root }}static/apple-touch-icon.png">
@@ -149,6 +149,6 @@
     <div class="dr-bd" id="drawer-body"></div>
   </aside>
   {% block scripts %}{% endblock %}
-  <script src="{{ root }}static/app.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="{{ root }}{{ static_url("app.js") }}" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
